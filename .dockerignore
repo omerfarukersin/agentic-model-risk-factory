@@ -1,0 +1,26 @@
+# Never in the image: secrets, local state, caches
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+runs/
+workspaces/
+mlruns/
+.venv/
+.git/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+web/node_modules/
+web/dist/
+docs/
+research_notes/
+notebooks/
+*.pptx
+# tests: only the recorded LLM answers and the scripted demo sign-offs are needed
+tests/
+!tests/fixtures/llm_cache/
+!tests/fixtures/approvals/
+# recall scoring worksheets carry answer-key text: never in the image (docs/RULES.md rule 9)
+results/scoring/

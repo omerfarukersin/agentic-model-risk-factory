@@ -1,0 +1,146 @@
+# Model validation report · {{ meta.model_name | t }}
+
+| | |
+|---|---|
+| **Model** | {{ meta.model_key }} · inventory ID {{ meta.inventory_id }} · {{ meta.language | upper }} legacy{% if not parity.not_applicable %}, Python rebuild{% endif %} |
+| **Run** | {{ meta.run_id }} · generated {{ meta.generated_at }} · LLM mode: {{ meta.llm_mode }} · sign-offs: {{ meta.sign_offs }} |
+| **Validation opinion** | **{{ opinion.label }}**{% if opinion.reviewer %}{% if meta.sign_offs == "scripted" %} · scripted sign-off (fixture name: {{ opinion.reviewer | t }}){% else %} · signed by {{ opinion.reviewer | t }} ({{ opinion.role_label }}){% endif %}{% endif %} |
+| **Opinion floor (computed by code)** | {{ opinion.floor_label }} |
+| **Framework** | Supports PRA SS1/23 evidence (April 2026 text). This report is not a statement of compliance. |
+
+> Produced by Proofline: agents draft, code proves, people sign. Every number in this report was inserted from the
+> evidence store; footnotes give the evidence ID and its source.
+
+{% if narrative.key_findings %}**Key findings (written by code from the evidence):**
+
+{{ narrative.key_findings }}
+
+{% endif %}## 1. Executive summary and opinion
+
+{{ narrative.executive_summary }}
+
+{% if opinion.rationale %}**Validator's rationale:** {{ opinion.rationale | t }}{% endif %}
+
+## 2. Scope, inventory check and tier reassessment
+
+| Field | Value |
+|---|---|
+| Purpose | {{ (inventory.purpose or "OWNER INPUT REQUIRED") | t }} |
+| Intended use | {{ (inventory.intended_use or "OWNER INPUT REQUIRED") | t }} |
+| Model type | {{ (inventory.model_type or "—") | t }} |
+| Target | {{ (inventory.target or "—") | t }} |
+| Inputs | {{ inventory.inputs | length }} variables: {{ inventory.inputs | join(", ") | t }} |
+| Owner (claimed in the old inventory) | {{ (inventory.owner or "OWNER INPUT REQUIRED") | t }} |
+| Tier (computed) | Tier {{ inventory.tier }} (materiality {{ inventory.materiality }} × complexity {{ inventory.complexity }}) |
+| Tier (claimed in old inventory) | {{ ("Tier " ~ inventory.claimed_tier) if inventory.claimed_tier else "—" }} |
+| Last validated (claimed) | {{ (inventory.last_validated or "—") | t }} |
+
+{% if inventory.owner_input_required %}**Owner input required:**
+{% for q in inventory.owner_input_required %}- {{ q | t }}
+{% endfor %}{% endif %}
+
+## 3. Conceptual soundness
+
+{{ tables.conceptual }}
+
+## 4. Data
+
+{{ tables.data }}
+
+## 5. Implementation and parity
+
+{% if parity.not_applicable %}Not in scope for this model: {{ parity.not_applicable }}. No rebuild or parity evidence is claimed.
+{% else %}Production candidate: **Run A** (frozen legacy coefficients in Python scoring code). Redevelopment evidence: **Run B** (re-estimation in the Redevelop stage: a deterministic literal port, then the catalogued fix after a named G3 approval).
+
+{{ tables.parity }}
+{% if parity.held_out %}
+{% if parity.held_out.status == "NOT_RUN" %}**Held-out split.** Not run: {{ parity.held_out.reason }}{% else %}**Held-out split.** The split was reshuffled with seed {{ parity.held_out.seed }} ({{ "{:,}".format(parity.held_out.n_dev_moved) }} rows changed sample), and both the {{ parity.held_out.engine }} and the approved port re-estimated on it: {{ parity.held_out.status }} (rows labelled "Held-out" above).{% endif %}
+{% endif %}{% if parity.edge %}
+{% if parity.edge.status == "NOT_RUN" %}**Edge cases.** Not run: {{ parity.edge.reason }}{% else %}**Edge cases.** {{ parity.edge.n_match }} of {{ parity.edge.n_cases }} synthetic cases match the {{ parity.edge.engine }}: values on every break, missing inputs, and for R factors each listed and an unseen code. Each case compares the transformation's WoE and the final probability, score and decision.{% if parity.edge.n_not_verified %} {{ parity.edge.n_not_verified }} missing-input cases are **not verified against SAS**: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it) and the R emulation does not. Parity on missing inputs therefore rests on SAS's documentation, not a SAS run; the reviewed data has no missing values, and every reviewed row matched real SAS output (D-061).{% endif %}{% if parity.edge.skipped %} Not run: {{ parity.edge.skipped | length }} cases no row reaches or with no traced raw input.{% endif %}{% endif %}
+
+{{ tables.edge_cases }}
+{% endif %}
+{% endif %}
+{% if parity.diagnosis %}**Diagnosis of the first-pass failure (approved at G3 by {{ parity.approved_by or "—" }}):** {{ parity.diagnosis }}{% endif %}
+
+{% if parity.decisions_reversed is not none %}{{ parity.decisions_reversed }}{% endif %}
+
+## 6. Discrimination and back-testing
+
+{{ tables.discrimination }}
+
+{{ narrative.performance }}
+
+## 7. Calibration
+
+{{ tables.calibration }}
+
+## 8. Stability
+
+{{ tables.stability }}
+
+## 9. Sensitivity and explainability
+
+{{ tables.sensitivity }}
+
+## 10. Benchmarking
+
+{{ tables.benchmark }}
+
+## 11. Fairness and customer outcomes
+
+{{ tables.fairness }}
+
+{{ narrative.fairness }}
+
+{% if owner_inputs %}**Owner input required.**
+
+{% for q in owner_inputs %}- {{ q | t }}
+{% endfor %}{% endif %}
+## 12. Limitations, adjustments, findings and monitoring
+
+{{ narrative.limitations }}
+
+**Not tested in this run.** These checks could not reach a result or are outside the prototype's scope; the
+opinion does not cover them.
+
+{% for x in not_tested %}- {{ x | t }}
+{% endfor %}
+
+### Findings
+
+| ID | Severity | Finding | SS1/23 | Status | Recommendation |
+|---|---|---|---|---|---|
+{% for f in findings %}| {{ f.id }} | {{ f.severity }} | **{{ (f.title[:1] | upper ~ f.title[1:]) | t }}**: {{ f.description | cell }} | {{ f.ss123_refs | join(", ") | t }} | {{ f.status }} | {{ f.recommendation | t }} |
+{% endfor %}
+
+---
+
+## Appendix A · SS1/23 coverage
+
+Coverage {{ coverage.percent_display }} = Evidenced ÷ (all items − N/A − out of factory scope) = {{ coverage.evidenced }} ÷ {{ coverage.denominator }}. Out of factory scope: {{ coverage.out_of_scope }} items (firm-level governance). Coverage and test RAG are separate: a Red test can be fully evidenced.
+
+{{ tables.coverage }}
+
+## Appendix B · Evidence register
+
+{{ tables.evidence }}
+
+## Appendix C · Reviewer approvals
+
+| Gate | Role | Reviewer | Decision | Comment | Seconds |
+|---|---|---|---|---|---|
+{% for a in approvals %}| {{ a.gate }} | {{ a.role }} | {{ a.reviewer | t }} | {{ a.decision }} | {{ a.comment | t }}{% if a.not_acted_on %} (not acted on: {{ a.not_acted_on }}){% endif %} | {{ "scripted" if a.scripted else (a.seconds_spent or "") }} |
+{% endfor %}
+{% if meta.sign_offs == "scripted" %}These sign-offs were scripted from a test fixture: the names are placeholders, and no review time was measured.
+
+{% endif %}Separation of duties is enforced in code (the G4 reviewer must differ from the G3 reviewer). In this prototype the roles are played by the team.
+
+## Appendix D · Factory provenance (P5)
+
+| Agent | Tier | Model (served) | Prompt | Gate |
+|---|---|---|---|---|
+{% for c in agents %}| {{ c.name }} | {{ c.tier }} | {{ c.model }} | {{ c.prompt_version }} | {{ c.human_gate }} |
+{% endfor %}
+
+{{ footnotes }}

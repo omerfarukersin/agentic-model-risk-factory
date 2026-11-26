@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Model documentation · Credit card behavioural PD scorecard</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><meta name=viewport content='width=device-width,initial-scale=1'><style>
+:root{--ink:#18212d;--muted:#5a6472;--rule:#d5dae1;--accent:#0b6b63;--soft:#eef5f4}
+body{font:15px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);max-width:1080px;margin:32px auto;padding:0 20px}
+h1{font-size:26px;border-bottom:2px solid var(--accent);padding-bottom:6px}h2{font-size:19px;margin-top:30px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}th,td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}blockquote{border-left:3px solid var(--accent);margin:12px 0;padding:4px 14px;color:var(--muted);background:var(--soft)}
+code{font-size:12px;color:var(--muted)}.rag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.rag-green{background:#dff3e4;color:#1d6b33}.rag-amber{background:#fff1d6;color:#8a5a00}.rag-red{background:#fde0e0;color:#a32121}.rag-na{background:#eceff3;color:#5a6472}
+.footnote{font-size:12.5px;color:var(--muted)}
+</style></head><body><h1>Model documentation · Credit card behavioural PD scorecard</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D0 · Document control</strong></td>
+<td>Model m1 · inventory ID CR-PD-0001 · generated 2026-11-15 22:52 UTC by Proofline (Document agent, prompt document-v2, model gemini-3.6-flash) · run R-M1-PACK · status: draft, awaiting G2</td>
+</tr>
+</tbody>
+</table>
+<h2>D1 · Summary</h2>
+<p>OWNER INPUT REQUIRED: purpose (the draft failed the evidence check) Computed tier: <strong>Tier 1</strong> (the old inventory claims Tier 3). 7 documentation-drift item(s) and 6 open owner question(s) are listed below.</p>
+<h2>D2 · Purpose, scope and use</h2>
+<p>The model ranks existing credit card accounts by default risk to support credit line management decisions <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. Eligibility for credit limit increases is evaluated based on monthly account scores <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<p>Although the legacy document states that the model is out of scope for provisioning <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup>, the scoring code exports an output file for IFRS 9 processing <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>.</p>
+<p>Account approval decisioning is governed by a score cut-off threshold evaluated in monthly execution <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>.</p>
+<h2>D3 · Data</h2>
+<p>The model dataset consists of monthly account snapshots split into development, holdout, and out-of-time partitions <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>. The development sample contains 18,000<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> accounts, the holdout contains 6,000<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> accounts, and the out-of-time sample contains 6,000<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> accounts, totaling 30,000<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> accounts <sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup> <sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">9</a></sup>.</p>
+<p>The target bad event rate is 20.5%<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> in development, 20.5%<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> in holdout, 28.6%<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> in out-of-time, and 22.1%<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup> across all rows combined <sup id="fnref3:5"><a class="footnote-ref" href="#fn:5">5</a></sup> <sup id="fnref2:13"><a class="footnote-ref" href="#fn:13">13</a></sup>.</p>
+<p>Data profiling confirms protected attribute fields exist in the portfolio data <sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup>. Model modifications incorporated age into the fitted variable set <sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup> <sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup>.</p>
+<h2>D4 · Methodology</h2>
+<p>The methodology employs logistic regression on weight-of-evidence transformed inputs using SAS PROC LOGISTIC <sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup> <sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup>. The production code includes 12<sup id="fnref:19"><a class="footnote-ref" href="#fn:19">19</a></sup> predictor variables specified in macro variable MODVARS <sup id="fnref:20"><a class="footnote-ref" href="#fn:20">20</a></sup> <sup id="fnref2:15"><a class="footnote-ref" href="#fn:15">15</a></sup>.</p>
+<p>Model log-odds are transformed into scaling scores using offset 487.1229<sup id="fnref:21"><a class="footnote-ref" href="#fn:21">21</a></sup> and factor 28.8539<sup id="fnref:22"><a class="footnote-ref" href="#fn:22">22</a></sup> <sup id="fnref2:21"><a class="footnote-ref" href="#fn:21">21</a></sup> <sup id="fnref2:22"><a class="footnote-ref" href="#fn:22">22</a></sup> <sup id="fnref:23"><a class="footnote-ref" href="#fn:23">23</a></sup>.</p>
+<p>Estimated default probabilities are adjusted via post-model overlay multiplier 1.15<sup id="fnref:24"><a class="footnote-ref" href="#fn:24">24</a></sup> prior to score scaling <sup id="fnref2:24"><a class="footnote-ref" href="#fn:24">24</a></sup> <sup id="fnref:25"><a class="footnote-ref" href="#fn:25">25</a></sup>. Decision logic assigns approval status against cut-off 520<sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup> alongside override rules P01 and V01 <sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup> <sup id="fnref:26"><a class="footnote-ref" href="#fn:26">26</a></sup> <sup id="fnref:27"><a class="footnote-ref" href="#fn:27">27</a></sup>.</p>
+<h2>D8 · Limitations and expert judgement</h2>
+<p>The target definition depends on a performance window and non-standard repayment status codes -2<sup id="fnref:28"><a class="footnote-ref" href="#fn:28">28</a></sup> and 0<sup id="fnref:29"><a class="footnote-ref" href="#fn:29">29</a></sup> established through operational interpretation <sup id="fnref4:5"><a class="footnote-ref" href="#fn:5">5</a></sup> <sup id="fnref:30"><a class="footnote-ref" href="#fn:30">30</a></sup>.</p>
+<p>A post-model overlay factor of 1.15<sup id="fnref3:24"><a class="footnote-ref" href="#fn:24">24</a></sup> remains active in code despite a noted expiration target date of 31DEC2021 <sup id="fnref4:24"><a class="footnote-ref" href="#fn:24">24</a></sup> <sup id="fnref2:25"><a class="footnote-ref" href="#fn:25">25</a></sup>.</p>
+<p>Direct inclusion of age as a model predictor variable introduces model risk around protected characteristics <sup id="fnref2:30"><a class="footnote-ref" href="#fn:30">30</a></sup> <sup id="fnref3:15"><a class="footnote-ref" href="#fn:15">15</a></sup>.</p>
+<h2>D9 · Documentation drift register</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Legacy document says</th>
+<th>Code does</th>
+<th>Impact</th>
+<th>Severity</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRIFT-01</td>
+<td>variables</td>
+<td>The scorecard uses 10<sup id="fnref:33"><a class="footnote-ref" href="#fn:33">33</a></sup> characteristics.</td>
+<td>The code uses 12<sup id="fnref2:19"><a class="footnote-ref" href="#fn:19">19</a></sup> variables in MODVARS, including W_AGE and W_BAL_GRW3.</td>
+<td>Model risk profile and scoring inputs differ from approved specification.</td>
+<td>Medium</td>
+<td><code>CODE-PREDICTORS</code>, <code>DOC-SEC-5</code></td>
+</tr>
+<tr>
+<td>DRIFT-02</td>
+<td>cutoff</td>
+<td>Approval decision rule cut-off is set to 540<sup id="fnref:34"><a class="footnote-ref" href="#fn:34">34</a></sup>.</td>
+<td>The code sets macro constant CUTOFF to 520<sup id="fnref4:4"><a class="footnote-ref" href="#fn:4">4</a></sup>.</td>
+<td>Alters approval volume and risk acceptance profile.</td>
+<td>High</td>
+<td><code>CODE-CONST-CUTOFF</code>, <code>DOC-SEC-7</code></td>
+</tr>
+<tr>
+<td>DRIFT-03</td>
+<td>adjustment</td>
+<td>No post-model adjustments or overlays are applied to estimated PD.</td>
+<td>The code applies a multiplier PMA_F of 1.15<sup id="fnref5:24"><a class="footnote-ref" href="#fn:24">24</a></sup> to calculated PD.</td>
+<td>Systematically increases estimated default probabilities.</td>
+<td>High</td>
+<td><code>CODE-ADJ-1</code>, <code>DOC-SEC-7</code></td>
+</tr>
+<tr>
+<td>DRIFT-04</td>
+<td>override</td>
+<td>No decision overrides are applied.</td>
+<td>The code executes decision overrides P01 and V01 based on utilisation, credit limit, arrears, and score criteria.</td>
+<td>Bypasses primary scorecard decisioning for specific account segments.</td>
+<td>High</td>
+<td><code>CODE-OVR-1</code>, <code>DOC-SEC-7</code></td>
+</tr>
+<tr>
+<td>DRIFT-05</td>
+<td>use</td>
+<td>Model is not used for IFRS 9 impairment provisioning and has no downstream consumers.</td>
+<td>The code exports an account-level output dataset ifrs9_pd_feed.csv for Finance.</td>
+<td>Model outputs are consumed downstream for unapproved accounting use.</td>
+<td>Medium</td>
+<td><code>CODE-NOTE-2</code>, <code>DOC-SEC-3</code></td>
+</tr>
+<tr>
+<td>DRIFT-06</td>
+<td>limitation</td>
+<td>Age is excluded from the scorecard and used only to monitor outcomes.</td>
+<td>Variable W_AGE is included in MODVARS and fitted in the regression model.</td>
+<td>Protected characteristic directly influences account risk scoring.</td>
+<td>Medium</td>
+<td><code>CODE-PREDICTORS</code>, <code>DOC-SEC-8</code></td>
+</tr>
+<tr>
+<td>DRIFT-07</td>
+<td>tier</td>
+<td>Model is classified as Tier 3 based on limited materiality.</td>
+<td>Computed model tier is Tier 1<sup id="fnref:32"><a class="footnote-ref" href="#fn:32">32</a></sup>.</td>
+<td>Model governance and review frequency may be insufficient for its tier classification.</td>
+<td>High</td>
+<td><code>DATA-TIER</code>, <code>DOC-SEC-1</code></td>
+</tr>
+</tbody>
+</table>
+<h2>D10 · Open items</h2>
+<ul>
+<li>OWNER INPUT REQUIRED: Has the addition of variables W_AGE and W_BAL_GRW3 been formally validated and approved by the model committee?</li>
+<li>OWNER INPUT REQUIRED: Should the expired COVID post-model adjustment multiplier PMA_F be removed from production code?</li>
+<li>OWNER INPUT REQUIRED: Was the reduction of the decision cut-off score from the documented threshold to the code threshold approved?</li>
+<li>OWNER INPUT REQUIRED: Are the automated override rules P01 and V01 documented in strategy guidelines and approved?</li>
+<li>OWNER INPUT REQUIRED: Has the downstream IFRS 9 accounting feed output been validated for financial reporting compliance?</li>
+<li>OWNER INPUT REQUIRED: Will the governance classification be updated from Tier 3 to Tier 1?</li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Legacy document: 1. Purpose and use. Locator: <code>docs/legacy_model_doc.md#L30-L39</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-3</code>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>Maintenance note in a comment. Locator: <code>code/m1_woe_bins.sas#L1</code>. Evidence: <code>E-R-M1-PACK-CODE-NOTE-2</code>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>Legacy document: 5. Implementation and decision rule. Locator: <code>docs/legacy_model_doc.md#L108-L119</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-7</code>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Constant CUTOFF in the code: %let CUTOFF = 520;. Locator: <code>code/m1_pd_scorecard.sas#L10</code>. Evidence: <code>E-R-M1-PACK-CODE-CONST-CUTOFF</code>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>Legacy document: 2. Data and target. Locator: <code>docs/legacy_model_doc.md#L40-L60</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-4</code>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>Rows in the DEV sample. Source: <code>model data</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-ROWS-DEV</code>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>Rows in the HOLDOUT sample. Source: <code>model data</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-ROWS-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>Rows in the OOT sample. Source: <code>model data</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-ROWS-OOT</code>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>Rows in the model data. Source: <code>data/prepared/m1_taiwan_prepared.csv</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-ROWS</code>.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>Event rate in the DEV sample. Source: <code>model data</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-EVENT-RATE-DEV</code>.&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>Event rate in the HOLDOUT sample. Source: <code>model data</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-EVENT-RATE-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:12">
+<p>Event rate in the OOT sample. Source: <code>model data</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-EVENT-RATE-OOT</code>.&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:13">
+<p>Event rate of BAD_FLAG (all rows). Source: <code>model data</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-EVENT-RATE</code>.&#160;<a class="footnote-backref" href="#fnref:13" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:13" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:14">
+<p>Protected or proxy attributes present in the data. Source: <code>model data + manifest</code>. Evidence: <code>E-R-M1-PACK-DATA-PROFILE-GROUPS-PRESENT</code>.&#160;<a class="footnote-backref" href="#fnref:14" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:15">
+<p>Model inputs used in the code. Locator: <code>code/m1_pd_scorecard.sas#L43</code>. Evidence: <code>E-R-M1-PACK-CODE-PREDICTORS</code>.&#160;<a class="footnote-backref" href="#fnref:15" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:15" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:15" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:16">
+<p>Maintenance note in a comment. Locator: <code>code/m1_pd_scorecard.sas#L11</code>. Evidence: <code>E-R-M1-PACK-CODE-NOTE-1</code>.&#160;<a class="footnote-backref" href="#fnref:16" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:17">
+<p>Legacy document: 3. Methodology. Locator: <code>docs/legacy_model_doc.md#L61-L96</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-5</code>.&#160;<a class="footnote-backref" href="#fnref:17" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:18">
+<p>Model statement. Locator: <code>code/m1_pd_scorecard.sas#L43</code>. Evidence: <code>E-R-M1-PACK-CODE-MODEL-STATEMENT</code>.&#160;<a class="footnote-backref" href="#fnref:18" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:19">
+<p>Number of model inputs in the code. Locator: <code>code/m1_pd_scorecard.sas#L43</code>. Evidence: <code>E-R-M1-PACK-CODE-N-PREDICTORS</code>.&#160;<a class="footnote-backref" href="#fnref:19" title="Jump back to footnote 19 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:19" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:20">
+<p>Constant MODVARS in the code: %let MODVARS = W_DLQ_CUR W_DLQ_MAX5 W_DLQ_CNT6 W_REV_CNT6 W_NOUSE_CNT6 W_PIF_CNT6 W_UTIL_M1 W_PAYR_M1 W_LIMIT_BAL W_PAYA. Locator: <code>code/m1_pd_scorecard.sas#L12-L13</code>. Evidence: <code>E-R-M1-PACK-CODE-CONST-MODVARS</code>.&#160;<a class="footnote-backref" href="#fnref:20" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:21">
+<p>Constant OFFSET in the code: %let OFFSET = 487.1229;. Locator: <code>code/m1_pd_scorecard.sas#L9</code>. Evidence: <code>E-R-M1-PACK-CODE-CONST-OFFSET</code>.&#160;<a class="footnote-backref" href="#fnref:21" title="Jump back to footnote 21 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:21" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:22">
+<p>Constant FACTOR in the code: %let FACTOR = 28.8539;. Locator: <code>code/m1_pd_scorecard.sas#L8</code>. Evidence: <code>E-R-M1-PACK-CODE-CONST-FACTOR</code>.&#160;<a class="footnote-backref" href="#fnref:22" title="Jump back to footnote 22 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:22" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:23">
+<p>Scoring formula. Locator: <code>code/m1_pd_scorecard.sas#L51</code>. Evidence: <code>E-R-M1-PACK-CODE-FORMULA-1</code>.&#160;<a class="footnote-backref" href="#fnref:23" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:24">
+<p>Constant PMA_F in the code: %let PMA_F = 1.15;. Locator: <code>code/m1_pd_scorecard.sas#L11</code>. Evidence: <code>E-R-M1-PACK-CODE-CONST-PMA_F</code>.&#160;<a class="footnote-backref" href="#fnref:24" title="Jump back to footnote 24 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:24" title="Jump back to footnote 24 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:24" title="Jump back to footnote 24 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:24" title="Jump back to footnote 24 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:24" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:25">
+<p>Adjustment to PD or score. Locator: <code>code/m1_pd_scorecard.sas#L52</code>. Evidence: <code>E-R-M1-PACK-CODE-ADJ-1</code>.&#160;<a class="footnote-backref" href="#fnref:25" title="Jump back to footnote 25 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:25" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:26">
+<p>Override rule. Locator: <code>code/m1_pd_scorecard.sas#L61</code>. Evidence: <code>E-R-M1-PACK-CODE-OVR-1</code>.&#160;<a class="footnote-backref" href="#fnref:26" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+<li id="fn:27">
+<p>Override rule. Locator: <code>code/m1_pd_scorecard.sas#L63</code>. Evidence: <code>E-R-M1-PACK-CODE-OVR-2</code>.&#160;<a class="footnote-backref" href="#fnref:27" title="Jump back to footnote 27 in the text">&#8617;</a></p>
+</li>
+<li id="fn:28">
+<p>Number stated in the legacy document (6. Limitations): …6.3 Repayment status codes -2 and 0 rely on the 2018 interp…. Locator: <code>docs/legacy_model_doc.md#L126</code>. Evidence: <code>E-R-M1-PACK-DOC-NUM-8-1</code>.&#160;<a class="footnote-backref" href="#fnref:28" title="Jump back to footnote 28 in the text">&#8617;</a></p>
+</li>
+<li id="fn:29">
+<p>Number stated in the legacy document (6. Limitations): …6.3 Repayment status codes -2 and 0 rely on the 2018 interpretati…. Locator: <code>docs/legacy_model_doc.md#L126</code>. Evidence: <code>E-R-M1-PACK-DOC-NUM-8-2</code>.&#160;<a class="footnote-backref" href="#fnref:29" title="Jump back to footnote 29 in the text">&#8617;</a></p>
+</li>
+<li id="fn:30">
+<p>Legacy document: 6. Limitations. Locator: <code>docs/legacy_model_doc.md#L120-L131</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-8</code>.&#160;<a class="footnote-backref" href="#fnref:30" title="Jump back to footnote 30 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:30" title="Jump back to footnote 30 in the text">&#8617;</a></p>
+</li>
+<li id="fn:31">
+<p>Legacy document: 7. Governance. Locator: <code>docs/legacy_model_doc.md#L132-L143</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-9</code>.&#160;<a class="footnote-backref" href="#fnref:31" title="Jump back to footnote 31 in the text">&#8617;</a></p>
+</li>
+<li id="fn:32">
+<p>Computed tier (materiality x complexity). Source: <code>mrf.schemas.compute_tier</code>. Evidence: <code>E-R-M1-PACK-DATA-TIER</code>.&#160;<a class="footnote-backref" href="#fnref:32" title="Jump back to footnote 32 in the text">&#8617;</a></p>
+</li>
+<li id="fn:33">
+<p>Number stated in the legacy document (3. Methodology): …3.3 **Final characteristics.** The scorecard uses 10 characteristics. Bins are rig…. Locator: <code>docs/legacy_model_doc.md#L67</code>. Evidence: <code>E-R-M1-PACK-DOC-NUM-5-1</code>.&#160;<a class="footnote-backref" href="#fnref:33" title="Jump back to footnote 33 in the text">&#8617;</a></p>
+</li>
+<li id="fn:34">
+<p>Number stated in the legacy document (5. Implementation and decision rule): …mit increase (decision APPROVE) when its score is 540 or above, that is, bands A an…. Locator: <code>docs/legacy_model_doc.md#L114</code>. Evidence: <code>E-R-M1-PACK-DOC-NUM-7-1</code>.&#160;<a class="footnote-backref" href="#fnref:34" title="Jump back to footnote 34 in the text">&#8617;</a></p>
+</li>
+<li id="fn:35">
+<p>Legacy document: Cards Behavioural PD Scorecard. Locator: <code>docs/legacy_model_doc.md#L1-L19</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-1</code>.&#160;<a class="footnote-backref" href="#fnref:35" title="Jump back to footnote 35 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></body></html>

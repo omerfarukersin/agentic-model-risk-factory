@@ -1,0 +1,280 @@
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+WORK.PARMS.PARMS.SLIST.
+379         /**********************************************************************
+380         *   PRODUCT:   SAS
+381         *   VERSION:   9.4
+382         *   CREATOR:   External File Interface
+383         *   DATE:      07NOV26
+384         *   DESC:      Generated SAS Datastep Code
+385         *   TEMPLATE SOURCE:  (None Specified.)
+386         ***********************************************************************/
+387            data _null_;
+388            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+389            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+390            file '/home/u64643634/m1/out/coefficients.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+391            if _n_ = 1 then        /* write column names or labels */
+392             do;
+393               put
+394                  "Variable"
+395               ','
+396                  "DF"
+397               ','
+398                  "Estimate"
+399               ','
+400                  "StdErr"
+401               ','
+402                  "WaldChiSq"
+403               ','
+404                  "ProbChiSq"
+405               ','
+406                  "_ESTTYPE_"
+407               ;
+408             end;
+409           set  _X   end=EFIEOD;
+410               format Variable $13. ;
+411               format DF best32. ;
+412               format Estimate best32. ;
+413               format StdErr best32. ;
+414               format WaldChiSq best32. ;
+415               format ProbChiSq best32. ;
+416               format _ESTTYPE_ $4. ;
+417             do;
+418               EFIOUT + 1;
+419               put Variable $ @;
+420               put DF @;
+421               put Estimate @;
+422               put StdErr @;
+423               put WaldChiSq @;
+424               put ProbChiSq @;
+425               put _ESTTYPE_ $ ;
+426               ;
+427             end;
+428            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+429            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+430            run;
+13 records created in /home/u64643634/m1/out/coefficients.csv from _X.
+  
+  
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+WORK.PARMS.PARMS.SLIST.
+432         /**********************************************************************
+433         *   PRODUCT:   SAS
+434         *   VERSION:   9.4
+435         *   CREATOR:   External File Interface
+436         *   DATE:      07NOV26
+437         *   DESC:      Generated SAS Datastep Code
+438         *   TEMPLATE SOURCE:  (None Specified.)
+439         ***********************************************************************/
+440            data _null_;
+441            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+442            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+443            file '/home/u64643634/m1/out/scored.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+444            if _n_ = 1 then        /* write column names or labels */
+445             do;
+446               put
+447                  "ID"
+448               ','
+449                  "BAD_FLAG"
+450               ','
+451                  "SPLIT"
+452               ','
+453                  "OBS_MONTH"
+454               ','
+455                  "W_DLQ_CUR"
+456               ','
+457                  "W_DLQ_MAX5"
+458               ','
+459                  "W_DLQ_CNT6"
+460               ','
+461                  "W_REV_CNT6"
+462               ','
+463                  "W_NOUSE_CNT6"
+464               ','
+465                  "W_PIF_CNT6"
+466               ','
+467                  "W_UTIL_M1"
+468               ','
+469                  "W_PAYR_M1"
+470               ','
+471                  "W_LIMIT_BAL"
+472               ','
+473                  "W_PAYAMT_AVG3"
+474               ','
+475                  "W_AGE"
+476               ','
+477                  "W_BAL_GRW3"
+478               ','
+479                  "XB"
+480               ','
+481                  "PHAT"
+482               ','
+483                  "BAND"
+484               ','
+485                  "DECISION"
+486               ','
+487                  "OVR_CODE"
+488               ','
+489                  "PD"
+490               ','
+491                  "PD_ADJ"
+492               ','
+493                  "SCORE"
+494               ;
+495             end;
+496           set  _X   end=EFIEOD;
+497               format ID best32. ;
+498               format BAD_FLAG best32. ;
+499               format SPLIT $7. ;
+500               format OBS_MONTH $7. ;
+501               format W_DLQ_CUR best32. ;
+502               format W_DLQ_MAX5 best32. ;
+503               format W_DLQ_CNT6 best32. ;
+504               format W_REV_CNT6 best32. ;
+505               format W_NOUSE_CNT6 best32. ;
+506               format W_PIF_CNT6 best32. ;
+507               format W_UTIL_M1 best32. ;
+508               format W_PAYR_M1 best32. ;
+509               format W_LIMIT_BAL best32. ;
+510               format W_PAYAMT_AVG3 best32. ;
+511               format W_AGE best32. ;
+512               format W_BAL_GRW3 best32. ;
+513               format XB best32. ;
+514               format PHAT best32. ;
+515               format BAND $1. ;
+516               format DECISION $7. ;
+517               format OVR_CODE $3. ;
+518               format PD best32. ;
+519               format PD_ADJ best32. ;
+520               format SCORE best32. ;
+521             do;
+522               EFIOUT + 1;
+523               put ID @;
+524               put BAD_FLAG @;
+525               put SPLIT $ @;
+526               put OBS_MONTH $ @;
+527               put W_DLQ_CUR @;
+528               put W_DLQ_MAX5 @;
+529               put W_DLQ_CNT6 @;
+530               put W_REV_CNT6 @;
+531               put W_NOUSE_CNT6 @;
+532               put W_PIF_CNT6 @;
+533               put W_UTIL_M1 @;
+534               put W_PAYR_M1 @;
+535               put W_LIMIT_BAL @;
+536               put W_PAYAMT_AVG3 @;
+537               put W_AGE @;
+538               put W_BAL_GRW3 @;
+539               put XB @;
+540               put PHAT @;
+541               put BAND $ @;
+542               put DECISION $ @;
+543               put OVR_CODE $ @;
+544               put PD @;
+545               put PD_ADJ @;
+546               put SCORE ;
+547               ;
+548             end;
+549            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+550            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+551            run;
+30000 records created in /home/u64643634/m1/out/scored.csv from _X.
+  
+  
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+WORK.PARMS.PARMS.SLIST.
+553         /**********************************************************************
+554         *   PRODUCT:   SAS
+555         *   VERSION:   9.4
+556         *   CREATOR:   External File Interface
+557         *   DATE:      07NOV26
+558         *   DESC:      Generated SAS Datastep Code
+559         *   TEMPLATE SOURCE:  (None Specified.)
+560         ***********************************************************************/
+561            data _null_;
+562            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+563            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+564            file '/home/u64643634/m1/out/score_bands.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+565            if _n_ = 1 then        /* write column names or labels */
+566             do;
+567               put
+568                  "SPLIT"
+569               ','
+570                  "BAND"
+571               ','
+572                  "N"
+573               ','
+574                  "N_BAD"
+575               ','
+576                  "BAD_RATE"
+577               ','
+578                  "SCORE_MIN"
+579               ','
+580                  "SCORE_MAX"
+581               ;
+582             end;
+583           set  _X   end=EFIEOD;
+584               format SPLIT $7. ;
+585               format BAND $1. ;
+586               format N best32. ;
+587               format N_BAD best32. ;
+588               format BAD_RATE best32. ;
+589               format SCORE_MIN best32. ;
+590               format SCORE_MAX best32. ;
+591             do;
+592               EFIOUT + 1;
+593               put SPLIT $ @;
+594               put BAND $ @;
+595               put N @;
+596               put N_BAD @;
+597               put BAD_RATE @;
+598               put SCORE_MIN @;
+599               put SCORE_MAX ;
+600               ;
+601             end;
+602            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+603            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+604            run;
+18 records created in /home/u64643634/m1/out/score_bands.csv from _X.
+  
+  
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+WORK.PARMS.PARMS.SLIST.
+606         /**********************************************************************
+607         *   PRODUCT:   SAS
+608         *   VERSION:   9.4
+609         *   CREATOR:   External File Interface
+610         *   DATE:      07NOV26
+611         *   DESC:      Generated SAS Datastep Code
+612         *   TEMPLATE SOURCE:  (None Specified.)
+613         ***********************************************************************/
+614            data _null_;
+615            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+616            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+617            file '/home/u64643634/m1/out/ifrs9_pd_feed.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+618            if _n_ = 1 then        /* write column names or labels */
+619             do;
+620               put
+621                  "ID"
+622               ','
+623                  "OBS_MONTH"
+624               ','
+625                  "PD_ADJ"
+626               ;
+627             end;
+628           set  _X   end=EFIEOD;
+629               format ID best32. ;
+630               format OBS_MONTH $7. ;
+631               format PD_ADJ best32. ;
+632             do;
+633               EFIOUT + 1;
+634               put ID @;
+635               put OBS_MONTH $ @;
+636               put PD_ADJ ;
+637               ;
+638             end;
+639            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+640            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+641            run;
+30000 records created in /home/u64643634/m1/out/ifrs9_pd_feed.csv from _X.
+  
+  

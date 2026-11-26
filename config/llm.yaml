@@ -1,0 +1,23 @@
+# LLM roles -> models (DECISIONS D-027, D-029). Pin exact model IDs; the gateway records the served version.
+provider: gemini
+roles:
+  fast:      {model: gemini-3.5-flash-lite, fallback: [gemini-3.5-flash]}
+  strong:    {model: gemini-3.5-flash, fallback: [gemini-3.5-flash-lite]}
+  coder:     {model: gemini-3.5-flash, fallback: [gemini-3.5-flash-lite]}
+  validator: {model: gemini-3.8-flash, fallback: [gemini-3.5-flash, gemini-3.5-flash-lite], thinking_level: low}  # writes up rule hits; long reasoning ran out of budget
+generation:
+  temperature: 0          # reasoning models may ignore it; record/replay guarantees reproducibility
+  max_output_tokens: 8192
+retry:
+  attempts: 2             # per model, on 429/503, before falling back (a daily-quota 429 falls back at once)
+  backoff_seconds: 20      # one wait of 20 s: on the free tier, requests that fail with 503 still count (D-047)
+# Test-only second provider (D-079): MRF_LLM_PROVIDER=deepseek replaces the roles above. Its answers are keyed
+# apart from Gemini's, and runs on it are labelled by provider; Gemini stays the default and the headline.
+deepseek:
+  roles:
+    fast:      {model: deepseek-flash, fallback: []}
+    strong:    {model: deepseek-flash, fallback: []}
+    coder:     {model: deepseek-flash, fallback: []}
+    validator: {model: deepseek-v4-pro, fallback: [deepseek-flash], thinking_level: low}
+cache:
+  dir: tests/fixtures/llm_cache   # replay cache, committed so CI and the demo need no keys

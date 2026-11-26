@@ -1,0 +1,17 @@
+{
+ "agent": "discover",
+ "finish_reason": "STOP",
+ "key": "196ffb0438b88557f3baf12ba852b0923217782d7e14842c7e5f6b65c37f662b",
+ "model_requested": "gemini-3.5-flash-lite",
+ "model_served": "gemini-3.5-flash-lite",
+ "prompt_sha256": "6a2dcc0bbecbe146bf445d0168eee3a6f30639bb5fedaf0a9bad64ff27dc16dd",
+ "recorded_at": "2026-11-05T09:07:08.010527+00:00",
+ "role": "fast",
+ "text": "{\n  \"purpose\": \"Rank new applications for unsecured private loans by their risk of not being repaid as agreed using a logistic regression scorecard.\",\n  \"intended_use\": \"Accept or decline new applications for unsecured private loans at the point of application.\",\n  \"model_type\": \"Logistic regression scorecard (WoE)\",\n  \"materiality_rationale\": \"Classified as Tier 1 by code due to its direct role in credit decisioning and retail portfolio risk exposure under PRA SS1/23.\",\n  \"complexity_rationale\": \"Standard statistical model using WoE transformations and a binomial GLM (logistic regression) implemented in R.\"\n}",
+ "thinking_level": null,
+ "usage": {
+  "input": 3178,
+  "output": 138,
+  "thinking": 0
+ }
+}

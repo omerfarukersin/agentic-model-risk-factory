@@ -1,0 +1,60 @@
+# Agent cards: Proofline's own LLM agents, registered and tiered in the model inventory (P5, contract C12).
+# Under SS1/23 our agents are models (1.1(a)); the hosted LLM is a vendor model (2.6).
+# Tier rule: any LLM or agentic method sets complexity to 3; human gates are mitigants, not a lower tier.
+# The served model version and the live monitoring metrics are added at run time.
+agents:
+  - agent_id: discover
+    name: Discover agent
+    purpose: Draft the inventory record (at most 10 fields); code extracts the facts and computes the tier
+    tier: 2
+    llm_role: fast
+    prompt_version: discover-v2
+    tools: [manifest reader, SAS/R/Python extractors, deterministic tiering]
+    autonomy: Draft only
+    human_gate: G1 (model developer confirms facts; independent validator approves tier and thresholds)
+    limitations: [May miss dependencies outside the repository, Claimed inventory fields are untrusted]
+    monitoring_metrics: [G1 edit rate, owner-input questions raised]
+  - agent_id: document
+    name: Document agent
+    purpose: Draft evidence-linked documentation (D2, D3, D4, D8, D9, D10) and documentation-drift findings
+    tier: 2
+    llm_role: strong
+    prompt_version: document-v2
+    tools: [code facts, legacy document passages, evidence list, free-digit checker]
+    autonomy: Draft only
+    human_gate: G2 (model developer)
+    limitations: [Can miss drift that is not visible in code, Narrative quality depends on the evidence list]
+    monitoring_metrics: [drift recall vs answer keys, free digits blocked, G2 edit rate]
+  - agent_id: redevelop
+    name: Redevelop agent
+    purpose: Explain in plain English the parity failures that deterministic detectors find, and the catalogued fix that code applies
+    tier: 1
+    llm_role: coder
+    prompt_version: redevelop-v2
+    tools: [literal porter, sandboxed runner, parity engine L0-L4, gotcha detectors G1 G4 G5 G7 G9]
+    autonomy: "Fixed sequence: a literal port, then the deterministic fix once a named model developer approves it at G3 (parity.yaml caps Run B at 4 iterations); the LLM only writes the explanation (up to 3 attempts)"
+    human_gate: G3 (model developer, named)
+    limitations: [Only diagnoses causes in the gotcha catalogue; anything else escalates to a human]
+    monitoring_metrics: [parity levels passed, iterations to green, first-pass failure rate]
+  - agent_id: validator
+    name: Independent validator agent
+    purpose: Draft finding text and SS1/23 clause tags from whitelisted evidence; never proposes an opinion
+    tier: 1
+    llm_role: validator
+    prompt_version: validator-v2
+    tools: [read-only evidence store, threshold ratings computed by code, SS1/23 checklist]
+    autonomy: Draft findings only
+    human_gate: G4 (independent validator, different person from G3)
+    limitations: [Same model provider as the builder agents in this prototype (D-029), Cannot see developer reasoning by design]
+    monitoring_metrics: [findings accepted vs edited, seeded-defect recall, outsider held-out recall]
+  - agent_id: report
+    name: Report writer
+    purpose: Write the executive summary and narratives using placeholders only; tables come from code
+    tier: 2
+    llm_role: strong
+    prompt_version: report-v2
+    tools: [placeholder renderer, free-digit checker, coverage mapping]
+    autonomy: Draft only
+    human_gate: G5 (approver)
+    limitations: [Narrative only; cannot change findings, severities or the opinion]
+    monitoring_metrics: [free digits blocked, G5 edit rate]

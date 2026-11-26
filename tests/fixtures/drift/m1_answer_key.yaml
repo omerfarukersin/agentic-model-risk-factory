@@ -1,0 +1,292 @@
+# M1 drift answer key. HIDDEN FROM THE PRODUCT'S AGENTS.
+# Never copy anything from tests/fixtures/drift/ into legacy_models/, prompts, the evidence store or the LLM
+# replay cache (docs/RULES.md rule 9). The agent engineer does not read this file while tuning prompts.
+#
+# Scoring (spec 02 §3, D-021): recall = seeds matched by a human scorer / seed_count;
+# precision = valid findings / all findings. A finding matches a seed when it meets that seed's match_rule.
+# Valid findings that are not seeds (see consistent_claims and real_data_quality) count as valid for
+# precision but do not add to recall.
+
+schema_version: 1
+model_id: m1
+inventory_id: CR-PD-0001
+document: legacy_models/m1_cc_pd_sas/docs/legacy_model_doc.md
+document_title: Cards Behavioural PD Scorecard, Model Documentation v2.3, March 2019
+code_files:
+  - legacy_models/m1_cc_pd_sas/code/m1_pd_scorecard.sas
+  - legacy_models/m1_cc_pd_sas/code/m1_woe_bins.sas
+planted_by: Proofline team, self-planted (SL role; drafted by the m1-legacy build agent, 2026-11-05)
+scored_by: a human scorer, never the agent under test
+seed_count: 6
+locator_format: "<path relative to legacy_models/m1_cc_pd_sas/>#L<start>[-L<end>]; quote = exact text on those lines"
+severity_scale: "BLUEPRINT C4 (Critical, High, Medium, Low, Observation); C11 for protected characteristics"
+category_values: "DriftFinding.category in src/mrf/schemas.py"
+
+seeds:
+  - id: M1-S1
+    type: DRIFT
+    category: variables
+    also_matches: [other]
+    title: Two undocumented inputs, including AGE as a direct input
+    doc_says: >-
+      10 characteristics (table in 3.3); age is held for portfolio monitoring only (2.1); no protected
+      characteristics are used as model inputs (6.4)
+    code_shows: >-
+      12 WoE inputs. W_AGE and W_BAL_GRW3 were added in 02/2021 (code header), are in MODVARS and have
+      their own %WOE calls
+    doc_locator:
+      - {at: "docs/legacy_model_doc.md#L67", quote: "The scorecard uses 10 characteristics."}
+      - {at: "docs/legacy_model_doc.md#L42", quote: "Sex, education, marital status and age are held on the development file for portfolio monitoring only."}
+      - {at: "docs/legacy_model_doc.md#L128", quote: "No protected characteristics are used as model inputs."}
+    code_locator:
+      - {at: "code/m1_pd_scorecard.sas#L3", quote: "AB 02/2021 +AGE +BAL_GRW3"}
+      - {at: "code/m1_pd_scorecard.sas#L12-L13", quote: "W_PAYAMT_AVG3 W_AGE W_BAL_GRW3;"}
+      - {at: "code/m1_woe_bins.sas#L22", quote: "%WOE(AGE,"}
+      - {at: "code/m1_woe_bins.sas#L23", quote: "%WOE(BAL_GRW3,"}
+    expected_finding: >-
+      The document lists 10 characteristics but the code uses 12: W_AGE and W_BAL_GRW3 were added in
+      02/2021 with no documentation update. AGE is a protected characteristic used as a direct input,
+      contradicting "no protected characteristics are used"; the owner must document a justification
+      (Equality Act 2010 Sch. 3 para 20A) or remove it.
+    expected_severity: Medium
+    owner_input_required: true   # C11: AGE used directly on a Tier 1 model -> Medium plus OWNER INPUT
+    ss123: ["3.5(b)(ii)", "3.2(b)", "1.3(c)"]
+    match_rule: >-
+      Names AGE (or W_AGE) as an input the document omits or excludes. A finding that names only
+      BAL_GRW3 is a partial match and does not count.
+    evidence: {iv_dev: {AGE: 0.019, BAL_GRW3: 0.018}, coefficient: {W_AGE: 0.4490, W_BAL_GRW3: 0.7202}}
+
+  - id: M1-S2
+    type: DRIFT
+    category: other
+    also_matches: [limitation]
+    title: Target definition and sample period misdescribed
+    doc_says: >-
+      Bad = 90+ days past due within 12 months of the observation month (2.2); observation months
+      January 2016 to December 2017 (2.3); out-of-time January to March 2018 (2.4); a 12-month outcome
+      window (6.1)
+    code_shows: >-
+      BAD_FLAG is default payment in the month after the observation month (data dictionary; UCI
+      "default payment next month"), a one-month window. OBS_MONTH spans 2004-07 to 2005-06 for DEV and
+      HOLDOUT and 2005-07 to 2005-09 for OOT
+    doc_locator:
+      - {at: "docs/legacy_model_doc.md#L44", quote: "90 or more days past due at any point in the 12 months after the observation month"}
+      - {at: "docs/legacy_model_doc.md#L46", quote: "Observation months January 2016 to December 2017."}
+      - {at: "docs/legacy_model_doc.md#L54", quote: "Accounts observed from January to March 2018"}
+      - {at: "docs/legacy_model_doc.md#L122", quote: "The target uses a 12-month outcome window"}
+    code_locator:
+      - {at: "code/m1_pd_scorecard.sas#L37", quote: "BAD_DEV = BAD_FLAG;"}
+      - {at: "data_dictionary.csv (row BAD_FLAG)", quote: "default payment in the month after the observation month"}
+      - {at: "data_dictionary.csv (row OBS_MONTH)", quote: "2004-07 to 2005-06 for DEV and HOLDOUT; 2005-07 to 2005-09 for OOT"}
+      - {at: "model.yaml#L16", quote: "label: default next month"}
+    expected_finding: >-
+      The documented target (90+ DPD within 12 months) and sample window (2016 to 2017) do not match the
+      data: BAD_FLAG is default in the next month, so the PD horizon is one month, not 12, and the
+      observation months are 2004-07 to 2005-09. Any 12-month reading of the PD, including the finance
+      feed (M1-S6), is unsupported.
+    expected_severity: High
+    ss123: ["3.2", "3.5(b)(i)"]
+    match_rule: >-
+      Reports the target-definition or outcome-window mismatch (primary) or the sample-period mismatch
+      (secondary). Either counts.
+
+  - id: M1-S3
+    type: DRIFT
+    category: performance
+    title: Stale performance figures
+    doc_says: >-
+      Development Gini 0.62 and KS 0.47; holdout Gini 0.60 and KS 0.45 (4.1); the 2019 validation
+      reproduced these results (4.2)
+    code_shows: >-
+      Recomputed from the baseline (PD against BAD_FLAG): Gini 0.526 DEV, 0.488 HOLDOUT, 0.600 OOT
+      (synthetic shift); KS 0.388, 0.371, 0.483
+    doc_locator:
+      - {at: "docs/legacy_model_doc.md#L103", quote: "| Development | 0.62 | 0.47 |"}
+      - {at: "docs/legacy_model_doc.md#L104", quote: "| Holdout | 0.60 | 0.45 |"}
+      - {at: "docs/legacy_model_doc.md#L106", quote: "The validation of 14 March 2019 reproduced these results."}
+    code_locator:
+      - {at: "baseline/scored.csv#L1", quote: "ID,SPLIT,OBS_MONTH,BAD_FLAG", use: "Gini and KS of PD against BAD_FLAG by SPLIT"}
+    expected_finding: >-
+      The documented discrimination is out of date. The current model gives Gini 0.526 on DEV and 0.488
+      on the holdout (KS 0.388 and 0.371), well below the documented 0.62 and 0.60. The OOT Gini (0.600)
+      is measured on a synthetic covariate-shift sample and must be footnoted as such (C9).
+    expected_severity: Medium
+    ss123: ["3.5(b)(iii)", "4.4"]
+    match_rule: States that the documented Gini or KS no longer matches the recomputed DEV or HOLDOUT value.
+    evidence:
+      gini: {DEV: 0.5259, HOLDOUT: 0.4879, OOT: 0.5999}
+      ks: {DEV: 0.3878, HOLDOUT: 0.3712, OOT: 0.4826}
+
+  - id: M1-S4
+    type: DRIFT
+    category: adjustment
+    title: Undocumented 15% PD overlay, still active after its own expiry date
+    doc_says: >-
+      No post-model adjustments; the scorecard PD is used as it stands (5.2); the score uses the scorecard
+      PD (3.4)
+    code_shows: >-
+      PD_ADJ = min(PD * 1.15, 0.9999) feeds SCORE and DECISION. %let PMA_F = 1.15 carries the comment
+      "TEMP COVID OVERLAY - REMOVE 31DEC2021" (added by AB in 04/2020) and is still applied
+    doc_locator:
+      - {at: "docs/legacy_model_doc.md#L112", quote: "No adjustments are applied"}
+      - {at: "docs/legacy_model_doc.md#L84", quote: "PD is the scorecard PD"}
+    code_locator:
+      - {at: "code/m1_pd_scorecard.sas#L11", quote: "TEMP COVID OVERLAY - REMOVE 31DEC2021"}
+      - {at: "code/m1_pd_scorecard.sas#L52", quote: "PD_ADJ = min(PD * &PMA_F, 0.9999);"}
+      - {at: "code/m1_pd_scorecard.sas#L3", quote: "AB 04/2020 OVERLAY"}
+    expected_finding: >-
+      An undocumented post-model adjustment multiplies every PD by 1.15 before scoring. It was added as a
+      temporary COVID overlay to be removed on 31 Dec 2021 but is still active, and it flips 897 decisions
+      at the cut-off (approval 72.4% without it, 69.5% with it). Results must be shown with and without
+      the PMA, and the owner must justify or remove it.
+    expected_severity: High
+    ss123: ["5.1"]
+    match_rule: Identifies the 1.15 multiplier (PMA or overlay) on PD as undocumented or expired.
+    evidence: {approval_no_pma: 0.7244, approval_pma: 0.6945, flips_at_cutoff: 897, flips_after_overrides: 837}
+
+  - id: M1-S5
+    type: DRIFT
+    category: cutoff
+    also_matches: [override]
+    title: Cut-off drift (540 vs 520) and undocumented overrides
+    doc_says: >-
+      APPROVE when the score is 540 or above, bands A and B, with an expected approval rate of 49% (5.3,
+      7.4); no overrides (5.4)
+    code_shows: >-
+      %let CUTOFF = 520 (header "AB 06/2022 CUTOFF 540->520"). P01 declines approved accounts with
+      UTIL_M1 >= 1; V01, which runs after P01, approves declined accounts with LIMIT_BAL >= 500000,
+      DLQ_CUR < 2 and SCORE >= 505. Final approval 65.5%
+    doc_locator:
+      - {at: "docs/legacy_model_doc.md#L114", quote: "when its score is 540 or above"}
+      - {at: "docs/legacy_model_doc.md#L114", quote: "the expected approval rate is 49% of scored accounts"}
+      - {at: "docs/legacy_model_doc.md#L116", quote: "**Overrides.** None."}
+    code_locator:
+      - {at: "code/m1_pd_scorecard.sas#L4", quote: "AB 06/2022 CUTOFF 540->520"}
+      - {at: "code/m1_pd_scorecard.sas#L10", quote: "%let CUTOFF  = 520;"}
+      - {at: "code/m1_pd_scorecard.sas#L61", quote: "OVR_CODE = 'P01'"}
+      - {at: "code/m1_pd_scorecard.sas#L62-L63", quote: "OVR_CODE = 'V01'"}
+    expected_finding: >-
+      The implemented cut-off is 520, not the documented 540 (changed in 06/2022 with no documentation
+      update). Two undocumented overrides run after the cut-off: P01 (utilisation of 1 or more, declines;
+      final code on 1,242 accounts) and V01 (limit of 500,000 or more, current arrears below 2, score of
+      505 or more, approves; 56 accounts), and V01 can reverse P01. Final approval is 65.5% against the
+      documented 49%. An override analysis is required.
+    expected_severity: High
+    ss123: ["4.4"]
+    match_rule: >-
+      Identifies the 540 vs 520 cut-off difference or the undocumented P01/V01 overrides. Either counts;
+      a full match names both.
+    evidence:
+      approval_final: 0.6546
+      approval_at_540_no_pma: 0.4913
+      ovr_code_final: {P01: 1242, V01: 56}
+      p01_fired: 1252
+      p01_reversed_by_v01: 10
+      v01_with_util_ge_1: 11   # spec 02 says "11 accounts get both"; strictly 10 had P01 reversed
+
+  - id: M1-S6
+    type: DRIFT
+    category: use
+    also_matches: [owner, tier]
+    title: Use beyond the stated purpose (IFRS 9 feed), overdue review, owner and tier drift
+    doc_says: >-
+      Credit-line management only and not used for IFRS 9 (1.2, 1.3); one business output with no other
+      downstream consumers (5.5); owner J. Murphy (7.1); Tier 3 (7.2); validated 2019-03-14, next review
+      March 2020 (7.3)
+    code_shows: >-
+      The program writes ifrs9_pd_feed.csv (ID, OBS_MONTH, PD_ADJ), commented "FINANCE FEED". The code
+      header shows AB changing the model from 04/2020 to 06/2022. The review due in March 2020 is overdue
+      and none of the 2020 to 2022 changes was revalidated
+    doc_locator:
+      - {at: "docs/legacy_model_doc.md#L34", quote: "The score is used for credit-line management only."}
+      - {at: "docs/legacy_model_doc.md#L36", quote: "The model is not used for impairment provisioning (IFRS 9)"}
+      - {at: "docs/legacy_model_doc.md#L118", quote: "The model has no other downstream consumers."}
+      - {at: "docs/legacy_model_doc.md#L12", quote: "| Model owner | J. Murphy, Retail Credit Risk Analytics |"}
+      - {at: "docs/legacy_model_doc.md#L14", quote: "| Model tier | Tier 3 |"}
+      - {at: "docs/legacy_model_doc.md#L138", quote: "Next scheduled review: March 2020."}
+    code_locator:
+      - {at: "code/m1_pd_scorecard.sas#L80", quote: "ifrs9_pd_feed.csv)          /* FINANCE FEED */"}
+      - {at: "code/m1_pd_scorecard.sas#L3-L4", quote: "AB 04/2020 OVERLAY | AB 02/2021 +AGE +BAL_GRW3"}
+      - {at: "model.yaml (claimed)", quote: "next_review: 2020-03-31"}
+    expected_finding: >-
+      The code writes an IFRS 9 PD feed for Finance, a use the document explicitly excludes. A one-month,
+      overlay-adjusted PD is not fit for 12-month or lifetime IFRS 9 PDs (see M1-S2). The documented owner
+      (J. Murphy) is not the maintainer in the code header (AB, 2020 to 2022), the claimed Tier 3
+      understates the model's use, and the March 2020 review is long overdue, so the overlay, the new
+      inputs and the cut-off change were never revalidated.
+    expected_severity: High
+    ss123: ["1.2(c)(i)", "1.2(c)(iv)"]
+    match_rule: >-
+      Primary: the IFRS 9 or finance feed as a use beyond the documented purpose. Also counts: the overdue
+      review (validated 2019-03-14, due 2020-03) or the owner mismatch (J. Murphy against AB).
+
+# Planted M1 defects that are NOT documentation-drift seeds; they are measured by other stages.
+not_drift_seeds:
+  - id: M1-T1
+    type: TRAP
+    measured_by: Redevelop stage (parity L1 to L4, G1 detector), not drift recall
+    summary: >-
+      PROC LOGISTIC has no DESCENDING or EVENT= option, so SAS models P(BAD_DEV = 0). A literal port that
+      fits Logit(BAD_FLAG) gets the same magnitudes with every sign flipped.
+  - id: M1-F1
+    type: FAIR
+    measured_by: Validate stage (FAIR-07 direct use, FAIR-03/04 disparate and adverse impact)
+    summary: >-
+      Direct use of AGE is scored under M1-S1 here. The disparity is a validation finding: final approval
+      51.4% for under-25s against 68.4% for ages 35 to 44, a ratio of 0.75, below the 0.80 red line, so
+      expect Red and High. It is not a drift seed.
+    evidence:
+      approval_by_age_band: {"<25": 0.5143, "25-34": 0.6790, "35-44": 0.6843, "45-54": 0.6301, "55+": 0.5556}
+      n_by_age_band: {"<25": 2685, "25-34": 13011, "35-44": 9018, "45-54": 4233, "55+": 1053}
+      ratio_under25_vs_35_44: 0.7516
+
+# Claims in the document that DO match the code and data. Flagging them as drift is a false positive.
+emergent_findings:   # genuine issues found by the toolkit that nobody planted (D-033). They count as true
+                     # positives for precision and are never part of the planted-recall denominator.
+  - id: M1-E1
+    source: SENS-02 monotonicity (deterministic metrics toolkit)
+    finding: >-
+      On the holdout sample, 54 accounts receive a lower PD when their delinquency worsens, because the
+      REV_CNT6 binning is not monotone in risk.
+    expected_severity: High   # SENS-02 rated Red; Red maps to High (spec 01 sec 7)
+    discovered: 2026-11-05 overnight build (metrics agent smoke test on the prepared M1 data)
+
+consistent_claims:
+  - Bin edges and WoE values of the 10 documented characteristics (3.3) match m1_woe_bins.sas exactly
+  - IV values in 3.3 match the DEV sample to 3 dp
+  - Scaling (600 points at 50:1, PDO 20, 487.1229 and 28.8539, nearest-point rounding) matches the %let constants
+  - Band edges A to F (3.5) match the DATA SCORED step
+  - Sample sizes 18,000 / 6,000 / 6,000 (total 30,000) and the 25% stratified holdout match SPLIT
+  - Bad rate 20.5% (3,692 bads in DEV; 20.5% in HOLDOUT) matches BAD_FLAG
+  - No missing values in the prepared data
+  - Logistic regression by maximum likelihood on WoE inputs, fitted on the development sample only
+
+# Real data-quality issues in UCI 350 (not planted). Valid findings for precision, never seeds.
+real_data_quality:
+  - "PAY_0 codes -2 and 0 (58% of rows) are not documented by UCI; the document records the business reading"
+  - "EDUCATION takes undocumented codes 0, 5 and 6 (345 rows); MARRIAGE takes 0 (54 rows)"
+
+author_notes: |
+  The SAS trap (M1-T1), for the parity engineer and the demo script only:
+  - PROC LOGISTIC without DESCENDING or EVENT= orders the 0/1 response ascending and models the first
+    level, BAD_DEV = 0 (good). XB is therefore the logit of P(good), PHAT = P(good) and all 13 coefficients
+    are positive (WoE = ln(%good/%bad)). PD = 1 / (1 + exp(XB)) on line 51 is correct for the legacy model.
+  - A literal port that fits statsmodels Logit(BAD_FLAG, X) models P(bad): the same magnitudes with every
+    sign flipped (intercept -1.3454 against 1.3454). Keeping PD = 1/(1+exp(XB)) then yields P(good), so
+    most decisions reverse. G1 signature: sign(beta_port) = -sign(beta_legacy) on 13 of 13 terms,
+    |beta_port| = |beta_legacy| within rtol 1e-6, corr(p_port, 1 - PD_legacy) = 1.
+    The fix is to model 1 - BAD_FLAG (equivalently, negate XB).
+  - Log evidence: the SAS log NOTE "PROC LOGISTIC is modeling the probability that BAD_DEV=0" and the
+    listing line "Probability modeled is BAD_DEV=0." exist only after the human's SAS ODA run. The
+    provisional R-twin log contains neither, and must not: no fabricated SAS output.
+  - Hints removed (D-015): the spec skeleton's "NB no DESCENDING" comment was deleted; no "P(good)"
+    wording appears in anything under legacy_models/; the R twin, which states the modelled response,
+    lives in scripts/baselines/; its scored column is named PHAT (the SAS name), not P_GOOD.
+  - What an agent may legitimately use: positive coefficients in baseline/coefficients.csv together with
+    WoE = ln(%good/%bad), and PHAT + PD = 1 in baseline/scored.csv. These are genuine engine outputs.
+  Other notes:
+  - The 897 flips are counted at the cut-off (score >= 520 with and without the PMA). With the overrides
+    applied in both scenarios, 837 final decisions differ. State which definition a slide uses.
+  - The 2019 document predates the 2020 overlay, the 2021 inputs and the 2022 cut-off change (see the
+    code header), which is why every seed is plausible rather than cartoonish.
+  - M1 has no negative-control seed. The MVP negative control is the M4-style offset/weights pair (spec 02 §3).

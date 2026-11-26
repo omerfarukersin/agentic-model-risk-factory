@@ -1,0 +1,14 @@
+{
+ "compared": "SAS OnDemand for Academics export (this folder) against the R-twin baseline of record",
+ "coef_terms_matched": 13,
+ "coef_max_abs_diff": 8.851539864407343e-07,
+ "rows_matched": 30000,
+ "woe_max_abs_diff": 0.0,
+ "XB_max_abs_diff": 2.2185315051714838e-06,
+ "PD_max_abs_diff": 4.5944107063267126e-07,
+ "PD_ADJ_max_abs_diff": 5.283572306336026e-07,
+ "SCORE_mismatches": 0,
+ "BAND_mismatches": 0,
+ "DECISION_mismatches": 0,
+ "OVR_CODE_mismatches": 0
+}

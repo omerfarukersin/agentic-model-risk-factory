@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Model documentation · Private loan application scorecard</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><meta name=viewport content='width=device-width,initial-scale=1'><style>
+:root{--ink:#18212d;--muted:#5a6472;--rule:#d5dae1;--accent:#0b6b63;--soft:#eef5f4}
+body{font:15px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);max-width:1080px;margin:32px auto;padding:0 20px}
+h1{font-size:26px;border-bottom:2px solid var(--accent);padding-bottom:6px}h2{font-size:19px;margin-top:30px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}th,td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}blockquote{border-left:3px solid var(--accent);margin:12px 0;padding:4px 14px;color:var(--muted);background:var(--soft)}
+code{font-size:12px;color:var(--muted)}.rag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.rag-green{background:#dff3e4;color:#1d6b33}.rag-amber{background:#fff1d6;color:#8a5a00}.rag-red{background:#fde0e0;color:#a32121}.rag-na{background:#eceff3;color:#5a6472}
+.footnote{font-size:12.5px;color:var(--muted)}
+</style></head><body><h1>Model documentation · Private loan application scorecard</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D0 · Document control</strong></td>
+<td>Model m2 · inventory ID CR-APP-0002 · generated 2026-11-15 22:53 UTC by Proofline (Document agent, prompt document-v2, model gemini-3.5-flash-lite) · run R-M2-PACK · status: draft, awaiting G2</td>
+</tr>
+</tbody>
+</table>
+<h2>D1 · Summary</h2>
+<p>Rank new applications for unsecured private loans by their risk of not being repaid as agreed using a logistic regression scorecard. Computed tier: <strong>Tier 1</strong> (the old inventory claims Tier 2). 3 documentation-drift item(s) and 3 open owner question(s) are listed below.</p>
+<h2>D2 · Purpose, scope and use</h2>
+<p>The scorecard ranks new applications for unsecured private loans by their risk of not being repaid as agreed, as stated in the legacy document <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. Underwriting uses the score to accept or decline each application at the point of application <sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<p>The scorecard does not set prices or credit limits, and manual referrals are handled by underwriting outside the model <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<h2>D3 · Data</h2>
+<p>The model data contains 1,000<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> rows with an event rate of 30.0%<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> <sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup>. The development sample contains 700<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> rows with an event rate of 30.0%<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> <sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup> <sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup>.</p>
+<p>The holdout sample contains 300<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> rows with an event rate of 30.0%<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> <sup id="fnref2:6"><a class="footnote-ref" href="#fn:6">6</a></sup> <sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup>. Protected or proxy attributes present in the data include age <sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup> <sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup>.</p>
+<h2>D4 · Methodology</h2>
+<p>The scorecard uses 10<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> model inputs in the code <sup id="fnref2:10"><a class="footnote-ref" href="#fn:10">10</a></sup> and applies logistic regression <sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup>.</p>
+<p>The scaling constants in the code are set to PTS0 equals 600<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup>, ODDS0 equals PTS0 &lt;- 600; ODDS0 &lt;- 1/19; PDO &lt;- 50     # scaling (bad:good odds)<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup>, and PDO equals 50<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup> <sup id="fnref2:12"><a class="footnote-ref" href="#fn:12">12</a></sup> <sup id="fnref2:13"><a class="footnote-ref" href="#fn:13">13</a></sup> <sup id="fnref2:14"><a class="footnote-ref" href="#fn:14">14</a></sup>. The decision threshold cut-off in the code is set to CUTOFF equals 450<sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup>.</p>
+<h2>D8 · Limitations and expert judgement</h2>
+<p>The sample is small, comprising 1,000<sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup> applications, so the weight of evidence of small classes is uncertain <sup id="fnref2:16"><a class="footnote-ref" href="#fn:16">16</a></sup>.</p>
+<p>Applicant age is used, which is a protected characteristic under the Equality Act 3<sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup> <sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">9</a></sup>.</p>
+<h2>D9 · Documentation drift register</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Legacy document says</th>
+<th>Code does</th>
+<th>Impact</th>
+<th>Severity</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRIFT-01</td>
+<td>tier</td>
+<td>Model tier is stated as 2<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup> in the legacy document</td>
+<td>Computed tier is evaluated as Tier 1<sup id="fnref:19"><a class="footnote-ref" href="#fn:19">19</a></sup></td>
+<td>Discrepancy in governance tier classification between documentation and system metadata.</td>
+<td>High</td>
+<td><code>DATA-TIER</code>, <code>DOC-NUM-1-2</code></td>
+</tr>
+<tr>
+<td>DRIFT-02</td>
+<td>cutoff</td>
+<td>Decision rule specifies acceptance if score is 500<sup id="fnref:20"><a class="footnote-ref" href="#fn:20">20</a></sup> or higher</td>
+<td>Code applies threshold CUTOFF equals 450<sup id="fnref2:15"><a class="footnote-ref" href="#fn:15">15</a></sup></td>
+<td>Different score thresholds are used for accepting or declining applications between documentation and code implementation.</td>
+<td>High</td>
+<td><code>CODE-CONST-CUTOFF</code>, <code>DOC-NUM-11-1</code></td>
+</tr>
+<tr>
+<td>DRIFT-03</td>
+<td>other</td>
+<td>Scaling odds are defined with good:bad odds of 50<sup id="fnref:21"><a class="footnote-ref" href="#fn:21">21</a></sup>:1<sup id="fnref:22"><a class="footnote-ref" href="#fn:22">22</a></sup></td>
+<td>Code defines ODDS0 as PTS0 &lt;- 600; ODDS0 &lt;- 1/19; PDO &lt;- 50 # scaling (bad:good odds)<sup id="fnref3:13"><a class="footnote-ref" href="#fn:13">13</a></sup></td>
+<td>Inconsistent odds ratio baseline used in score scaling formulas.</td>
+<td>Low</td>
+<td><code>CODE-CONST-ODDS0</code>, <code>DOC-NUM-9-2</code></td>
+</tr>
+</tbody>
+</table>
+<h2>D10 · Open items</h2>
+<ul>
+<li>OWNER INPUT REQUIRED: Confirm whether the model tier should be updated in the documentation to match current computed tier status.</li>
+<li>OWNER INPUT REQUIRED: Reconcile the discrepancy between the legacy decision rule cut-off score and the cut-off implemented in the scoring code.</li>
+<li>OWNER INPUT REQUIRED: Verify the intended baseline odds parameters used in score scaling against the deployed configuration.</li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Legacy document: 1. Purpose and use. Locator: <code>docs/legacy_model_doc.md#L13-L18</code>. Evidence: <code>E-R-M2-PACK-DOC-SEC-2</code>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>Rows in the model data. Source: <code>data/prepared/m2_south_german_prepared.csv</code>. Evidence: <code>E-R-M2-PACK-DATA-PROFILE-ROWS</code>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>Event rate of bad (all rows). Source: <code>model data</code>. Evidence: <code>E-R-M2-PACK-DATA-PROFILE-EVENT-RATE</code>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Rows in the DEV sample. Source: <code>model data</code>. Evidence: <code>E-R-M2-PACK-DATA-PROFILE-ROWS-DEV</code>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>Event rate in the DEV sample. Source: <code>model data</code>. Evidence: <code>E-R-M2-PACK-DATA-PROFILE-EVENT-RATE-DEV</code>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>Rows in the HOLDOUT sample. Source: <code>model data</code>. Evidence: <code>E-R-M2-PACK-DATA-PROFILE-ROWS-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>Event rate in the HOLDOUT sample. Source: <code>model data</code>. Evidence: <code>E-R-M2-PACK-DATA-PROFILE-EVENT-RATE-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>Protected or proxy attributes present in the data. Source: <code>model data + manifest</code>. Evidence: <code>E-R-M2-PACK-DATA-PROFILE-GROUPS-PRESENT</code>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>Legacy document: 6. Limitations. Locator: <code>docs/legacy_model_doc.md#L97-L103</code>. Evidence: <code>E-R-M2-PACK-DOC-SEC-12</code>.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>Number of model inputs in the code. Locator: <code>code/m2_app_scorecard.R#L34</code>. Evidence: <code>E-R-M2-PACK-CODE-N-PREDICTORS</code>.&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>Model statement. Locator: <code>code/m2_app_scorecard.R#L34</code>. Evidence: <code>E-R-M2-PACK-CODE-MODEL-STATEMENT</code>.&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:12">
+<p>Constant PTS0 in the code: PTS0 &lt;- 600; ODDS0 &lt;- 1/19; PDO &lt;- 50     # scaling (bad:good odds). Locator: <code>code/m2_app_scorecard.R#L8</code>. Evidence: <code>E-R-M2-PACK-CODE-CONST-PTS0</code>.&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:12" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:13">
+<p>Constant ODDS0 in the code: PTS0 &lt;- 600; ODDS0 &lt;- 1/19; PDO &lt;- 50     # scaling (bad:good odds). Locator: <code>code/m2_app_scorecard.R#L8</code>. Evidence: <code>E-R-M2-PACK-CODE-CONST-ODDS0</code>.&#160;<a class="footnote-backref" href="#fnref:13" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:13" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:13" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:14">
+<p>Constant PDO in the code: PTS0 &lt;- 600; ODDS0 &lt;- 1/19; PDO &lt;- 50     # scaling (bad:good odds). Locator: <code>code/m2_app_scorecard.R#L8</code>. Evidence: <code>E-R-M2-PACK-CODE-CONST-PDO</code>.&#160;<a class="footnote-backref" href="#fnref:14" title="Jump back to footnote 14 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:14" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:15">
+<p>Constant CUTOFF in the code: CUTOFF &lt;- 450. Locator: <code>code/m2_app_scorecard.R#L9</code>. Evidence: <code>E-R-M2-PACK-CODE-CONST-CUTOFF</code>.&#160;<a class="footnote-backref" href="#fnref:15" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:15" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:16">
+<p>Number stated in the legacy document (6. Limitations): …- The sample is small (1,000 applications), so the WoE of…. Locator: <code>docs/legacy_model_doc.md#L99</code>. Evidence: <code>E-R-M2-PACK-DOC-NUM-12-1</code>.&#160;<a class="footnote-backref" href="#fnref:16" title="Jump back to footnote 16 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:16" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:17">
+<p>Number stated in the legacy document (6. Limitations): …ource on which it is reasonable to rely (Schedule 3, paragraph 20A); the supporti…. Locator: <code>docs/legacy_model_doc.md#L102</code>. Evidence: <code>E-R-M2-PACK-DOC-NUM-12-2</code>.&#160;<a class="footnote-backref" href="#fnref:17" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:18">
+<p>Number stated in the legacy document (Application Scorecard (Private Loans) – Technical Note): …| Model tier | 2 |…. Locator: <code>docs/legacy_model_doc.md#L9</code>. Evidence: <code>E-R-M2-PACK-DOC-NUM-1-2</code>.&#160;<a class="footnote-backref" href="#fnref:18" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:19">
+<p>Computed tier (materiality x complexity). Source: <code>mrf.schemas.compute_tier</code>. Evidence: <code>E-R-M2-PACK-DATA-TIER</code>.&#160;<a class="footnote-backref" href="#fnref:19" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:20">
+<p>Number stated in the legacy document (5. Implementation and decision rules): …**Decision rule.** Accept if the score is 500 or higher; otherwise decline.…. Locator: <code>docs/legacy_model_doc.md#L91</code>. Evidence: <code>E-R-M2-PACK-DOC-NUM-11-1</code>.&#160;<a class="footnote-backref" href="#fnref:20" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:21">
+<p>Number stated in the legacy document (3.5 Score scaling): …standard scaling: 600 points at good:bad odds of 50:1, and 20 points to double th…. Locator: <code>docs/legacy_model_doc.md#L70</code>. Evidence: <code>E-R-M2-PACK-DOC-NUM-9-2</code>.&#160;<a class="footnote-backref" href="#fnref:21" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:22">
+<p>Number stated in the legacy document (3.5 Score scaling): …andard scaling: 600 points at good:bad odds of 50:1, and 20 points to double the…. Locator: <code>docs/legacy_model_doc.md#L70</code>. Evidence: <code>E-R-M2-PACK-DOC-NUM-9-3</code>.&#160;<a class="footnote-backref" href="#fnref:22" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></body></html>

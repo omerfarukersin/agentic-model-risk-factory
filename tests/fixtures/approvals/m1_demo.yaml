@@ -1,0 +1,37 @@
+# Scripted gate decisions for the M1 end-to-end test (replay mode) and the recorded demo run.
+# Test fixture only: product code never auto-approves (docs/RULES.md rule 4). Runs that use this file
+# are labelled "scripted approvals" in the CLI output. The reviewer names are placeholders; the G3
+# signer (model developer) and the G4 signer (independent validator) are different people (C14).
+reviewers:
+  model_developer: Demo Developer
+  independent_validator: Demo Validator
+  approver: Demo Approver
+gates:
+  G1:
+    - role: model_developer
+      comment: Code facts match the source; inventory record confirmed.
+      seconds_spent: 240
+    - role: independent_validator
+      comment: Tier 1 confirmed (the claimed Tier 3 is understated). Thresholds approved as listed.
+      seconds_spent: 300
+  G2:
+    - role: model_developer
+      comment: Regenerated document accepted; the drift items go to validation as findings.
+      seconds_spent: 600
+  G3:
+    - role: model_developer
+      comment: Detector diagnosis agreed. Approve the corrected event ordering; Run A stays the production candidate.
+      seconds_spent: 420
+  G4:
+    - role: independent_validator
+      comment: Findings reviewed; opinion recorded with conditions.
+      edits:
+        opinion: fit_with_conditions
+        opinion_rationale: >-
+          High findings (undocumented manual adjustments and drift between the document and the code) must be
+          remediated before the next annual review; fairness monitoring by age band continues.
+      seconds_spent: 900
+  G5:
+    - role: approver
+      comment: Report released for the model risk committee pack.
+      seconds_spent: 180

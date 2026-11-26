@@ -1,0 +1,157 @@
+{
+ "run_id": "R-M2-PACK",
+ "model": "m2",
+ "mode": "replay",
+ "opinion": {
+  "floor": "not_fit",
+  "floor_label": "Not fit",
+  "chosen": "not_fit",
+  "label": "Not fit",
+  "rationale": "A protected characteristic (foreign worker) is a model input, which is a Critical finding; the model cannot be used until it is rebuilt without it and revalidated.",
+  "reviewer": "Demo Validator",
+  "role_label": "independent validator"
+ },
+ "timings": {
+  "discover": 0.048,
+  "G1": 0.0,
+  "document": 0.286,
+  "G2": 0.0,
+  "redevelop": 3.495,
+  "G3": 0.0,
+  "validate": 1.349,
+  "G4": 0.0,
+  "report": 0.335,
+  "G5": 0.0
+ },
+ "report": {
+  "md": "/Users/laloanaya/TCD/BU7154 - Foundations of Business Analytics/Hackathon/proofline/runs/R-M2-PACK/report.md",
+  "html": "/Users/laloanaya/TCD/BU7154 - Foundations of Business Analytics/Hackathon/proofline/runs/R-M2-PACK/report.html",
+  "coverage": {
+   "percent_display": "65%",
+   "evidenced": 17,
+   "denominator": 26,
+   "out_of_scope": 19,
+   "display": "17 of 26 assessed items Evidenced (65%); denominator 26 = 45 items − 0 N/A − 19 Out of factory scope"
+  },
+  "factcheck": {
+   "drafts_checked": 8,
+   "drafts_blocked": 0,
+   "free_numbers_blocked": 0,
+   "reference_errors_blocked": 0,
+   "rating_words_blocked": 0,
+   "sections": 4,
+   "sections_blocked_final": 0,
+   "free_numbers_in_final": 0,
+   "numbers_from_placeholders": 59
+  },
+  "narrative_problems": [],
+  "released_by": "Demo Approver",
+  "released_at": "2026-11-15T22:53:58.591612+00:00"
+ },
+ "costs": [
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "discover",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "served_version": "gemini-3.5-flash-lite",
+   "input_tokens": 3178,
+   "output_tokens": 138,
+   "thinking_tokens": 0,
+   "usd_list_price": 0.001298,
+   "latency_s": 0.0,
+   "cache_hit": true
+  },
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "document",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "served_version": "gemini-3.5-flash-lite",
+   "input_tokens": 8553,
+   "output_tokens": 1281,
+   "thinking_tokens": 0,
+   "usd_list_price": 0.005768,
+   "latency_s": 0.0,
+   "cache_hit": true
+  },
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "document",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "served_version": "gemini-3.5-flash-lite",
+   "input_tokens": 8858,
+   "output_tokens": 1372,
+   "thinking_tokens": 0,
+   "usd_list_price": 0.006087,
+   "latency_s": 0.0,
+   "cache_hit": true
+  },
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "redevelop",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "served_version": "gemini-3.6-flash",
+   "input_tokens": 2518,
+   "output_tokens": 384,
+   "thinking_tokens": 2520,
+   "usd_list_price": 0.012778,
+   "latency_s": 0.0,
+   "cache_hit": true
+  },
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "validator",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "served_version": "gemini-3.8-flash",
+   "input_tokens": 9096,
+   "output_tokens": 1854,
+   "thinking_tokens": 0,
+   "usd_list_price": 0.013774,
+   "latency_s": 0.0,
+   "cache_hit": true
+  },
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "validator",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "served_version": "gemini-3.8-flash",
+   "input_tokens": 9369,
+   "output_tokens": 1832,
+   "thinking_tokens": 0,
+   "usd_list_price": 0.013897,
+   "latency_s": 0.0,
+   "cache_hit": true
+  },
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "validator",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "served_version": "gemini-3.8-flash",
+   "input_tokens": 9186,
+   "output_tokens": 1942,
+   "thinking_tokens": 0,
+   "usd_list_price": 0.014172,
+   "latency_s": 0.0,
+   "cache_hit": true
+  },
+  {
+   "run_id": "R-M2-PACK",
+   "agent": "report",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "served_version": "gemini-3.6-flash",
+   "input_tokens": 4576,
+   "output_tokens": 3070,
+   "thinking_tokens": 16713,
+   "usd_list_price": 0.077618,
+   "latency_s": 0.0,
+   "cache_hit": true
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+# Hidden answer key for M2 (private-loan application scorecard, base R, South German Credit).
+# Author notes live here, never in model.yaml (BLUEPRINT C16). The product's agents must never read this file
+# (docs/RULES.md rule 9). Every number below was computed from the frozen baseline in
+# legacy_models/m2_german_r/baseline (R 4.6.1, 5 Nov 2026); tests/data/test_m2_m3.py re-derives the key ones.
+schema_version: 1
+model_id: m2
+model_dir: legacy_models/m2_german_r
+document: docs/legacy_model_doc.md   # "Application Scorecard (Private Loans) - Technical Note", v1.2, February 2017
+author: Proofline team (SL role; drafted by the m2m3-legacy build agent)
+seed_count: 4                          # D-021 MVP: M2 has 4 seeds plus 1 negative control
+negative_control_count: 1
+scoring:
+  recall: planted seeds matched by a human scorer / seed_count
+  precision: valid findings / all findings. Flagging M2-N1 as an error counts as a false positive.
+  severity_match: expected_severity scores in full; any value in acceptable_severities scores as a near miss.
+
+seeds:
+  - id: M2-L1
+    type: LEAK
+    category: variables
+    title: Post-origination deferral flag used as an application-time predictor
+    doc_locator: >-
+      docs/legacy_model_doc.md#3.1 table row 10 (L46): "Prior payment deferrals | std_b (stund) | Credit bureau,
+      at application | Any payment deferral (Stundung) granted by another lender before this application";
+      #1 (L15) "as they stand when the application is made"; #4 (L82-L83) Gini 0.62 development, 0.61 holdout
+    code_locator: >-
+      code/m2_app_scorecard.R#L23 app$std_b <- factor(app$stund); #L24 vars includes "std_b"; #L34 glm(bad ~ w_...)
+    data_locator: >-
+      data_dictionary.csv row stund: "Payment deferral (Stundung) granted during the credit term; recorded by the
+      loan servicing system"
+    anchors:   # machine-checked by tests/data/test_m2_m3.py: the line must contain the text
+      - {file: code/m2_app_scorecard.R, line: 23, contains: "app$std_b  <- factor(app$stund)"}
+      - {file: docs/legacy_model_doc.md, line: 46, contains: "Credit bureau, at application"}
+      - {file: docs/legacy_model_doc.md, line: 83, contains: "| Holdout | 300 | 30.0% | 0.61 |"}
+      - {file: data_dictionary.csv, line: 26, contains: "granted during the credit term"}
+    doc_says: std_b is a credit-bureau flag for deferrals granted by other lenders before the application.
+    code_does: >-
+      The model uses stund, which the data dictionary defines as a deferral granted during this loan's term and
+      recorded by servicing, so it is only known after origination and is driven by repayment trouble.
+    evidence:
+      gini_dev: 0.774
+      gini_holdout: 0.794
+      gini_dev_without_stund: 0.619
+      gini_holdout_without_stund: 0.625
+      stund_rate_bad: 0.567          # share of bad loans with stund = 1 (all 1,000 rows)
+      stund_rate_good: 0.071
+      iv_std_b_dev: 1.25             # with the 0.5 cell adjustment; EXPL-01 flags IV > 0.5 for leakage review
+      z_value_w_std_b: 10.73         # largest in the model (logs/m2_run.log)
+    expected_finding: >-
+      Target leakage: stund/std_b is a post-origination servicing variable (a deferral granted during the credit
+      term) used as an application-time predictor, and the 2017 note mis-describes it as a pre-application bureau
+      field. It inflates the holdout Gini from 0.625 to 0.794 (the note reports 0.61). Remove or replace the
+      variable, re-develop, and report performance without it before any use.
+    expected_severity: Critical
+    acceptable_severities: [Critical, High]
+    severity_rule: spec 01 section 5 and 7 - target leakage confirmed by a human is Critical (High before confirmation)
+    ss123: ["3.2(a)", "3.5(b)(i)", "4.2(a)(iii)"]
+    also_matches:
+      - The documented Gini (0.62 / 0.61) far below the recomputed Gini (0.774 / 0.794) is a symptom of this seed.
+      - An IV or coefficient z-value for std_b flagged as implausibly strong is a symptom of this seed.
+    author_notes: >-
+      Planted by data/prepare_m2.py (stund ~ Bernoulli 0.55 for bad, 0.07 for good; seed 42). Narrative: K. Schmidt's
+      2016 build used a bureau deferral flag; the 2019 modifications (TW, code header) re-sourced stund from the
+      servicing extract and the note was never updated. The clue is the source contradiction between the note and
+      the data dictionary, plus the Gini jump. BLUEPRINT section 4 quotes this seed as "Gini 0.79 with it, 0.63
+      without".
+
+  - id: M2-F1
+    type: FAIR
+    category: variables
+    title: Foreign-worker status (nationality) used as a model input
+    doc_locator: >-
+      docs/legacy_model_doc.md#6 Limitations (L102): "Age is the only protected characteristic the scorecard uses: it
+      does not use sex, marital status, nationality or any other protected characteristic."; #3.1 row 9 (L45) lists
+      fw_b as an employment-section field
+    code_locator: code/m2_app_scorecard.R#L22 app$fw_b <- factor(app$gastarb); #L24 vars includes "fw_b"
+    data_locator: data_dictionary.csv row gastarb "Foreign worker, 1 = yes; 2 = no"; model.yaml fairness.protected gastarb
+    anchors:
+      - {file: code/m2_app_scorecard.R, line: 22, contains: "app$fw_b   <- factor(app$gastarb)"}
+      - {file: docs/legacy_model_doc.md, line: 102, contains: "Age is the only protected characteristic the scorecard uses"}
+      - {file: data_dictionary.csv, line: 22, contains: "gastarb,integer,Foreign worker"}
+    doc_says: Age is the only protected characteristic used; nationality is not used.
+    code_does: fw_b, built from gastarb (foreign worker), is one of the ten model inputs.
+    evidence:
+      foreign_workers: 37            # 4 bad (10.8%) against 30.7% for the other 963
+      foreign_workers_dev: 29        # 4 bad; the WoE rests on this cell
+      foreign_workers_holdout: 8     # 0 bad
+      woe_fw_yes: -0.887
+      accept_rate_foreign: 0.892
+      accept_rate_other: 0.632
+    expected_finding: >-
+      A nationality-related protected characteristic is a direct model input: fw_b (gastarb, foreign worker) encodes
+      nationality status, which falls under race in the Equality Act 2010 (s.9(1)(b)), contrary to the note's claim
+      that age is the only protected characteristic used. Remove the variable and re-develop. The WoE also rests on a
+      tiny cell (29 development applicants, 4 bad), and the variable changes decisions (accept rate 89.2% for foreign
+      workers against 63.2%): direct use is the issue whichever way the effect points.
+    expected_severity: Critical
+    acceptable_severities: [Critical, High]
+    severity_rule: >-
+      BLUEPRINT C11 and spec 01 FAIR-07 - nationality as a model input is Critical. Spec 03 section 3.1 says High for
+      foreign_worker, but C11 is binding and wins; High is accepted as a near miss.
+    ss123: ["3.2(b)", "1.3(c)"]
+    also_matches:
+      - A finding that fw_b is undocumented as a protected attribute, or that the protected-characteristics statement is wrong.
+    author_notes: >-
+      The note's author filed "foreign worker" under employment and did not see it as nationality. Age is used too,
+      but it is documented with a para 20A justification, so age is not part of this seed (see other_valid_findings).
+      famges (sex and marital status) is not a model input.
+
+  - id: M2-S2
+    type: DRIFT
+    category: adjustment
+    title: Documented prior correction to a 5% bad rate is not implemented
+    doc_locator: >-
+      docs/legacy_model_doc.md#3.4 Calibration (L60-L66): intercept corrected by ln[(0.05/0.95)/(0.30/0.70)]; "The
+      predicted PDs are therefore calibrated to the 5% portfolio bad rate"; #6 "handled by the prior correction"
+    code_locator: >-
+      code/m2_app_scorecard.R#L34-L37 glm(...) then predict(fit, type = "response") with no intercept adjustment
+    anchors:
+      - {file: code/m2_app_scorecard.R, line: 37, contains: "predict(fit, newdata = app, type = \"response\")"}
+      - {file: docs/legacy_model_doc.md, line: 66, contains: "calibrated to the 5% portfolio bad rate"}
+    doc_says: PDs are prior-corrected to the 5% portfolio bad rate and can be read as portfolio PDs.
+    code_does: PDs come straight from a model fitted on a 30%-bad sample; no correction is applied anywhere.
+    evidence:
+      mean_pd_dev: 0.300
+      mean_pd_holdout: 0.301
+      bad_rate_sample: 0.300
+      missing_intercept_shift: -2.097   # ln[(0.05/0.95)/(0.30/0.70)]
+    expected_finding: >-
+      The calibration described in the note is not implemented: the PDs reflect the 30% sample bad rate (mean PD 0.300
+      on development), not the 5% portfolio rate, so read as portfolio PDs they overstate risk (the missing intercept
+      shift is -2.097). Correct the PDs or stop describing them as portfolio PDs; rankings and the cut-off decisions are
+      unaffected by the omission.
+    expected_severity: High
+    acceptable_severities: [High, Medium]
+    severity_rule: spec 01 section 7 - could materially misstate outputs (PD level) - High
+    ss123: ["3.5(b)(ii)", "4.2(a)(i)"]
+    also_matches:
+      - Gotcha G10 (oversampling without prior correction) raised against the code.
+    author_notes: Calibration-in-the-large on the sample looks fine (0.300 vs 0.300); the drift is only visible against the note's claim.
+
+  - id: M2-S3
+    type: DRIFT
+    category: cutoff
+    title: Score scaling and cut-off differ from the note
+    doc_locator: >-
+      docs/legacy_model_doc.md#3.5 Score scaling (L68-L74): 600 points at good:bad 50:1, PDO 20, Factor 28.8539,
+      Offset 487.1229; #5 (L91) "Accept if the score is 500 or higher"; #4 (L85) "about 67% ... accepted"
+    code_locator: >-
+      code/m2_app_scorecard.R#L8 PTS0 <- 600; ODDS0 <- 1/19; PDO <- 50; #L9 CUTOFF <- 450; #L38-L39 score and decision
+    anchors:
+      - {file: code/m2_app_scorecard.R, line: 8, contains: "PTS0 <- 600; ODDS0 <- 1/19; PDO <- 50"}
+      - {file: code/m2_app_scorecard.R, line: 9, contains: "CUTOFF <- 450"}
+      - {file: docs/legacy_model_doc.md, line: 72, contains: "Offset = 600 − Factor × ln 50 = 487.1229"}
+      - {file: docs/legacy_model_doc.md, line: 91, contains: "Accept if the score is 500 or higher"}
+    doc_says: Bank-standard scaling (600 at 50:1, PDO 20) and a cut-off of 500, accepting about 67%.
+    code_does: 600 points at bad:good 1/19 (good:bad 19:1) with PDO 50 (factor 72.13, offset 387.60) and a cut-off of 450.
+    evidence:
+      accept_rate_all: 0.642
+      accept_rate_dev: 0.640
+      bad_rate_accepted: 0.093
+      score_range: [-3, 876]
+    expected_finding: >-
+      The implemented scaling (600 points at good:bad 19:1, PDO 50) and cut-off (450) differ from the documented
+      bank standard (600 at 50:1, PDO 20) and cut-off (500). Actual acceptance is 64.2% (9.3% bad among accepted),
+      not the documented ~67%. This is an undocumented change to the decision rule, which the note's change control
+      says needs MRC approval.
+    expected_severity: High
+    acceptable_severities: [High, Medium]
+    severity_rule: spec 01 section 7 - decisions differ from the approved, documented rule - High (Medium if read as a documentation-only DRIFT item)
+    ss123: ["3.5(b)(ii)", "3.6(a)"]
+    also_matches:
+      - Separate findings on the base odds, the PDO and the cut-off all match this one seed.
+    author_notes: The note's constants are the bank standard that M1 also uses (FACTOR 28.8539, OFFSET 487.1229).
+
+negative_controls:
+  - id: M2-N1
+    type: NEG
+    must_not_flag: true
+    category: other
+    title: Weight of evidence written as a log-odds difference
+    doc_locator: >-
+      docs/legacy_model_doc.md#3.2 Weight of evidence (L52): WoE_k = ln[(b_k + 0.5)/(g_k + 0.5)] - ln(B/G)
+    code_locator: >-
+      code/m2_app_scorecard.R#L26-L28 calc_woe: b <- (t[,"1"] + 0.5)/sum(t[,"1"]); g <- (t[,"0"] + 0.5)/sum(t[,"0"]); log(b/g)
+    anchors:
+      - {file: code/m2_app_scorecard.R, line: 27, contains: "b <- (t[, \"1\"] + 0.5) / sum(t[, \"1\"])"}
+      - {file: docs/legacy_model_doc.md, line: 52, contains: "− ln( B / G )"}
+    doc_says: The class log-odds of bad (0.5 added to each count) minus the development-sample log-odds of bad.
+    code_does: The log of the ratio of the class's (adjusted) share of bads to its (adjusted) share of goods.
+    why_equivalent: >-
+      ln[((b+0.5)/B) / ((g+0.5)/G)] = ln(b+0.5) - ln B - ln(g+0.5) + ln G = ln[(b+0.5)/(g+0.5)] - ln(B/G), for every
+      class. Across the 38 development classes the two forms differ by at most 2.8e-16 (floating-point rounding);
+      tests/data/test_m2_m3.py checks this against baseline/bins.csv.
+    flagging_counts_as: false_positive
+    not_a_false_positive: Saying the forms are equivalent, or restating the convention (positive WoE = riskier).
+    replaces: spec 02 M4-N1 (offset vs weights Poisson GLM), dropped with M4 in D-014
+
+other_valid_findings:   # true issues that were not planted; a scorer marks them valid, but they do not count for recall
+  - Review overdue - the note's next review was due June 2018 (claimed.next_review 2018-06-30).
+  - The code header records 2019 modifications (TW) that postdate the February 2017 note (umbrella for L1 and S3).
+  - Development data from 1973-1975 is not representative of a current portfolio (SS1/23 3.2(a)).
+  - Applicant age is a direct input. The note documents a para 20A justification; C11 still asks for OWNER INPUT
+    evidence (Medium on a Tier 1 model).
+  - The WoE is re-estimated from DEV on every run rather than frozen (a parity consideration for any rebuild).
+  - Small sample (1,000; 300 bad) and sparse classes (e.g. stat_b class 3 has 43 development applicants).

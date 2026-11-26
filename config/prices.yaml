@@ -1,0 +1,14 @@
+# Dated list prices in USD per 1M tokens (paid tier, text prompts), used for the cost KPI (D-024).
+# A call is priced by the model that served it (the gateway records it), else by the one requested; thinking tokens
+# are billed as output. null means not verified.
+as_of: 2026-11-15
+source: "Gemini API pricing page (aistudio.google.com/docs/pricing, read 15 Nov 2026): prices in effect through 31 Dec 2026"
+models:
+  gemini-3.8-flash:      {input: 0.75, output: 3.75, source: "pricing page, 15 Nov 2026 ($1.50 / $7.50 from 1 Jan 2027)"}
+  gemini-3.6-flash:      {input: 0.75, output: 3.75, source: "pricing page, 15 Nov 2026 ($1.50 / $7.50 from 1 Jan 2027)"}
+  gemini-3.5-flash-lite: {input: 0.30, output: 2.50, source: "pricing page, 15 Nov 2026"}
+  gemini-3.5-flash:      {input: null, output: null, source: "not on the pricing page on 15 Nov 2026; our calls to it are served by gemini-3.6-flash"}
+  # Test-only provider (D-079): DeepSeek pricing page (api-docs.deepseek.com/quick_start/pricing, read 15 Nov 2026),
+  # peak-hour cache-miss prices, the conservative case.
+  deepseek-flash:        {input: 0.30, output: 1.20, source: "DeepSeek pricing page, 15 Nov 2026, peak, cache miss"}
+  deepseek-v4-pro:       {input: 1.32, output: 3.96, source: "DeepSeek pricing page, 15 Nov 2026, peak, cache miss"}

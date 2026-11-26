@@ -1,0 +1,30 @@
+# Model documentation · {{ meta.model_name | t }}
+
+| | |
+|---|---|
+| **D0 · Document control** | Model {{ meta.model_key }} · inventory ID {{ meta.inventory_id }} · generated {{ meta.generated_at }} by Proofline (Document agent, prompt {{ meta.prompt_version }}, model {{ meta.served_model }}) · run {{ meta.run_id }} · status: {{ meta.approval_state }} |
+
+## D1 · Summary
+
+{{ (inventory.purpose or "OWNER INPUT REQUIRED: purpose") | t }} Computed tier: **Tier {{ inventory.tier }}**{% if inventory.claimed_tier and inventory.claimed_tier != inventory.tier %} (the old inventory claims Tier {{ inventory.claimed_tier }}){% endif %}. {{ drift | length }} documentation-drift item(s) and {{ open_items | length }} open owner question(s) are listed below.
+
+{% for s in sections %}
+## {{ s.section_id }} · {{ s.title }}
+
+{{ s.body }}
+{% endfor %}
+
+## D9 · Documentation drift register
+
+| ID | Category | Legacy document says | Code does | Impact | Severity | Evidence |
+|---|---|---|---|---|---|---|
+{% for d in drift %}| {{ d.id }} | {{ d.category }} | {{ d.doc_says | cell }} | {{ d.code_does | cell }} | {{ d.impact | cell }} | {{ d.severity }} | {{ d.evidence_ids | refs }} |
+{% endfor %}
+
+## D10 · Open items
+
+{% for q in open_items %}- OWNER INPUT REQUIRED: {{ q | t }}
+{% else %}- None.
+{% endfor %}
+
+{{ footnotes }}

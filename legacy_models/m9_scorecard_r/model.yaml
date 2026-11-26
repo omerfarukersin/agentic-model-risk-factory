@@ -1,0 +1,30 @@
+schema_version: 1
+id: m9
+inventory_id: CR-APP-0009
+name: Application credit scorecard (scorecard package)
+provenance:
+  origin: third_party
+  source: 'scorecard R package vignette "Developing a Credit Scorecard" (Shichen Xie, Michael Thomas)'
+  licence: MIT
+  dataset: uci_144
+  url: https://github.com/ShichenXie/scorecard
+ingest:                                   # code written by others: no planted defects, no answer key (D-074)
+  language: r
+  entrypoint: code/scorecard_demo.R
+  code_files: [code/scorecard_demo.R]
+  run: {engine: rscript, mode: auto}
+  data:
+    - {role: model_input, path: data/prepared/m9_germancredit.csv, rows: 1000,
+       sha256: 5ebd560c334a960a58e6eeda1ab14c56148751a5f9622a2c6b06183e9c19f737}
+  keys: {id: app_id, split: split}
+  target: {column: creditability, event_value: bad, label: credit not repaid as agreed}
+  docs: [docs/scorecard_vignette.md]
+  baseline:
+    dir: baseline
+    digest: 09a123018b88fec151ca8d04452e2e42387210bb6f6259a315df559708392f25   # sha256 of baseline/SHA256SUMS
+    files: {coefficients: coefficients.csv, scored: scored.csv, bins: bins.csv}
+    columns: {id: app_id, split: split, p_event: pd, p_event_final: pd, score: score, woe_prefix: w_}
+fairness:
+  protected: {age.in.years: age, personal.status.and.sex: sex_marital_status_combined, foreign.worker: nationality}
+  join_key: app_id
+  min_cell: 20

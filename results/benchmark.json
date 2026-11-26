@@ -1,0 +1,162 @@
+{
+  "label": "measured",
+  "provider": "gemini",
+  "source": "runs/R-BENCH-*",
+  "models": {
+    "m1": {
+      "runs": 3,
+      "runs_on_configured_models": 3,
+      "runs_with_fallback": [
+        {
+          "run_id": "R-BENCH-m1-2",
+          "machine_minutes": 1.075,
+          "llm_usd": 0.041,
+          "fallback_calls": 6,
+          "served": [
+            "gemini-3.5-flash-lite"
+          ]
+        }
+      ],
+      "median_machine_minutes": 3.886,
+      "median_llm_usd": 0.196,
+      "median_retries": 2,
+      "median_gate_items": {
+        "G1": 23,
+        "G2": 14,
+        "G3": 2,
+        "G4": 18,
+        "G5": 16
+      },
+      "median_produced": {
+        "gathering": 0.957,
+        "re-testing": 1.0,
+        "drafting": 0.827,
+        "judgement and committee": 0.0
+      }
+    },
+    "m2": {
+      "runs": 2,
+      "runs_on_configured_models": 2,
+      "runs_with_fallback": [
+        {
+          "run_id": "R-BENCH-m2-1",
+          "machine_minutes": 7.23,
+          "llm_usd": 0.219,
+          "fallback_calls": 1,
+          "served": [
+            "gemini-3.5-flash-lite",
+            "gemini-3.6-flash",
+            "gemini-3.8-flash"
+          ]
+        },
+        {
+          "run_id": "R-BENCH-m2-2",
+          "machine_minutes": 9.147,
+          "llm_usd": 0.064,
+          "fallback_calls": 6,
+          "served": [
+            "gemini-3.5-flash-lite",
+            "gemini-3.6-flash"
+          ]
+        }
+      ],
+      "median_machine_minutes": 3.593,
+      "median_llm_usd": 0.227,
+      "median_retries": 3.0,
+      "median_gate_items": {
+        "G1": 23.0,
+        "G2": 12.0,
+        "G3": 2.0,
+        "G4": 10.0,
+        "G5": 16.0
+      },
+      "median_produced": {
+        "gathering": 0.783,
+        "re-testing": 0.636,
+        "drafting": 0.769,
+        "judgement and committee": 0.0
+      }
+    },
+    "m3": {
+      "runs": 2,
+      "runs_on_configured_models": 2,
+      "runs_with_fallback": [
+        {
+          "run_id": "R-BENCH-m3-1",
+          "machine_minutes": null,
+          "llm_usd": 0.013,
+          "fallback_calls": 2,
+          "served": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        {
+          "run_id": "R-BENCH-m3-2",
+          "machine_minutes": null,
+          "llm_usd": 0.014,
+          "fallback_calls": 2,
+          "served": [
+            "gemini-3.5-flash-lite"
+          ]
+        }
+      ],
+      "median_machine_minutes": null,
+      "median_llm_usd": 0.037,
+      "median_retries": 0.0,
+      "median_gate_items": {
+        "G1": 23.0,
+        "G2": 11.5,
+        "G3": 0.0,
+        "G4": 0.0,
+        "G5": 0.0
+      },
+      "median_produced": {
+        "gathering": 0.913,
+        "re-testing": null,
+        "drafting": null,
+        "judgement and committee": 0.0
+      }
+    },
+    "m9": {
+      "runs": 2,
+      "runs_on_configured_models": 2,
+      "runs_with_fallback": [
+        {
+          "run_id": "R-BENCH-m9-1",
+          "machine_minutes": 2.059,
+          "llm_usd": 0.074,
+          "fallback_calls": 5,
+          "served": [
+            "gemini-3.5-flash-lite",
+            "gemini-3.6-flash"
+          ]
+        },
+        {
+          "run_id": "R-BENCH-m9-2",
+          "machine_minutes": 0.838,
+          "llm_usd": 0.032,
+          "fallback_calls": 6,
+          "served": [
+            "gemini-3.5-flash-lite"
+          ]
+        }
+      ],
+      "median_machine_minutes": 2.072,
+      "median_llm_usd": 0.125,
+      "median_retries": 2.0,
+      "median_gate_items": {
+        "G1": 23.0,
+        "G2": 8.5,
+        "G3": 0.0,
+        "G4": 8.5,
+        "G5": 16.0
+      },
+      "median_produced": {
+        "gathering": 0.783,
+        "re-testing": 0.545,
+        "drafting": 0.577,
+        "judgement and committee": 0.0
+      }
+    }
+  }
+}

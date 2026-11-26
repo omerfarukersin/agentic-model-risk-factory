@@ -1,0 +1,9 @@
+{
+ "floor": "fit_with_conditions",
+ "floor_label": "Fit with conditions",
+ "chosen": "fit_with_conditions",
+ "label": "Fit with conditions",
+ "rationale": "High findings (undocumented manual adjustments and drift between the document and the code) must be remediated before the next annual review; fairness monitoring by age band continues.",
+ "reviewer": "Demo Validator",
+ "role_label": "independent validator"
+}

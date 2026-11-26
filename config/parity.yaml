@@ -1,0 +1,20 @@
+# Parity tolerances (BLUEPRINT contract C10).
+# Labels: (R) rule of thumb · (S) statistical convention · (J) our judgement.
+# Hashed and approved at Gate 1 BEFORE any results exist. Changing a value needs a docs/DECISIONS.md entry.
+version: 1
+levels:
+  L0: {compare: woe_per_row, rule: identical, atol: 0.0, label: J}
+  L1: {compare: coefficients, rtol: 1.0e-6, atol: 1.0e-6, label: J}
+  L2: {compare: probabilities, atol: 1.0e-6, label: J, note: "or the baseline export precision, recorded in DECISIONS"}
+  L3: {compare: points, rule: identical_except_listed_rounding_ties, tie_eps: {A: 1.0e-9, B: 1.0e-6}, max_tie_share: 0.001, label: J, note: "spec 01 sec 6: a tie is an unrounded score within tie_eps of a .5 boundary; ties may be at most 0.1% of rows (D-036)"}
+  L4: {compare: decisions, rule: identical, min_match_rate: 1.0, label: J}
+runs:
+  A:
+    description: frozen legacy coefficients in Python scoring code (production candidate, D-017)
+    levels: [L0, L2, L3, L4]
+  B:
+    description: re-estimation in the Redevelop stage, a fixed sequence from the deterministic literal port to the catalogued fix after G3 (D-015, I-61)
+    levels: [L0, L1, L2, L3, L4]
+redevelop:
+  max_iterations: 4
+detectors_implemented: [G1, G4, G5, G7, G9, R1, R2, R3, R4]   # R1-R4: R defaults (D-071)

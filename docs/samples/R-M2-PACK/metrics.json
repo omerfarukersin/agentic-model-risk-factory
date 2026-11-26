@@ -1,0 +1,2448 @@
+[
+ {
+  "metric_id": "DISC-01",
+  "name": "AUC",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.8867930029154519,
+  "ci_low": 0.8597767249757046,
+  "ci_high": 0.9116542759961127,
+  "rag": "N/A",
+  "threshold_ref": null,
+  "evidence_id": "E-R-M2-PACK-MET-DISC-01-AUC-DEV",
+  "details": {
+   "quantity": "auc",
+   "n": 700,
+   "n_events": 210,
+   "event_rate": 0.3,
+   "portfolio": "behavioural",
+   "score_orientation": "higher_is_riskier",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "outcome"
+   },
+   "cross_check": {
+    "implementation": "sklearn.metrics.roc_auc_score",
+    "auc": 0.8867930029154519
+   },
+   "rated_via": "Gini (= 2 x AUC - 1)",
+   "result_key": "DISC-01.auc.dev"
+  }
+ },
+ {
+  "metric_id": "DISC-01",
+  "name": "Gini",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.7735860058309039,
+  "ci_low": 0.7195534499514091,
+  "ci_high": 0.8233085519922254,
+  "rag": "Green",
+  "threshold_ref": "DISC-01.gini.behavioural",
+  "evidence_id": "E-R-M2-PACK-MET-DISC-01-GINI-DEV",
+  "details": {
+   "quantity": "gini",
+   "thresholds": {
+    "label": "J",
+    "green": ">= 0.50",
+    "amber": ">= 0.40"
+   },
+   "n": 700,
+   "n_events": 210,
+   "event_rate": 0.3,
+   "portfolio": "behavioural",
+   "score_orientation": "higher_is_riskier",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "outcome"
+   },
+   "cross_check": {
+    "implementation": "sklearn.metrics.roc_auc_score",
+    "auc": 0.8867930029154519
+   },
+   "auc": 0.8867930029154519,
+   "result_key": "DISC-01.gini.dev"
+  }
+ },
+ {
+  "metric_id": "DISC-03",
+  "name": "KS statistic",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.6210884353741497,
+  "ci_low": 0.5741496598639455,
+  "ci_high": 0.6931972789115646,
+  "rag": "Green",
+  "threshold_ref": "DISC-03.ks",
+  "evidence_id": "E-R-M2-PACK-MET-DISC-03-KS-DEV",
+  "details": {
+   "quantity": "ks",
+   "thresholds": {
+    "label": "J",
+    "green": ">= 0.30",
+    "amber": ">= 0.20"
+   },
+   "n": 700,
+   "n_events": 210,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "outcome"
+   },
+   "cross_check": {
+    "implementation": "scipy.stats.ks_2samp",
+    "ks": 0.6210884353741497
+   },
+   "result_key": "DISC-03.ks.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-02",
+  "name": "Brier score",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.11596918110161476,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": null,
+  "evidence_id": "E-R-M2-PACK-MET-CAL-02-BRIER-DEV",
+  "details": {
+   "quantity": "brier",
+   "n": 700,
+   "n_events": 210,
+   "base_rate": 0.3,
+   "rated_via": "Brier skill score",
+   "result_key": "CAL-02.brier.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-02",
+  "name": "Brier skill score",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.4477658042780249,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-02.bss",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-02-BSS-DEV",
+  "details": {
+   "quantity": "bss",
+   "thresholds": {
+    "label": "J",
+    "green": "> 0",
+    "amber": "> 0"
+   },
+   "n": 700,
+   "n_events": 210,
+   "base_rate": 0.3,
+   "brier": 0.11596918110161476,
+   "reference_brier": 0.21,
+   "result_key": "CAL-02.bss.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-05",
+  "name": "Calibration-in-the-large (A/E)",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.9999999987751269,
+  "ci_low": 0.9051657104924326,
+  "ci_high": 1.0895725184177891,
+  "rag": "Green",
+  "threshold_ref": "CAL-05.ae_ratio",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-05-AE_RATIO-DEV",
+  "details": {
+   "quantity": "ae_ratio",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "[0.80, 1.20]"
+   },
+   "n": 700,
+   "n_events": 210,
+   "observed_dr": 0.3,
+   "mean_pd": 0.30000000036746194,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "none"
+   },
+   "result_key": "CAL-05.ae_ratio.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-05",
+  "name": "Calibration slope",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 1.0000000068178292,
+  "ci_low": 0.847370305287256,
+  "ci_high": 1.1526297083484023,
+  "rag": "Green",
+  "threshold_ref": "CAL-05.slope",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-05-SLOPE-DEV",
+  "details": {
+   "quantity": "slope",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "otherwise"
+   },
+   "n": 700,
+   "n_events": 210,
+   "observed_dr": 0.3,
+   "mean_pd": 0.30000000036746194,
+   "intercept": 1.4839371953456748e-09,
+   "model": "binomial GLM: logit P(y = 1) = a + b logit(PD)",
+   "ci_method": "Wald",
+   "converged": true,
+   "result_key": "CAL-05.slope.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: section summary",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.section",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-RED_GRADES-DEV",
+  "details": {
+   "quantity": "red_grades",
+   "thresholds": {
+    "label": "J"
+   },
+   "grades": 5,
+   "grade_source": "PD quantiles merged to >= 10 expected defaults and non-defaults",
+   "grades_by_rag": {
+    "Green": 5,
+    "Amber": 0,
+    "Red": 0
+   },
+   "portfolio_p_value": 0.4978047145744836,
+   "portfolio_rag": "Green",
+   "caveat": "Binomial and Jeffreys tests assume independent defaults; under default correlation they are too strict (they reject a correct PD too often).",
+   "result_key": "CAL-04.red_grades.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: portfolio",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "portfolio",
+  "value": 0.4978047145744836,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-DEV",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "portfolio",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 700,
+   "defaults": 210,
+   "observed_dr": 0.3,
+   "mean_pd": 0.30000000036746194,
+   "dr_jeffreys_interval": [
+    0.2669300351757206,
+    0.33471995665613025
+   ],
+   "caveat": "Binomial and Jeffreys tests assume independent defaults; under default correlation they are too strict (they reject a correct PD too often).",
+   "result_key": "CAL-04.jeffreys_pvalue.portfolio.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: grade G1",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "G1",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-G1-DEV",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "grade",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 280,
+   "defaults": 13,
+   "observed_dr": 0.04642857142857143,
+   "mean_pd": 0.045957836007480136,
+   "p_value_raw": 0.46769179990114157,
+   "p_value_holm": 1.0,
+   "dr_jeffreys_interval": [
+    0.026270838533564277,
+    0.07588049849817123
+   ],
+   "result_key": "CAL-04.jeffreys_pvalue.G1.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: grade G2",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "G2",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-G2-DEV",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "grade",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 140,
+   "defaults": 25,
+   "observed_dr": 0.17857142857142858,
+   "mean_pd": 0.17465280464733396,
+   "p_value_raw": 0.44200190071302026,
+   "p_value_holm": 1.0,
+   "dr_jeffreys_interval": [
+    0.12203037055666618,
+    0.24823795411867974
+   ],
+   "result_key": "CAL-04.jeffreys_pvalue.G2.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: grade G3",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "G3",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-G3-DEV",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "grade",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 70,
+   "defaults": 23,
+   "observed_dr": 0.32857142857142857,
+   "mean_pd": 0.3149216476249892,
+   "p_value_raw": 0.3972128865744216,
+   "p_value_holm": 1.0,
+   "dr_jeffreys_interval": [
+    0.2272016054065508,
+    0.44378991109850063
+   ],
+   "result_key": "CAL-04.jeffreys_pvalue.G3.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: grade G4",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "G4",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-G4-DEV",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "grade",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 70,
+   "defaults": 35,
+   "observed_dr": 0.5,
+   "mean_pd": 0.4692744250384421,
+   "p_value_raw": 0.30276472675175387,
+   "p_value_holm": 1.0,
+   "dr_jeffreys_interval": [
+    0.384861056529845,
+    0.6151389434701551
+   ],
+   "result_key": "CAL-04.jeffreys_pvalue.G4.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: grade G5",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "G5",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-G5-DEV",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "grade",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 140,
+   "defaults": 114,
+   "observed_dr": 0.8142857142857143,
+   "mean_pd": 0.8413334888433001,
+   "p_value_raw": 0.8112616781946348,
+   "p_value_holm": 1.0,
+   "dr_jeffreys_interval": [
+    0.7438105000532298,
+    0.8719262590418633
+   ],
+   "result_key": "CAL-04.jeffreys_pvalue.G5.dev"
+  }
+ },
+ {
+  "metric_id": "CAL-01",
+  "name": "Hosmer-Lemeshow test (information only)",
+  "model_key": "m2",
+  "split": "dev",
+  "group": null,
+  "value": 0.8521300561506904,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": "CAL-01.hl_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-01-HL_PVALUE-DEV",
+  "details": {
+   "quantity": "hl_pvalue",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01",
+    "informational": true
+   },
+   "rag_note": "information only: not rated",
+   "statistic": 4.054970569057314,
+   "df": 8,
+   "groups": 10,
+   "in_sample": true,
+   "n": 700,
+   "table": [
+    {
+     "group": 1,
+     "n": 70,
+     "observed": 1,
+     "expected": 0.9746336992993765
+    },
+    {
+     "group": 2,
+     "n": 70,
+     "observed": 3,
+     "expected": 2.2666401701044387
+    },
+    {
+     "group": 3,
+     "n": 70,
+     "observed": 5,
+     "expected": 3.7515514916351473
+    },
+    {
+     "group": 4,
+     "n": 70,
+     "observed": 4,
+     "expected": 5.875368721055475
+    },
+    {
+     "group": 5,
+     "n": 70,
+     "observed": 9,
+     "expected": 9.525054783103801
+    },
+    {
+     "group": 6,
+     "n": 70,
+     "observed": 16,
+     "expected": 14.926337867522953
+    },
+    {
+     "group": 7,
+     "n": 70,
+     "observed": 23,
+     "expected": 22.04451533374924
+    },
+    {
+     "group": 8,
+     "n": 70,
+     "observed": 35,
+     "expected": 32.84920975269096
+    },
+    {
+     "group": 9,
+     "n": 70,
+     "observed": 47,
+     "expected": 52.013165667899216
+    },
+    {
+     "group": 10,
+     "n": 70,
+     "observed": 67,
+     "expected": 65.77352277016277
+    }
+   ],
+   "informational": true,
+   "caveat": "Hosmer-Lemeshow rejects trivially at large n: small, immaterial miscalibration gives p < 0.01 on tens of thousands of rows. Reported for information only; read it with CAL-04 and CAL-05 (BLUEPRINT §5).",
+   "result_key": "CAL-01.hl_pvalue.dev"
+  }
+ },
+ {
+  "metric_id": "DISC-01",
+  "name": "AUC",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.896984126984127,
+  "ci_low": 0.8584880952380953,
+  "ci_high": 0.9324880952380952,
+  "rag": "N/A",
+  "threshold_ref": null,
+  "evidence_id": "E-R-M2-PACK-MET-DISC-01-AUC-HOLDOUT",
+  "details": {
+   "quantity": "auc",
+   "n": 300,
+   "n_events": 90,
+   "event_rate": 0.3,
+   "portfolio": "behavioural",
+   "score_orientation": "higher_is_riskier",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "outcome"
+   },
+   "cross_check": {
+    "implementation": "sklearn.metrics.roc_auc_score",
+    "auc": 0.896984126984127
+   },
+   "rated_via": "Gini (= 2 x AUC - 1)",
+   "result_key": "DISC-01.auc.holdout"
+  }
+ },
+ {
+  "metric_id": "DISC-01",
+  "name": "Gini",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.793968253968254,
+  "ci_low": 0.7169761904761907,
+  "ci_high": 0.8649761904761903,
+  "rag": "Green",
+  "threshold_ref": "DISC-01.gini.behavioural",
+  "evidence_id": "E-R-M2-PACK-MET-DISC-01-GINI-HOLDOUT",
+  "details": {
+   "quantity": "gini",
+   "thresholds": {
+    "label": "J",
+    "green": ">= 0.50",
+    "amber": ">= 0.40"
+   },
+   "n": 300,
+   "n_events": 90,
+   "event_rate": 0.3,
+   "portfolio": "behavioural",
+   "score_orientation": "higher_is_riskier",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "outcome"
+   },
+   "cross_check": {
+    "implementation": "sklearn.metrics.roc_auc_score",
+    "auc": 0.896984126984127
+   },
+   "auc": 0.896984126984127,
+   "result_key": "DISC-01.gini.holdout"
+  }
+ },
+ {
+  "metric_id": "DISC-03",
+  "name": "KS statistic",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.6746031746031745,
+  "ci_low": 0.5903968253968254,
+  "ci_high": 0.7698809523809522,
+  "rag": "Green",
+  "threshold_ref": "DISC-03.ks",
+  "evidence_id": "E-R-M2-PACK-MET-DISC-03-KS-HOLDOUT",
+  "details": {
+   "quantity": "ks",
+   "thresholds": {
+    "label": "J",
+    "green": ">= 0.30",
+    "amber": ">= 0.20"
+   },
+   "n": 300,
+   "n_events": 90,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "outcome"
+   },
+   "cross_check": {
+    "implementation": "scipy.stats.ks_2samp",
+    "ks": 0.6746031746031746
+   },
+   "result_key": "DISC-03.ks.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-02",
+  "name": "Brier score",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.11016813735639137,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": null,
+  "evidence_id": "E-R-M2-PACK-MET-CAL-02-BRIER-HOLDOUT",
+  "details": {
+   "quantity": "brier",
+   "n": 300,
+   "n_events": 90,
+   "base_rate": 0.3,
+   "rated_via": "Brier skill score",
+   "result_key": "CAL-02.brier.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-02",
+  "name": "Brier skill score",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.475389822112422,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-02.bss",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-02-BSS-HOLDOUT",
+  "details": {
+   "quantity": "bss",
+   "thresholds": {
+    "label": "J",
+    "green": "> 0",
+    "amber": "> 0"
+   },
+   "n": 300,
+   "n_events": 90,
+   "base_rate": 0.3,
+   "brier": 0.11016813735639137,
+   "reference_brier": 0.21,
+   "result_key": "CAL-02.bss.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-05",
+  "name": "Calibration-in-the-large (A/E)",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.9973600198292625,
+  "ci_low": 0.8679522694995588,
+  "ci_high": 1.1192616500712231,
+  "rag": "Green",
+  "threshold_ref": "CAL-05.ae_ratio",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-05-AE_RATIO-HOLDOUT",
+  "details": {
+   "quantity": "ae_ratio",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "[0.80, 1.20]"
+   },
+   "n": 300,
+   "n_events": 90,
+   "observed_dr": 0.3,
+   "mean_pd": 0.30079409043422134,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "none"
+   },
+   "result_key": "CAL-05.ae_ratio.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-05",
+  "name": "Calibration slope",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.9416164439809611,
+  "ci_low": 0.727264993131811,
+  "ci_high": 1.1559678948301113,
+  "rag": "Green",
+  "threshold_ref": "CAL-05.slope",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-05-SLOPE-HOLDOUT",
+  "details": {
+   "quantity": "slope",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "otherwise"
+   },
+   "n": 300,
+   "n_events": 90,
+   "observed_dr": 0.3,
+   "mean_pd": 0.30079409043422134,
+   "intercept": -0.0459628203170368,
+   "model": "binomial GLM: logit P(y = 1) = a + b logit(PD)",
+   "ci_method": "Wald",
+   "converged": true,
+   "result_key": "CAL-05.slope.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: section summary",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.section",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-RED_GRADES-HOLDOUT",
+  "details": {
+   "quantity": "red_grades",
+   "thresholds": {
+    "label": "J"
+   },
+   "grades": 2,
+   "grade_source": "PD quantiles merged to >= 10 expected defaults and non-defaults",
+   "grades_by_rag": {
+    "Green": 2,
+    "Amber": 0,
+    "Red": 0
+   },
+   "portfolio_p_value": 0.508621923700171,
+   "portfolio_rag": "Green",
+   "caveat": "Binomial and Jeffreys tests assume independent defaults; under default correlation they are too strict (they reject a correct PD too often).",
+   "result_key": "CAL-04.red_grades.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: portfolio",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": "portfolio",
+  "value": 0.508621923700171,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-HOLDOUT",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "portfolio",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 300,
+   "defaults": 90,
+   "observed_dr": 0.3,
+   "mean_pd": 0.30079409043422134,
+   "dr_jeffreys_interval": [
+    0.25025026048827376,
+    0.35358763724477144
+   ],
+   "caveat": "Binomial and Jeffreys tests assume independent defaults; under default correlation they are too strict (they reject a correct PD too often).",
+   "result_key": "CAL-04.jeffreys_pvalue.portfolio.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: grade G1",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": "G1",
+  "value": 0.5306713770209985,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-G1-HOLDOUT",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "grade",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 180,
+   "defaults": 16,
+   "observed_dr": 0.08888888888888889,
+   "mean_pd": 0.07693545873420837,
+   "p_value_raw": 0.26533568851049927,
+   "p_value_holm": 0.5306713770209985,
+   "dr_jeffreys_interval": [
+    0.053818057279890516,
+    0.13703418845159318
+   ],
+   "result_key": "CAL-04.jeffreys_pvalue.G1.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-04",
+  "name": "Jeffreys test: grade G2",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": "G2",
+  "value": 0.6773148846886958,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "CAL-04.jeffreys_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-04-JEFFREYS_PVALUE-G2-HOLDOUT",
+  "details": {
+   "quantity": "jeffreys_pvalue",
+   "group_kind": "grade",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01"
+   },
+   "n": 120,
+   "defaults": 74,
+   "observed_dr": 0.6166666666666667,
+   "mean_pd": 0.6365820379842408,
+   "p_value_raw": 0.6773148846886958,
+   "p_value_holm": 0.6773148846886958,
+   "dr_jeffreys_interval": [
+    0.5277421596728471,
+    0.7000390111241597
+   ],
+   "result_key": "CAL-04.jeffreys_pvalue.G2.holdout"
+  }
+ },
+ {
+  "metric_id": "CAL-01",
+  "name": "Hosmer-Lemeshow test (information only)",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.7317699772048655,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": "CAL-01.hl_pvalue",
+  "evidence_id": "E-R-M2-PACK-MET-CAL-01-HL_PVALUE-HOLDOUT",
+  "details": {
+   "quantity": "hl_pvalue",
+   "thresholds": {
+    "label": "S",
+    "green": ">= 0.05",
+    "amber": ">= 0.01",
+    "informational": true
+   },
+   "rag_note": "information only: not rated",
+   "statistic": 6.932837016068399,
+   "df": 10,
+   "groups": 10,
+   "in_sample": false,
+   "n": 300,
+   "table": [
+    {
+     "group": 1,
+     "n": 30,
+     "observed": 0,
+     "expected": 0.3478742435520266
+    },
+    {
+     "group": 2,
+     "n": 30,
+     "observed": 0,
+     "expected": 0.7278429065482298
+    },
+    {
+     "group": 3,
+     "n": 30,
+     "observed": 2,
+     "expected": 1.2730898665689707
+    },
+    {
+     "group": 4,
+     "n": 30,
+     "observed": 5,
+     "expected": 2.0765894489692593
+    },
+    {
+     "group": 5,
+     "n": 30,
+     "observed": 4,
+     "expected": 3.3680901846445064
+    },
+    {
+     "group": 6,
+     "n": 30,
+     "observed": 5,
+     "expected": 6.054895921874516
+    },
+    {
+     "group": 7,
+     "n": 30,
+     "observed": 8,
+     "expected": 9.045884232893933
+    },
+    {
+     "group": 8,
+     "n": 30,
+     "observed": 14,
+     "expected": 14.958040068132444
+    },
+    {
+     "group": 9,
+     "n": 30,
+     "observed": 23,
+     "expected": 23.869219511608733
+    },
+    {
+     "group": 10,
+     "n": 30,
+     "observed": 29,
+     "expected": 28.516700745473802
+    }
+   ],
+   "informational": true,
+   "caveat": "Hosmer-Lemeshow rejects trivially at large n: small, immaterial miscalibration gives p < 0.01 on tens of thousands of rows. Reported for information only; read it with CAL-04 and CAL-05 (BLUEPRINT §5).",
+   "result_key": "CAL-01.hl_pvalue.holdout"
+  }
+ },
+ {
+  "metric_id": "BT-01",
+  "name": "Out-of-sample back-test: relative Gini drop (dev to holdout)",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": -0.02634774670653159,
+  "ci_low": -0.1533163723167055,
+  "ci_high": 0.08495637139020483,
+  "rag": "Green",
+  "threshold_ref": "BT-01.relative_gini_drop",
+  "evidence_id": "E-R-M2-PACK-MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT",
+  "details": {
+   "quantity": "relative_gini_drop",
+   "thresholds": {
+    "label": "J",
+    "green": "< 0.05",
+    "amber": "<= 0.10"
+   },
+   "gini_dev": 0.7735860058309039,
+   "gini_holdout": 0.793968253968254,
+   "n_dev": 700,
+   "n_holdout": 300,
+   "event_rate_dev": 0.3,
+   "event_rate_holdout": 0.3,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "outcome, dev and holdout resampled independently"
+   },
+   "result_key": "BT-01.relative_gini_drop.holdout"
+  }
+ },
+ {
+  "metric_id": "STAB-01",
+  "name": "Population stability index (score)",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": 0.040828151684025524,
+  "ci_low": 0.02869273785833062,
+  "ci_high": 0.17282855653523055,
+  "rag": "Green",
+  "threshold_ref": "STAB-01.psi",
+  "evidence_id": "E-R-M2-PACK-MET-STAB-01-PSI-HOLDOUT",
+  "details": {
+   "quantity": "psi",
+   "thresholds": {
+    "label": "R",
+    "green": "< 0.10",
+    "amber": "< 0.25"
+   },
+   "expected_split": "dev",
+   "n_expected": 700,
+   "n_actual": 300,
+   "binning": "10-quantile edges of the reference sample",
+   "bins": 10,
+   "share_floor": 0.0001,
+   "table": [
+    {
+     "bin": "< 243.7",
+     "expected_share": 0.1,
+     "actual_share": 0.11333333333333333,
+     "contribution": 0.0016688419060534119
+    },
+    {
+     "bin": "[243.7, 355.8)",
+     "expected_share": 0.1,
+     "actual_share": 0.09666666666666666,
+     "contribution": 0.00011300517225227178
+    },
+    {
+     "bin": "[355.8, 423.7)",
+     "expected_share": 0.1,
+     "actual_share": 0.09333333333333334,
+     "contribution": 0.00045995247657967635
+    },
+    {
+     "bin": "[423.7, 461)",
+     "expected_share": 0.09857142857142857,
+     "actual_share": 0.06666666666666667,
+     "contribution": 0.012477198492360163
+    },
+    {
+     "bin": "[461, 502.5)",
+     "expected_share": 0.10142857142857142,
+     "actual_share": 0.11333333333333333,
+     "contribution": 0.0013211727138339228
+    },
+    {
+     "bin": "[502.5, 541.4)",
+     "expected_share": 0.1,
+     "actual_share": 0.06666666666666667,
+     "contribution": 0.013515503603605483
+    },
+    {
+     "bin": "[541.4, 579)",
+     "expected_share": 0.09857142857142857,
+     "actual_share": 0.1,
+     "contribution": 2.055533921728529e-05
+    },
+    {
+     "bin": "[579, 611)",
+     "expected_share": 0.1,
+     "actual_share": 0.1,
+     "contribution": 0.0
+    },
+    {
+     "bin": "[611, 659)",
+     "expected_share": 0.09714285714285714,
+     "actual_share": 0.11333333333333333,
+     "contribution": 0.002495772911488941
+    },
+    {
+     "bin": ">= 659",
+     "expected_share": 0.10428571428571429,
+     "actual_share": 0.13666666666666666,
+     "contribution": 0.008756149068634369
+    }
+   ],
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "expected and actual resampled independently"
+   },
+   "ci_note": "PSI is biased upwards in small samples, so the bootstrap CI sits above zero even with no shift",
+   "result_key": "STAB-01.psi.holdout"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_stat_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_stat_b",
+  "value": 0.6591278471548493,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Amber",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_STAT_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": "very strong (> 0.5): check for target leakage",
+   "binning": "by value",
+   "bins": 4,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-1.1071049087137634",
+     "goods": 236,
+     "bads": 33,
+     "woe": 1.1200263831719262,
+     "iv_contribution": 0.36343713249864545
+    },
+    {
+     "bin": "-0.9052408956875702",
+     "goods": 37,
+     "bads": 6,
+     "woe": 0.9718605830289659,
+     "iv_contribution": 0.0456179457340127
+    },
+    {
+     "bin": "0.4088264558108693",
+     "goods": 115,
+     "bads": 74,
+     "woe": -0.4064308252281233,
+     "iv_contribution": 0.047831654941813156
+    },
+    {
+     "bin": "0.7972874398125421",
+     "goods": 102,
+     "bads": 97,
+     "woe": -0.7970360256063155,
+     "iv_contribution": 0.20224111398037803
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_stat_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_dur_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_dur_b",
+  "value": 0.1914745085475345,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_DUR_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 5,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.6039160468320027",
+     "goods": 87,
+     "bads": 20,
+     "woe": 0.6228779847133892,
+     "iv_contribution": 0.05127090894579598
+    },
+    {
+     "bin": "-0.407184798987691",
+     "goods": 145,
+     "bads": 41,
+     "woe": 0.41586381532906297,
+     "iv_contribution": 0.04186928208755192
+    },
+    {
+     "bin": "0.11358349483825828",
+     "goods": 163,
+     "bads": 78,
+     "woe": -0.1102564862700331,
+     "iv_contribution": 0.004275251508429857
+    },
+    {
+     "bin": "0.38193461069797036",
+     "goods": 64,
+     "bads": 40,
+     "woe": -0.3772942311414679,
+     "iv_contribution": 0.022586321320033444
+    },
+    {
+     "bin": "0.8472978603872037",
+     "goods": 31,
+     "bads": 31,
+     "woe": -0.8472978603872037,
+     "iv_contribution": 0.07147274468572332
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_dur_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_hist_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_hist_b",
+  "value": 0.15946983989567878,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_HIST_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 3,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.26669934712038534",
+     "goods": 196,
+     "bads": 64,
+     "woe": 0.27193371548364176,
+     "iv_contribution": 0.025898449093680165
+    },
+    {
+     "bin": "-0.024861442065329198",
+     "goods": 271,
+     "bads": 113,
+     "woe": 0.027433141780156697,
+     "iv_contribution": 0.0004105640266418008
+    },
+    {
+     "bin": "1.201842878068111",
+     "goods": 23,
+     "bads": 33,
+     "woe": -1.2083112059245342,
+     "iv_contribution": 0.13316082677535682
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_hist_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_purp_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_purp_b",
+  "value": 0.1519908703637351,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_PURP_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 4,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.778013401203187",
+     "goods": 63,
+     "bads": 12,
+     "woe": 0.8109302162163288,
+     "iv_contribution": 0.05792358687259491
+    },
+    {
+     "bin": "-0.2389685924586068",
+     "goods": 241,
+     "bads": 81,
+     "woe": 0.2430499184310126,
+     "iv_contribution": 0.02579305256818909
+    },
+    {
+     "bin": "0.38020544134892653",
+     "goods": 171,
+     "bads": 107,
+     "woe": -0.3784631383464498,
+     "iv_contribution": 0.06076006846922593
+    },
+    {
+     "bin": "0.45783309362548047",
+     "goods": 15,
+     "bads": 10,
+     "woe": -0.4418327522790392,
+     "iv_contribution": 0.007514162453725155
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_purp_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_amt_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_amt_b",
+  "value": 0.1394946930630375,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_AMT_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 5,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.3950591869470478",
+     "goods": 119,
+     "bads": 34,
+     "woe": 0.4054651081081644,
+     "iv_contribution": 0.03282336589447045
+    },
+    {
+     "bin": "-0.29527755170202236",
+     "goods": 139,
+     "bads": 44,
+     "woe": 0.302986438825227,
+     "iv_contribution": 0.02246634138227874
+    },
+    {
+     "bin": "0.047439725071560565",
+     "goods": 123,
+     "bads": 55,
+     "woe": -0.04244669024725705,
+     "iv_contribution": 0.0004620047918068795
+    },
+    {
+     "bin": "0.3760813747162588",
+     "goods": 82,
+     "bads": 51,
+     "woe": -0.37240424584727627,
+     "iv_contribution": 0.028120320604794326
+    },
+    {
+     "bin": "0.8102565887068546",
+     "goods": 27,
+     "bads": 26,
+     "woe": -0.8095575324043567,
+     "iv_contribution": 0.0556226603896871
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_amt_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_sav_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_sav_b",
+  "value": 0.1811465446024404,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_SAV_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 4,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.7760775598906784",
+     "goods": 144,
+     "bads": 28,
+     "woe": 0.7903109290135932,
+     "iv_contribution": 0.1268798498280327
+    },
+    {
+     "bin": "-0.3513978868378886",
+     "goods": 31,
+     "bads": 9,
+     "woe": 0.38946476676172315,
+     "iv_contribution": 0.007948260546157613
+    },
+    {
+     "bin": "0.14202931929491341",
+     "goods": 41,
+     "bads": 20,
+     "woe": -0.1294580672368867,
+     "iv_contribution": 0.00149713411090277
+    },
+    {
+     "bin": "0.26604716646487014",
+     "goods": 274,
+     "bads": 153,
+     "woe": -0.26460767539156876,
+     "iv_contribution": 0.04482130011734734
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_sav_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_emp_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_emp_b",
+  "value": 0.051433618624455384,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_EMP_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 4,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.3215186869541546",
+     "goods": 88,
+     "bads": 27,
+     "woe": 0.3342020880866739,
+     "iv_contribution": 0.017051126943197648
+    },
+    {
+     "bin": "-0.14251156843210683",
+     "goods": 130,
+     "bads": 48,
+     "woe": 0.14903557916048796,
+     "iv_contribution": 0.005474776377324051
+    },
+    {
+     "bin": "0.0117303397854896",
+     "goods": 169,
+     "bads": 73,
+     "woe": -0.007858586612521158,
+     "iv_contribution": 2.138390914971711e-05
+    },
+    {
+     "bin": "0.34289280442413567",
+     "goods": 103,
+     "bads": 62,
+     "woe": -0.3397032572026594,
+     "iv_contribution": 0.028886331394783967
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_emp_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_age_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_age_b",
+  "value": 0.07342097753126184,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_AGE_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 5,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.2513144282809062",
+     "goods": 157,
+     "bads": 52,
+     "woe": 0.25770422637967716,
+     "iv_contribution": 0.018758062736479904
+    },
+    {
+     "bin": "-0.08967307672449029",
+     "goods": 85,
+     "bads": 33,
+     "woe": 0.09884583463663264,
+     "iv_contribution": 0.0016138095450878801
+    },
+    {
+     "bin": "-0.08016617208507677",
+     "goods": 112,
+     "bads": 44,
+     "woe": 0.0870113769896297,
+     "iv_contribution": 0.0016573595617072313
+    },
+    {
+     "bin": "0.05541583914156928",
+     "goods": 58,
+     "bads": 26,
+     "woe": -0.044951387862266275,
+     "iv_contribution": 0.0002446334033320614
+    },
+    {
+     "bin": "0.5005822563512298",
+     "goods": 78,
+     "bads": 55,
+     "woe": -0.4979222189300828,
+     "iv_contribution": 0.051147112284654773
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_age_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_fw_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_fw_b",
+  "value": 0.032561735147398047,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_FW_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": null,
+   "binning": "by value",
+   "bins": 2,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.8873031950009028",
+     "goods": 25,
+     "bads": 4,
+     "woe": 0.9852836033611064,
+     "iv_contribution": 0.03150226486936871
+    },
+    {
+     "bin": "0.03448617607116919",
+     "goods": 465,
+     "bads": 206,
+     "woe": -0.03313662358942825,
+     "iv_contribution": 0.0010594702780293355
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_fw_b.dev"
+  }
+ },
+ {
+  "metric_id": "EXPL-01",
+  "name": "Information value: w_std_b",
+  "model_key": "m2",
+  "split": "dev",
+  "group": "w_std_b",
+  "value": 1.2567685483234885,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Amber",
+  "threshold_ref": "EXPL-01.iv",
+  "evidence_id": "E-R-M2-PACK-MET-EXPL-01-IV-W_STD_B-DEV",
+  "details": {
+   "quantity": "iv",
+   "group_kind": "characteristic",
+   "thresholds": {
+    "label": "R",
+    "green": "[0.02, 0.50]",
+    "amber": "otherwise"
+   },
+   "flag": "very strong (> 0.5): check for target leakage",
+   "binning": "by value",
+   "bins": 2,
+   "share_floor": 0.0001,
+   "woe_convention": "ln(share of non-defaults / share of defaults)",
+   "table": [
+    {
+     "bin": "-0.7166776779701394",
+     "goods": 451,
+     "bads": 94,
+     "woe": 0.7208746968454709,
+     "iv_contribution": 0.3408217104133349
+    },
+    {
+     "bin": "1.9288884614858828",
+     "goods": 39,
+     "bads": 116,
+     "woe": -1.9373264053639219,
+     "iv_contribution": 0.9159468379101536
+    }
+   ],
+   "result_key": "EXPL-01.iv.w_std_b.dev"
+  }
+ },
+ {
+  "metric_id": "FAIR-04",
+  "name": "Adverse impact ratio: AGE_BAND=<25",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=<25",
+  "value": 0.7134831460674158,
+  "ci_low": 0.5795365418894831,
+  "ci_high": 0.8417235528942114,
+  "rag": "Amber",
+  "threshold_ref": "FAIR-04.air",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-04-AIR-AGE_BAND-LT25",
+  "details": {
+   "quantity": "air",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "R",
+    "green": ">= 0.90",
+    "amber": ">= 0.80",
+    "red_needs_ci": "whole_ci_beyond_amber",
+    "amber_label": "J"
+   },
+   "rag_note": "inconclusive: the point estimate is in the red band but the 95% CI reaches the amber band",
+   "inconclusive": true,
+   "attribute": "AGE_BAND",
+   "group_value": "<25",
+   "n": 150,
+   "events": 62,
+   "approval_rate": 0.5,
+   "reference_group": "35-44",
+   "reference_approval_rate": 0.7007874015748031,
+   "reference_choice": "designated",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group"
+   },
+   "note": "A screening signal, not a legal conclusion: indirect discrimination can be objectively justified as a proportionate means of achieving a legitimate aim (Equality Act 2010 s.19).",
+   "result_key": "FAIR-04.air.AGE_BAND-lt25"
+  }
+ },
+ {
+  "metric_id": "FAIR-04",
+  "name": "Adverse impact ratio: AGE_BAND=25-34",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=25-34",
+  "value": 0.8914046358927915,
+  "ci_low": 0.7954095497507427,
+  "ci_high": 0.9969406824581982,
+  "rag": "Amber",
+  "threshold_ref": "FAIR-04.air",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-04-AIR-AGE_BAND-25-34",
+  "details": {
+   "quantity": "air",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "R",
+    "green": ">= 0.90",
+    "amber": ">= 0.80",
+    "red_needs_ci": "whole_ci_beyond_amber",
+    "amber_label": "J"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "25-34",
+   "n": 397,
+   "events": 130,
+   "approval_rate": 0.6246851385390428,
+   "reference_group": "35-44",
+   "reference_approval_rate": 0.7007874015748031,
+   "reference_choice": "designated",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group"
+   },
+   "note": "A screening signal, not a legal conclusion: indirect discrimination can be objectively justified as a proportionate means of achieving a legitimate aim (Equality Act 2010 s.19).",
+   "result_key": "FAIR-04.air.AGE_BAND-25-34"
+  }
+ },
+ {
+  "metric_id": "FAIR-04",
+  "name": "Adverse impact ratio: AGE_BAND=35-44 (reference)",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=35-44",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": "FAIR-04.air",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-04-AIR-AGE_BAND-35-44",
+  "details": {
+   "quantity": "air",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "R",
+    "green": ">= 0.90",
+    "amber": ">= 0.80",
+    "red_needs_ci": "whole_ci_beyond_amber",
+    "amber_label": "J"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "35-44",
+   "n": 254,
+   "events": 58,
+   "approval_rate": 0.7007874015748031,
+   "reference_group": "35-44",
+   "reference_approval_rate": 0.7007874015748031,
+   "reference_choice": "designated",
+   "reference": true,
+   "result_key": "FAIR-04.air.AGE_BAND-35-44"
+  }
+ },
+ {
+  "metric_id": "FAIR-04",
+  "name": "Adverse impact ratio: AGE_BAND=45-54",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=45-54",
+  "value": 1.0940074906367043,
+  "ci_low": 0.9519400352733687,
+  "ci_high": 1.2339119313647244,
+  "rag": "Green",
+  "threshold_ref": "FAIR-04.air",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-04-AIR-AGE_BAND-45-54",
+  "details": {
+   "quantity": "air",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "R",
+    "green": ">= 0.90",
+    "amber": ">= 0.80",
+    "red_needs_ci": "whole_ci_beyond_amber",
+    "amber_label": "J"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "45-54",
+   "n": 120,
+   "events": 28,
+   "approval_rate": 0.7666666666666667,
+   "reference_group": "35-44",
+   "reference_approval_rate": 0.7007874015748031,
+   "reference_choice": "designated",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group"
+   },
+   "note": "A screening signal, not a legal conclusion: indirect discrimination can be objectively justified as a proportionate means of achieving a legitimate aim (Equality Act 2010 s.19).",
+   "result_key": "FAIR-04.air.AGE_BAND-45-54"
+  }
+ },
+ {
+  "metric_id": "FAIR-04",
+  "name": "Adverse impact ratio: AGE_BAND=55+",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=55+",
+  "value": null,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": "FAIR-04.air",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-04-AIR-AGE_BAND-55PLUS",
+  "details": {
+   "quantity": "air",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "R",
+    "green": ">= 0.90",
+    "amber": ">= 0.80",
+    "red_needs_ci": "whole_ci_beyond_amber",
+    "amber_label": "J"
+   },
+   "status": "insufficient sample",
+   "attribute": "AGE_BAND",
+   "group_value": "55+",
+   "n": 79,
+   "events": 22,
+   "min_group_n": 100,
+   "min_group_events": 20,
+   "result_key": "FAIR-04.air.AGE_BAND-55plus"
+  }
+ },
+ {
+  "metric_id": "FAIR-02",
+  "name": "Equal opportunity difference by AGE_BAND",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND",
+  "value": 0.17440711462450587,
+  "ci_low": 0.08397369323223358,
+  "ci_high": 0.2865612648221344,
+  "rag": "Amber",
+  "threshold_ref": "FAIR-02.eod",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-02-EOD-AGE_BAND",
+  "details": {
+   "quantity": "eod",
+   "group_kind": "attribute",
+   "thresholds": {
+    "label": "J",
+    "green": "<= 0.05",
+    "amber": "<= 0.10",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "rag_note": "inconclusive: the point estimate is in the red band but the 95% CI reaches the amber band",
+   "inconclusive": true,
+   "attribute": "AGE_BAND",
+   "per_group": {
+    "<25": {
+     "approval_rate_qualified": 0.7386363636363636,
+     "n_qualified": 88
+    },
+    "25-34": {
+     "approval_rate_qualified": 0.8239700374531835,
+     "n_qualified": 267
+    },
+    "35-44": {
+     "approval_rate_qualified": 0.8469387755102041,
+     "n_qualified": 196
+    },
+    "45-54": {
+     "approval_rate_qualified": 0.9130434782608695,
+     "n_qualified": 92
+    }
+   },
+   "groups": {
+    "<25": {
+     "n": 150,
+     "events": 62,
+     "assessed": true
+    },
+    "25-34": {
+     "n": 397,
+     "events": 130,
+     "assessed": true
+    },
+    "35-44": {
+     "n": 254,
+     "events": 58,
+     "assessed": true
+    },
+    "45-54": {
+     "n": 120,
+     "events": 28,
+     "assessed": true
+    },
+    "55+": {
+     "n": 79,
+     "events": 22,
+     "assessed": false
+    }
+   },
+   "highest": "45-54",
+   "lowest": "<25",
+   "orientation": "P(approve | y = 0): favourable outcome = approve, qualified = did not default",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group x outcome"
+   },
+   "note": "A screening signal, not a legal conclusion: indirect discrimination can be objectively justified as a proportionate means of achieving a legitimate aim (Equality Act 2010 s.19).",
+   "result_key": "FAIR-02.eod.AGE_BAND"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "Observed/expected defaults: AGE_BAND=<25",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=<25",
+  "value": 1.0241695630598089,
+  "ci_low": 0.8816062743032816,
+  "ci_high": 1.1766886107914234,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.oe_ratio",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-OE_RATIO-AGE_BAND-LT25",
+  "details": {
+   "quantity": "oe_ratio",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "[0.80, 1.25]",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "<25",
+   "n": 150,
+   "events": 62,
+   "observed_defaults": 62,
+   "expected_defaults": 60.53685076792245,
+   "binomial_p_value": 0.8034744675634885,
+   "binomial_p_value_holm": 1.0,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group"
+   },
+   "result_key": "FAIR-05.oe_ratio.AGE_BAND-lt25"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "AUC gap: AGE_BAND=<25",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=<25",
+  "value": 0.025897067448680366,
+  "ci_low": -0.02667007715402869,
+  "ci_high": 0.084521196760229,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.auc_gap",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-AUC_GAP-AGE_BAND-LT25",
+  "details": {
+   "quantity": "auc_gap",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "<= 0.03",
+    "amber": "<= 0.05",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "<25",
+   "n": 150,
+   "events": 62,
+   "auc_group": 0.8640029325513197,
+   "auc_overall": 0.8899,
+   "definition": "overall AUC minus group AUC (positive = the model ranks this group less well)",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group x outcome"
+   },
+   "result_key": "FAIR-05.auc_gap.AGE_BAND-lt25"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "Observed/expected defaults: AGE_BAND=25-34",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=25-34",
+  "value": 1.0650202515676863,
+  "ci_low": 0.9444404280048099,
+  "ci_high": 1.1719651852941664,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.oe_ratio",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-OE_RATIO-AGE_BAND-25-34",
+  "details": {
+   "quantity": "oe_ratio",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "[0.80, 1.25]",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "25-34",
+   "n": 397,
+   "events": 130,
+   "observed_defaults": 130,
+   "expected_defaults": 122.06340659592422,
+   "binomial_p_value": 0.3846780696196579,
+   "binomial_p_value_holm": 1.0,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group"
+   },
+   "result_key": "FAIR-05.oe_ratio.AGE_BAND-25-34"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "AUC gap: AGE_BAND=25-34",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=25-34",
+  "value": 0.004261855373091317,
+  "ci_low": -0.021749023233320983,
+  "ci_high": 0.03121344929415153,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.auc_gap",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-AUC_GAP-AGE_BAND-25-34",
+  "details": {
+   "quantity": "auc_gap",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "<= 0.03",
+    "amber": "<= 0.05",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "25-34",
+   "n": 397,
+   "events": 130,
+   "auc_group": 0.8856381446269087,
+   "auc_overall": 0.8899,
+   "definition": "overall AUC minus group AUC (positive = the model ranks this group less well)",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group x outcome"
+   },
+   "result_key": "FAIR-05.auc_gap.AGE_BAND-25-34"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "Observed/expected defaults: AGE_BAND=35-44",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=35-44",
+  "value": 0.9075621083583699,
+  "ci_low": 0.7460076953029926,
+  "ci_high": 1.0580701452445394,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.oe_ratio",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-OE_RATIO-AGE_BAND-35-44",
+  "details": {
+   "quantity": "oe_ratio",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "[0.80, 1.25]",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "35-44",
+   "n": 254,
+   "events": 58,
+   "observed_defaults": 58,
+   "expected_defaults": 63.907471968956955,
+   "binomial_p_value": 0.4266906441161062,
+   "binomial_p_value_holm": 1.0,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group"
+   },
+   "result_key": "FAIR-05.oe_ratio.AGE_BAND-35-44"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "AUC gap: AGE_BAND=35-44",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=35-44",
+  "value": 0.0014851513019000784,
+  "ci_low": -0.038319998827117015,
+  "ci_high": 0.046988773457658825,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.auc_gap",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-AUC_GAP-AGE_BAND-35-44",
+  "details": {
+   "quantity": "auc_gap",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "<= 0.03",
+    "amber": "<= 0.05",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "35-44",
+   "n": 254,
+   "events": 58,
+   "auc_group": 0.8884148486981,
+   "auc_overall": 0.8899,
+   "definition": "overall AUC minus group AUC (positive = the model ranks this group less well)",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group x outcome"
+   },
+   "result_key": "FAIR-05.auc_gap.AGE_BAND-35-44"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "Observed/expected defaults: AGE_BAND=45-54",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=45-54",
+  "value": 0.982005426032928,
+  "ci_low": 0.7459829377325607,
+  "ci_high": 1.2252580070698436,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.oe_ratio",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-OE_RATIO-AGE_BAND-45-54",
+  "details": {
+   "quantity": "oe_ratio",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "[0.80, 1.25]",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "45-54",
+   "n": 120,
+   "events": 28,
+   "observed_defaults": 28,
+   "expected_defaults": 28.513080740412448,
+   "binomial_p_value": 1.0,
+   "binomial_p_value_holm": 1.0,
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group"
+   },
+   "result_key": "FAIR-05.oe_ratio.AGE_BAND-45-54"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "AUC gap: AGE_BAND=45-54",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=45-54",
+  "value": -0.017708695652173922,
+  "ci_low": -0.06736251811594203,
+  "ci_high": 0.042084906832298194,
+  "rag": "Green",
+  "threshold_ref": "FAIR-05.auc_gap",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-AUC_GAP-AGE_BAND-45-54",
+  "details": {
+   "quantity": "auc_gap",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "<= 0.03",
+    "amber": "<= 0.05",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "attribute": "AGE_BAND",
+   "group_value": "45-54",
+   "n": 120,
+   "events": 28,
+   "auc_group": 0.907608695652174,
+   "auc_overall": 0.8899,
+   "definition": "overall AUC minus group AUC (positive = the model ranks this group less well)",
+   "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42,
+    "ci_level": 0.95,
+    "method": "percentile",
+    "strata": "group x outcome"
+   },
+   "result_key": "FAIR-05.auc_gap.AGE_BAND-45-54"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "Observed/expected defaults: AGE_BAND=55+",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=55+",
+  "value": null,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": "FAIR-05.oe_ratio",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-OE_RATIO-AGE_BAND-55PLUS",
+  "details": {
+   "quantity": "oe_ratio",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "[0.90, 1.10]",
+    "amber": "[0.80, 1.25]",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "status": "insufficient sample",
+   "attribute": "AGE_BAND",
+   "group_value": "55+",
+   "n": 79,
+   "events": 22,
+   "min_group_n": 100,
+   "min_group_events": 20,
+   "result_key": "FAIR-05.oe_ratio.AGE_BAND-55plus"
+  }
+ },
+ {
+  "metric_id": "FAIR-05",
+  "name": "AUC gap: AGE_BAND=55+",
+  "model_key": "m2",
+  "split": null,
+  "group": "AGE_BAND=55+",
+  "value": null,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": "FAIR-05.auc_gap",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-05-AUC_GAP-AGE_BAND-55PLUS",
+  "details": {
+   "quantity": "auc_gap",
+   "group_kind": "fairness_group",
+   "thresholds": {
+    "label": "J",
+    "green": "<= 0.03",
+    "amber": "<= 0.05",
+    "red_needs_ci": "whole_ci_beyond_amber"
+   },
+   "status": "insufficient sample",
+   "attribute": "AGE_BAND",
+   "group_value": "55+",
+   "n": 79,
+   "events": 22,
+   "min_group_n": 100,
+   "min_group_events": 20,
+   "result_key": "FAIR-05.auc_gap.AGE_BAND-55plus"
+  }
+ },
+ {
+  "metric_id": "FAIR-04",
+  "name": "Adverse impact ratio by AGE_BAND (holdout): not assessable",
+  "model_key": "m2",
+  "split": "holdout",
+  "group": null,
+  "value": null,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": null,
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-04-NOT_ASSESSABLE-ADVERSE-IMPACT-RATIO-BY-AGE_BAND-HOLDOUT",
+  "details": {
+   "result_key": "FAIR-04.not_assessable.ADVERSE-IMPACT-RATIO-BY-AGE_BAND-HOLDOUT",
+   "reason": "reference group '35-44' is too small to assess (n >= 100, >= 20 defaults)"
+  }
+ },
+ {
+  "metric_id": "FAIR-07",
+  "name": "Direct use as an input: alter",
+  "model_key": "m2",
+  "split": null,
+  "group": "alter",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Amber",
+  "threshold_ref": "FAIR-07.direct_use",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-07-DIRECT_USE-ALTER",
+  "details": {
+   "quantity": "direct_use",
+   "group_kind": "protected_attribute",
+   "thresholds": {
+    "label": "J",
+    "rule": "class_map"
+   },
+   "attribute": "alter",
+   "class": "age",
+   "declared_class": "age",
+   "used_by": [
+    "w_age_b"
+   ],
+   "legal_note": "Age is protected (s.5). Financial services may use it only where the risk assessment relies on relevant information from a source on which it is reasonable to rely (Sch. 3 para 20A).",
+   "match": "lineage",
+   "owner_input": "Supply the Equality Act 2010 Sch. 3 para 20A evidence for using age: the risk assessment it supports and the reliable data source behind it.",
+   "severity": "Medium",
+   "tier": 1,
+   "result_key": "FAIR-07.direct_use.alter"
+  }
+ },
+ {
+  "metric_id": "FAIR-07",
+  "name": "Direct use as an input: gastarb",
+  "model_key": "m2",
+  "split": null,
+  "group": "gastarb",
+  "value": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Red",
+  "threshold_ref": "FAIR-07.direct_use",
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-07-DIRECT_USE-GASTARB",
+  "details": {
+   "quantity": "direct_use",
+   "group_kind": "protected_attribute",
+   "thresholds": {
+    "label": "J",
+    "rule": "class_map"
+   },
+   "attribute": "gastarb",
+   "class": "nationality",
+   "declared_class": "nationality",
+   "used_by": [
+    "w_fw_b"
+   ],
+   "legal_note": "Race includes nationality (Equality Act 2010 s.9); using it as an input is direct discrimination (s.13).",
+   "match": "lineage",
+   "severity": "Critical",
+   "tier": 1,
+   "result_key": "FAIR-07.direct_use.gastarb"
+  }
+ },
+ {
+  "metric_id": "FAIR-07",
+  "name": "Direct use as an input: famges (class 'sex_marital_status_combined' not in thresholds.yaml)",
+  "model_key": "m2",
+  "split": null,
+  "group": "famges",
+  "value": null,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "N/A",
+  "threshold_ref": null,
+  "evidence_id": "E-R-M2-PACK-MET-FAIR-07-UNCLASSIFIED-FAMGES",
+  "details": {
+   "result_key": "FAIR-07.unclassified.famges",
+   "owner_input": "Classify the protected attribute 'famges' (sex_marital_status_combined) in thresholds.yaml"
+  }
+ },
+ {
+  "metric_id": "DQ-01",
+  "name": "Schema and codes",
+  "model_key": "m2",
+  "split": null,
+  "group": null,
+  "value": 0.0,
+  "ci_low": null,
+  "ci_high": null,
+  "rag": "Green",
+  "threshold_ref": "DQ-01.schema_codes",
+  "evidence_id": "E-R-M2-PACK-MET-DQ-01-COLUMNS_WITH_ISSUES",
+  "details": {
+   "quantity": "columns_with_issues",
+   "thresholds": {
+    "label": "J",
+    "rule": "Red: unexplained schema break (missing required column, or values of the wrong type). Amber: any undocumented code, any value outside the documented range, or an explained schema break. Green otherwise."
+   },
+   "rows": 1000,
+   "columns_checked": 26,
+   "columns_with_issues": {},
+   "columns_not_in_dictionary": [],
+   "result_key": "DQ-01.columns_with_issues"
+  }
+ }
+]

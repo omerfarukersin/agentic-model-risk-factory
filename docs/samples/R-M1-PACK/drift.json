@@ -1,0 +1,107 @@
+[
+ {
+  "id": "DRIFT-01",
+  "model_key": "m1",
+  "category": "variables",
+  "doc_says": "The scorecard uses {{E:DOC-NUM-5-1}} characteristics.",
+  "code_does": "The code uses {{E:CODE-N-PREDICTORS}} variables in MODVARS, including W_AGE and W_BAL_GRW3.",
+  "doc_locator": "DOC-SEC-5",
+  "code_locator": "CODE-PREDICTORS",
+  "severity": "Medium",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-PREDICTORS",
+   "E-R-M1-PACK-DOC-SEC-5"
+  ],
+  "found_by": "both"
+ },
+ {
+  "id": "DRIFT-02",
+  "model_key": "m1",
+  "category": "cutoff",
+  "doc_says": "Approval decision rule cut-off is set to {{E:DOC-NUM-7-1}}.",
+  "code_does": "The code sets macro constant CUTOFF to {{E:CODE-CONST-CUTOFF}}.",
+  "doc_locator": "DOC-SEC-7",
+  "code_locator": "CODE-CONST-CUTOFF",
+  "severity": "High",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-CONST-CUTOFF",
+   "E-R-M1-PACK-DOC-SEC-7"
+  ],
+  "found_by": "both"
+ },
+ {
+  "id": "DRIFT-03",
+  "model_key": "m1",
+  "category": "adjustment",
+  "doc_says": "No post-model adjustments or overlays are applied to estimated PD.",
+  "code_does": "The code applies a multiplier PMA_F of {{E:CODE-CONST-PMA_F}} to calculated PD.",
+  "doc_locator": "DOC-SEC-7",
+  "code_locator": "CODE-ADJ-1",
+  "severity": "High",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-ADJ-1",
+   "E-R-M1-PACK-DOC-SEC-7"
+  ],
+  "found_by": "both"
+ },
+ {
+  "id": "DRIFT-04",
+  "model_key": "m1",
+  "category": "override",
+  "doc_says": "No decision overrides are applied.",
+  "code_does": "The code executes decision overrides P01 and V01 based on utilisation, credit limit, arrears, and score criteria.",
+  "doc_locator": "DOC-SEC-7",
+  "code_locator": "CODE-OVR-1",
+  "severity": "High",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-OVR-1",
+   "E-R-M1-PACK-DOC-SEC-7"
+  ],
+  "found_by": "both"
+ },
+ {
+  "id": "DRIFT-05",
+  "model_key": "m1",
+  "category": "use",
+  "doc_says": "Model is not used for IFRS 9 impairment provisioning and has no downstream consumers.",
+  "code_does": "The code exports an account-level output dataset ifrs9_pd_feed.csv for Finance.",
+  "doc_locator": "DOC-SEC-3",
+  "code_locator": "CODE-NOTE-2",
+  "severity": "Medium",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-NOTE-2",
+   "E-R-M1-PACK-DOC-SEC-3"
+  ],
+  "found_by": "agent"
+ },
+ {
+  "id": "DRIFT-06",
+  "model_key": "m1",
+  "category": "limitation",
+  "doc_says": "Age is excluded from the scorecard and used only to monitor outcomes.",
+  "code_does": "Variable W_AGE is included in MODVARS and fitted in the regression model.",
+  "doc_locator": "DOC-SEC-8",
+  "code_locator": "CODE-PREDICTORS",
+  "severity": "Medium",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-PREDICTORS",
+   "E-R-M1-PACK-DOC-SEC-8"
+  ],
+  "found_by": "agent"
+ },
+ {
+  "id": "DRIFT-07",
+  "model_key": "m1",
+  "category": "tier",
+  "doc_says": "Model is classified as Tier 3 based on limited materiality.",
+  "code_does": "Computed model tier is {{E:DATA-TIER}}.",
+  "doc_locator": "DOC-SEC-1",
+  "code_locator": "DATA-TIER",
+  "severity": "High",
+  "evidence_ids": [
+   "E-R-M1-PACK-DATA-TIER",
+   "E-R-M1-PACK-DOC-SEC-1"
+  ],
+  "found_by": "agent"
+ }
+]

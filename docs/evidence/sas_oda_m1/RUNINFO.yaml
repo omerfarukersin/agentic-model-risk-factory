@@ -1,0 +1,32 @@
+model_id: m1
+purpose: independent check of the R-twin baseline of record against real SAS output (D-022, D-061)
+engine: SAS 9.4 on SAS OnDemand for Academics (Europe 1)
+engine_version: SAS 9.4 (from the PROC EXPORT header in logs/m1_run.log; the full session log stayed with saspy)
+how: scripts/sas_oda_run.py (saspy over IOM) uploaded the files below unchanged, ran the program and downloaded the outputs
+run_at: '2026-11-07T01:36'
+run_by: Omer Faruk Ersin
+inputs:
+- path: data/prepared/m1_taiwan_prepared.csv
+  sha256: a97ac03f858d8d790927dd31c019ee04d391c5a6ee3d617501f348be5a1ae5b2
+  rows: 30000
+code:
+- path: legacy_models/m1_cc_pd_sas/code/m1_pd_scorecard.sas
+  sha256: b2ded6fdd4638cd2931e45421f06000bb0bf7fa727dbb3cf05f6df1a44e674ae
+- path: legacy_models/m1_cc_pd_sas/code/m1_woe_bins.sas
+  sha256: 135d98139f30a9905b063f0468ae209b42dcf5f39a04f6fe6388e1c0f32cf077
+checks:
+  log_error_lines: 0
+  listing_convergence: Convergence criterion (GCONV=1E-8) satisfied.
+  listing_observations_read: 30000
+  listing_observations_used: 18000
+  listing_probability_modeled: BAD_DEV=0 (SAS's default event order, the planted parity trap)
+engine_outputs:
+- coefficients.csv
+- scored.csv
+- score_bands.csv
+- ifrs9_pd_feed.csv
+- logs/m1_run.log
+- logs/m1_results.html
+comparison: triangulation.json
+attribution: M1 outputs in this folder were generated using SAS software (SAS OnDemand for Academics).
+data_attribution: Contains data from Yeh, I. (2009), Default of Credit Card Clients, UCI Machine Learning Repository, CC BY 4.0.

@@ -1,0 +1,13 @@
+# Scripted decisions for M3 through Discover and Document only (PLAN: M2/M3 through Discover and Document).
+# The run stops at G3, so the recording replays on a fresh clone, where only the committed 5,000-row
+# sample exists (all frauds plus 4,508 others: fine for documentation, misleading for calibration).
+# Test fixture only (docs/RULES.md rule 4).
+reviewers:
+  model_developer: Demo Developer
+  independent_validator: Demo Validator
+gates:
+  G1:
+    - {role: model_developer, comment: Code facts confirmed; the injection comment is noted as untrusted., seconds_spent: 200}
+    - {role: independent_validator, comment: Tier and thresholds approved., seconds_spent: 240}
+  G2:
+    - {role: model_developer, comment: Regenerated document accepted; drift goes to validation., seconds_spent: 480}

@@ -1,0 +1,1200 @@
+{
+  "digest": "597a1d8ecb8ac4b75c4bce0ea019cb8d2adefbe087d7306d63d18fccf65e89be",
+  "generated_at": "2026-11-15T06:42:58.798909+00:00",
+  "kpis": {
+    "defect_recall_outsider": {
+      "denominator": null,
+      "details": {},
+      "display": "n/a",
+      "key": "defect_recall_outsider",
+      "label": "Outsider held-out defect recall (M2 copy)",
+      "method": "",
+      "numerator": null,
+      "reason": "no answer keys with seeds for this set",
+      "sources": [],
+      "status": "n/a",
+      "unit": null,
+      "value": null
+    },
+    "defect_recall_self": {
+      "denominator": null,
+      "details": {},
+      "display": "n/a",
+      "key": "defect_recall_self",
+      "label": "Self-planted defect recall (M1–M3 seeds)",
+      "method": "Planted by Proofline team (SL role; drafted by the m2m3-legacy build agent), Proofline team (SL/SR roles; drafted by the m2m3-legacy build agent), Proofline team, self-planted (SL role; drafted by the m1-legacy build agent, 2026-11-05); not yet scored",
+      "numerator": null,
+      "reason": "13 planted defects in the answer keys, but no scoring sheet yet",
+      "sources": [
+        "tests/fixtures/drift/m1_answer_key.yaml",
+        "tests/fixtures/drift/m2_answer_key.yaml",
+        "tests/fixtures/drift/m3_answer_key.yaml"
+      ],
+      "status": "n/a",
+      "unit": null,
+      "value": null
+    },
+    "doc_completeness": {
+      "denominator": 48.0,
+      "details": {
+        "after_total": [
+          30,
+          48
+        ],
+        "before_total": [
+          0,
+          0
+        ],
+        "models": {
+          "m1": {
+            "after": 10,
+            "after_denominator": 16,
+            "after_run_id": "R1112020929-m1",
+            "after_scored_by": "coverage",
+            "denominator": 16
+          },
+          "m2": {
+            "after": 11,
+            "after_denominator": 16,
+            "after_run_id": "R1112021015-m2",
+            "after_scored_by": "coverage",
+            "denominator": 16
+          },
+          "m9": {
+            "after": 9,
+            "after_denominator": 16,
+            "after_run_id": "R1115030631-m9",
+            "after_scored_by": "coverage",
+            "denominator": 16
+          }
+        }
+      },
+      "display": "m1: n/a before → 10/16 after; m2: n/a before → 11/16 after; m9: n/a before → 9/16 after",
+      "key": "doc_completeness",
+      "label": "Documentation completeness before / after (16 items)",
+      "method": "Share of the 16 spec 01 §3 items Evidenced by the coverage mapping. An item with a code-raised open owner question (a placeholder inventory field, FAIR-07) or resting on scripted sign-offs counts as Partial; owner questions written by agents are listed in the documents, not scored (D-054)",
+      "numerator": 30.0,
+      "reason": null,
+      "sources": [
+        "results/scoring"
+      ],
+      "status": "measured",
+      "unit": "ratio",
+      "value": 0.625
+    },
+    "factcheck_live": {
+      "denominator": null,
+      "details": {
+        "runs": {
+          "R-BENCH-m1-1": {
+            "drafts_blocked": 0,
+            "drafts_checked": 20,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 59,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m1-2": {
+            "drafts_blocked": 5,
+            "drafts_checked": 30,
+            "free_numbers_blocked": 72,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 30,
+            "rating_words_blocked": 1,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m1-3": {
+            "drafts_blocked": 3,
+            "drafts_checked": 26,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 49,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 4,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m1-4": {
+            "drafts_blocked": 0,
+            "drafts_checked": 20,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 42,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m2-1": {
+            "drafts_blocked": 1,
+            "drafts_checked": 32,
+            "free_numbers_blocked": 2,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 56,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m2-2": {
+            "drafts_blocked": 2,
+            "drafts_checked": 30,
+            "free_numbers_blocked": 1,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 57,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 2,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m2-3": {
+            "drafts_blocked": 0,
+            "drafts_checked": 26,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 46,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m2-4": {
+            "drafts_blocked": 3,
+            "drafts_checked": 32,
+            "free_numbers_blocked": 3,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 57,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m3-1": {
+            "drafts_blocked": 1,
+            "drafts_checked": 18,
+            "free_numbers_blocked": 5,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 9,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 6,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m3-2": {
+            "drafts_blocked": 1,
+            "drafts_checked": 18,
+            "free_numbers_blocked": 2,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 18,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 6,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m3-3": {
+            "drafts_blocked": 0,
+            "drafts_checked": 12,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 32,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 6,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m3-4": {
+            "drafts_blocked": 0,
+            "drafts_checked": 12,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 12,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 6,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m9-1": {
+            "drafts_blocked": 1,
+            "drafts_checked": 24,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 48,
+            "rating_words_blocked": 1,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m9-2": {
+            "drafts_blocked": 2,
+            "drafts_checked": 28,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 44,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 4,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m9-3": {
+            "drafts_blocked": 0,
+            "drafts_checked": 20,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 64,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-BENCH-m9-4": {
+            "drafts_blocked": 0,
+            "drafts_checked": 20,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 48,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-M1-DEMO3": {
+            "drafts_blocked": 0,
+            "drafts_checked": 20,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 43,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-M1-DEMO4": {
+            "drafts_blocked": 0,
+            "drafts_checked": 20,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 43,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-M2-DEMO2": {
+            "drafts_blocked": 0,
+            "drafts_checked": 18,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 13,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 6,
+            "sections_blocked_final": 0
+          },
+          "R-M2-DEMO3": {
+            "drafts_blocked": 1,
+            "drafts_checked": 30,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 40,
+            "rating_words_blocked": 1,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-M2-DEMO5": {
+            "drafts_blocked": 0,
+            "drafts_checked": 26,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 72,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          },
+          "R-M9-DEMO2": {
+            "drafts_blocked": 0,
+            "drafts_checked": 20,
+            "free_numbers_blocked": 0,
+            "free_numbers_in_final": 0,
+            "numbers_from_placeholders": 55,
+            "rating_words_blocked": 0,
+            "reference_errors_blocked": 0,
+            "sections": 10,
+            "sections_blocked_final": 0
+          }
+        },
+        "totals": {
+          "drafts_blocked": 20,
+          "drafts_checked": 502,
+          "free_numbers_blocked": 85,
+          "free_numbers_in_final": 0,
+          "numbers_from_placeholders": 937,
+          "rating_words_blocked": 3,
+          "reference_errors_blocked": 10,
+          "sections": 200,
+          "sections_blocked_final": 0
+        }
+      },
+      "display": "0 free-typed numbers reached a report; 20 drafts blocked (85 typed numbers) across 22 recorded runs",
+      "key": "factcheck_live",
+      "label": "Free-typed numbers that reached a report (and attempts blocked)",
+      "method": "Totals of the fact-check attempt logs written during the runs",
+      "numerator": 0.0,
+      "reason": null,
+      "sources": [
+        "runs/R-BENCH-m1-1/factcheck.json",
+        "runs/R-BENCH-m1-2/factcheck.json",
+        "runs/R-BENCH-m1-3/factcheck.json",
+        "runs/R-BENCH-m1-4/factcheck.json",
+        "runs/R-BENCH-m2-1/factcheck.json",
+        "runs/R-BENCH-m2-2/factcheck.json",
+        "runs/R-BENCH-m2-3/factcheck.json",
+        "runs/R-BENCH-m2-4/factcheck.json",
+        "runs/R-BENCH-m3-1/factcheck.json",
+        "runs/R-BENCH-m3-2/factcheck.json",
+        "runs/R-BENCH-m3-3/factcheck.json",
+        "runs/R-BENCH-m3-4/factcheck.json",
+        "runs/R-BENCH-m9-1/factcheck.json",
+        "runs/R-BENCH-m9-2/factcheck.json",
+        "runs/R-BENCH-m9-3/factcheck.json",
+        "runs/R-BENCH-m9-4/factcheck.json",
+        "runs/R-M1-DEMO3/factcheck.json",
+        "runs/R-M1-DEMO4/factcheck.json",
+        "runs/R-M2-AT-G3/factcheck.json",
+        "runs/R-M2-DEMO2/factcheck.json",
+        "runs/R-M2-DEMO3/factcheck.json",
+        "runs/R-M2-DEMO4/factcheck.json",
+        "runs/R-M2-DEMO5/factcheck.json",
+        "runs/R-M9-DEMO2/factcheck.json",
+        "runs/R1112020929-m1/factcheck.json",
+        "runs/R1112021015-m2/factcheck.json",
+        "runs/R1112021019-m3/factcheck.json",
+        "runs/R1112021557-m1/factcheck.json",
+        "runs/R1115030631-m9/factcheck.json"
+      ],
+      "status": "measured",
+      "unit": "count",
+      "value": 0.0
+    },
+    "factcheck_seeded": {
+      "denominator": 20.0,
+      "details": {
+        "caught": [
+          "FC-01",
+          "FC-02",
+          "FC-03",
+          "FC-04",
+          "FC-05",
+          "FC-06",
+          "FC-07",
+          "FC-08",
+          "FC-09",
+          "FC-10",
+          "FC-11",
+          "FC-12",
+          "FC-13",
+          "FC-14",
+          "FC-15",
+          "FC-16",
+          "FC-17",
+          "FC-18",
+          "FC-19",
+          "FC-20"
+        ],
+        "expected_count": 20,
+        "missed": [],
+        "negative_controls": 8,
+        "negative_controls_flagged": [],
+        "planted_by": "the team, during the build (5 Nov); a teammate should add a blind second set"
+      },
+      "display": "20/20 (100%) caught; 0/8 negative controls flagged",
+      "key": "factcheck_seeded",
+      "label": "Fact-check catches (seeded wrong numbers)",
+      "method": "mrf.evidence.factcheck.check_text re-run on every seeded draft (deterministic, no LLM)",
+      "numerator": 20.0,
+      "reason": null,
+      "sources": [
+        "tests/fixtures/factcheck/seeded_wrong_numbers.yaml"
+      ],
+      "status": "measured",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    "llm_cost": {
+      "denominator": 21.0,
+      "details": {
+        "models": {
+          "m1": {
+            "median_tokens": 83803,
+            "median_usd": 0.1776055,
+            "n": 5,
+            "run_ids": [
+              "R-BENCH-m1-1",
+              "R-BENCH-m1-2",
+              "R-BENCH-m1-3",
+              "R-BENCH-m1-4",
+              "R-M1-DEMO3"
+            ]
+          },
+          "m2": {
+            "median_tokens": 86440,
+            "median_usd": 0.2125825,
+            "n": 7,
+            "run_ids": [
+              "R-BENCH-m2-1",
+              "R-BENCH-m2-2",
+              "R-BENCH-m2-3",
+              "R-BENCH-m2-4",
+              "R-M2-DEMO2",
+              "R-M2-DEMO3",
+              "R-M2-DEMO5"
+            ]
+          },
+          "m3": {
+            "median_tokens": 17618.5,
+            "median_usd": 0.0211125,
+            "n": 4,
+            "run_ids": [
+              "R-BENCH-m3-1",
+              "R-BENCH-m3-2",
+              "R-BENCH-m3-3",
+              "R-BENCH-m3-4"
+            ]
+          },
+          "m9": {
+            "median_tokens": 53448,
+            "median_usd": 0.092875,
+            "n": 5,
+            "run_ids": [
+              "R-BENCH-m9-1",
+              "R-BENCH-m9-2",
+              "R-BENCH-m9-3",
+              "R-BENCH-m9-4",
+              "R-M9-DEMO2"
+            ]
+          }
+        },
+        "replays": [
+          "R-M1-DEMO4",
+          "R-M2-AT-G3",
+          "R-M2-DEMO4",
+          "R1112020929-m1",
+          "R1112021015-m2",
+          "R1112021019-m3",
+          "R1112021557-m1",
+          "R1112031107-m1",
+          "R1115023157-m1",
+          "R1115023158-m2",
+          "R1115030631-m9"
+        ],
+        "runs": {
+          "R-BENCH-m1-1": {
+            "cache_hits": 0,
+            "calls": 7,
+            "calls_without_price": 0,
+            "input_tokens": 64577,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 19309,
+            "replay": false,
+            "thinking_tokens": 20500,
+            "usd_known": 0.196171
+          },
+          "R-BENCH-m1-2": {
+            "cache_hits": 0,
+            "calls": 7,
+            "calls_without_price": 0,
+            "input_tokens": 59255,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 9331,
+            "replay": false,
+            "thinking_tokens": 0,
+            "usd_known": 0.041104
+          },
+          "R-BENCH-m1-3": {
+            "cache_hits": 0,
+            "calls": 8,
+            "calls_without_price": 0,
+            "input_tokens": 75691,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 18463,
+            "replay": false,
+            "thinking_tokens": 22575,
+            "usd_known": 0.209083
+          },
+          "R-BENCH-m1-4": {
+            "cache_hits": 0,
+            "calls": 6,
+            "calls_without_price": 0,
+            "input_tokens": 51207,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 12265,
+            "replay": false,
+            "thinking_tokens": 20331,
+            "usd_known": 0.15904
+          },
+          "R-BENCH-m2-1": {
+            "cache_hits": 0,
+            "calls": 8,
+            "calls_without_price": 0,
+            "input_tokens": 54615,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 14348,
+            "replay": false,
+            "thinking_tokens": 33697,
+            "usd_known": 0.219356
+          },
+          "R-BENCH-m2-2": {
+            "cache_hits": 0,
+            "calls": 8,
+            "calls_without_price": 0,
+            "input_tokens": 43992,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 8213,
+            "replay": false,
+            "thinking_tokens": 6190,
+            "usd_known": 0.063669
+          },
+          "R-BENCH-m2-3": {
+            "cache_hits": 0,
+            "calls": 8,
+            "calls_without_price": 0,
+            "input_tokens": 55455,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 14228,
+            "replay": false,
+            "thinking_tokens": 29999,
+            "usd_known": 0.205809
+          },
+          "R-BENCH-m2-4": {
+            "cache_hits": 0,
+            "calls": 8,
+            "calls_without_price": 0,
+            "input_tokens": 54688,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 14395,
+            "replay": false,
+            "thinking_tokens": 41218,
+            "usd_known": 0.247962
+          },
+          "R-BENCH-m3-1": {
+            "cache_hits": 0,
+            "calls": 3,
+            "calls_without_price": 0,
+            "input_tokens": 13993,
+            "model_key": "m3",
+            "models": [
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 3382,
+            "replay": false,
+            "thinking_tokens": 0,
+            "usd_known": 0.012653
+          },
+          "R-BENCH-m3-2": {
+            "cache_hits": 0,
+            "calls": 3,
+            "calls_without_price": 0,
+            "input_tokens": 13853,
+            "model_key": "m3",
+            "models": [
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 4009,
+            "replay": false,
+            "thinking_tokens": 0,
+            "usd_known": 0.014179
+          },
+          "R-BENCH-m3-3": {
+            "cache_hits": 0,
+            "calls": 2,
+            "calls_without_price": 0,
+            "input_tokens": 8091,
+            "model_key": "m3",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 2156,
+            "replay": false,
+            "thinking_tokens": 9042,
+            "usd_known": 0.046529
+          },
+          "R-BENCH-m3-4": {
+            "cache_hits": 0,
+            "calls": 2,
+            "calls_without_price": 0,
+            "input_tokens": 8091,
+            "model_key": "m3",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 1854,
+            "replay": false,
+            "thinking_tokens": 4438,
+            "usd_known": 0.028046
+          },
+          "R-BENCH-m9-1": {
+            "cache_hits": 0,
+            "calls": 7,
+            "calls_without_price": 0,
+            "input_tokens": 35110,
+            "model_key": "m9",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 10294,
+            "replay": false,
+            "thinking_tokens": 5831,
+            "usd_known": 0.074362
+          },
+          "R-BENCH-m9-2": {
+            "cache_hits": 0,
+            "calls": 7,
+            "calls_without_price": 0,
+            "input_tokens": 33113,
+            "model_key": "m9",
+            "models": [
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 8793,
+            "replay": false,
+            "thinking_tokens": 0,
+            "usd_known": 0.031916
+          },
+          "R-BENCH-m9-3": {
+            "cache_hits": 0,
+            "calls": 6,
+            "calls_without_price": 0,
+            "input_tokens": 31198,
+            "model_key": "m9",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 12154,
+            "replay": false,
+            "thinking_tokens": 18533,
+            "usd_known": 0.137735
+          },
+          "R-BENCH-m9-4": {
+            "cache_hits": 0,
+            "calls": 6,
+            "calls_without_price": 0,
+            "input_tokens": 30651,
+            "model_key": "m9",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 9886,
+            "replay": false,
+            "thinking_tokens": 13873,
+            "usd_known": 0.111388
+          },
+          "R-M1-DEMO3": {
+            "cache_hits": 3,
+            "calls": 5,
+            "calls_without_price": 4,
+            "input_tokens": 37870,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 7457,
+            "replay": false,
+            "thinking_tokens": 16768,
+            "usd_known": 0.021902
+          },
+          "R-M1-DEMO4": {
+            "cache_hits": 5,
+            "calls": 5,
+            "calls_without_price": 4,
+            "input_tokens": 37870,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 7457,
+            "replay": true,
+            "thinking_tokens": 16768,
+            "usd_known": 0.021902
+          },
+          "R-M2-AT-G3": {
+            "cache_hits": 4,
+            "calls": 4,
+            "calls_without_price": 4,
+            "input_tokens": 23107,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 3175,
+            "replay": true,
+            "thinking_tokens": 2520,
+            "usd_known": null
+          },
+          "R-M2-DEMO2": {
+            "cache_hits": 3,
+            "calls": 4,
+            "calls_without_price": 4,
+            "input_tokens": 23238,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 3209,
+            "replay": false,
+            "thinking_tokens": 2001,
+            "usd_known": null
+          },
+          "R-M2-DEMO3": {
+            "cache_hits": 3,
+            "calls": 8,
+            "calls_without_price": 6,
+            "input_tokens": 49844,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 10612,
+            "replay": false,
+            "thinking_tokens": 22207,
+            "usd_known": 0.027533
+          },
+          "R-M2-DEMO4": {
+            "cache_hits": 8,
+            "calls": 8,
+            "calls_without_price": 6,
+            "input_tokens": 49844,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 10612,
+            "replay": true,
+            "thinking_tokens": 22207,
+            "usd_known": 0.027533
+          },
+          "R-M2-DEMO5": {
+            "cache_hits": 4,
+            "calls": 8,
+            "calls_without_price": 5,
+            "input_tokens": 55334,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 11873,
+            "replay": false,
+            "thinking_tokens": 19233,
+            "usd_known": 0.041843
+          },
+          "R-M9-DEMO2": {
+            "cache_hits": 5,
+            "calls": 6,
+            "calls_without_price": 3,
+            "input_tokens": 30822,
+            "model_key": "m9",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 12249,
+            "replay": false,
+            "thinking_tokens": 10377,
+            "usd_known": 0.045839
+          },
+          "R1112020929-m1": {
+            "cache_hits": 7,
+            "calls": 7,
+            "calls_without_price": 7,
+            "input_tokens": 58592,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 10931,
+            "replay": true,
+            "thinking_tokens": 12582,
+            "usd_known": null
+          },
+          "R1112021015-m2": {
+            "cache_hits": 5,
+            "calls": 5,
+            "calls_without_price": 5,
+            "input_tokens": 32839,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 5093,
+            "replay": true,
+            "thinking_tokens": 0,
+            "usd_known": null
+          },
+          "R1112021019-m3": {
+            "cache_hits": 2,
+            "calls": 2,
+            "calls_without_price": 2,
+            "input_tokens": 8091,
+            "model_key": "m3",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 2391,
+            "replay": true,
+            "thinking_tokens": 9755,
+            "usd_known": null
+          },
+          "R1112021557-m1": {
+            "cache_hits": 3,
+            "calls": 3,
+            "calls_without_price": 3,
+            "input_tokens": 16162,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash"
+            ],
+            "output_tokens": 2860,
+            "replay": true,
+            "thinking_tokens": 12582,
+            "usd_known": null
+          },
+          "R1112031107-m1": {
+            "cache_hits": 1,
+            "calls": 1,
+            "calls_without_price": 1,
+            "input_tokens": 2673,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash"
+            ],
+            "output_tokens": 292,
+            "replay": true,
+            "thinking_tokens": 996,
+            "usd_known": null
+          },
+          "R1115023157-m1": {
+            "cache_hits": 1,
+            "calls": 1,
+            "calls_without_price": 1,
+            "input_tokens": 2673,
+            "model_key": "m1",
+            "models": [
+              "gemini-3.5-flash"
+            ],
+            "output_tokens": 292,
+            "replay": true,
+            "thinking_tokens": 996,
+            "usd_known": null
+          },
+          "R1115023158-m2": {
+            "cache_hits": 1,
+            "calls": 1,
+            "calls_without_price": 1,
+            "input_tokens": 3178,
+            "model_key": "m2",
+            "models": [
+              "gemini-3.5-flash-lite"
+            ],
+            "output_tokens": 138,
+            "replay": true,
+            "thinking_tokens": 0,
+            "usd_known": null
+          },
+          "R1115030631-m9": {
+            "cache_hits": 6,
+            "calls": 6,
+            "calls_without_price": 3,
+            "input_tokens": 30822,
+            "model_key": "m9",
+            "models": [
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.8-flash"
+            ],
+            "output_tokens": 12249,
+            "replay": true,
+            "thinking_tokens": 10377,
+            "usd_known": 0.045839
+          }
+        }
+      },
+      "display": "m1: median 83,803 tokens, $0.18 per recorded run (n=5); m2: median 86,440 tokens, $0.21 per recorded run (n=7); m3: median 17,618 tokens, $0.02 per recorded run (n=4); m9: median 53,448 tokens, $0.09 per recorded run (n=5); 11 replay runs made no new calls",
+      "key": "llm_cost",
+      "label": "LLM cost per run",
+      "method": "Token counts from the LLM gateway ledger times the dated price table (config/prices.yaml, D-024); one row per model, recorded runs only (replays reuse the cache and make no new calls)",
+      "numerator": null,
+      "reason": null,
+      "sources": [
+        "runs"
+      ],
+      "status": "measured",
+      "unit": "usd",
+      "value": null
+    },
+    "mutant_detection": {
+      "denominator": 5.0,
+      "details": {
+        "detected": [
+          "MUT-1",
+          "MUT-2",
+          "MUT-3",
+          "MUT-4",
+          "MUT-5"
+        ],
+        "expected_count": 5,
+        "missed": [],
+        "planted_by": "coordinator (scripts/mutants.py, spec 01 C20 mutant table)",
+        "severity_as_expected": [
+          "MUT-1",
+          "MUT-3",
+          "MUT-4",
+          "MUT-5"
+        ]
+      },
+      "display": "5/5 (100%) detected; 4 with the expected severity",
+      "key": "mutant_detection",
+      "label": "Mutant detection (5 planted model defects)",
+      "method": "Mutants planted by coordinator (scripts/mutants.py, spec 01 C20 mutant table); detected by deterministic checks (spec 01 §5 mutant table)",
+      "numerator": 5.0,
+      "reason": null,
+      "sources": [
+        "results/mutants.json"
+      ],
+      "status": "measured",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    "parity_levels": {
+      "denominator": 4.0,
+      "details": {
+        "run_id": "R1112020929-m1",
+        "runs": {
+          "A": {
+            "L0": true,
+            "L2": true,
+            "L3": true,
+            "L4": true
+          },
+          "B": {
+            "L0": true,
+            "L1": true,
+            "L2": true,
+            "L3": true,
+            "L4": true
+          }
+        },
+        "status": {
+          "A": "PASS",
+          "B": "PASS",
+          "overall": "PASS"
+        }
+      },
+      "display": "Run B 4/4 (L1–L4); Run A 4/4",
+      "key": "parity_levels",
+      "label": "Parity levels passed (Run B, L1–L4)",
+      "method": "Each level passes only if every comparison at that level is within the parity.yaml tolerance",
+      "numerator": 4.0,
+      "reason": null,
+      "sources": [
+        "runs/R1112020929-m1/parity.json"
+      ],
+      "status": "measured",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    "reproducibility": {
+      "denominator": null,
+      "details": {},
+      "display": "n/a",
+      "key": "reproducibility",
+      "label": "Reproducibility (replay gives identical outputs)",
+      "method": "",
+      "numerator": null,
+      "reason": "no group of two or more replay runs with comparable artifacts",
+      "sources": [
+        "runs"
+      ],
+      "status": "n/a",
+      "unit": null,
+      "value": null
+    },
+    "time_per_stage": {
+      "denominator": 0.0,
+      "details": {
+        "models": {
+          "m1": {
+            "cold_reviewer_runs": {},
+            "median_machine_s": 208.8555,
+            "median_stage_s": {
+              "discover": 2.141,
+              "document": 23.766,
+              "redevelop": 14.945,
+              "report": 25.8355,
+              "validate": 96.397
+            },
+            "n": 6,
+            "n_human_review": 0,
+            "replay_runs": [
+              "R1112020929-m1"
+            ],
+            "review_not_measured": [
+              "R-BENCH-m1-1",
+              "R-BENCH-m1-2",
+              "R-BENCH-m1-3",
+              "R-BENCH-m1-4",
+              "R-M1-DEMO3",
+              "R-M1-DEMO4"
+            ],
+            "run_ids": [
+              "R-BENCH-m1-1",
+              "R-BENCH-m1-2",
+              "R-BENCH-m1-3",
+              "R-BENCH-m1-4",
+              "R-M1-DEMO3",
+              "R-M1-DEMO4"
+            ]
+          },
+          "m2": {
+            "cold_reviewer_runs": {},
+            "median_machine_s": 491.3085,
+            "median_stage_s": {
+              "discover": 1.545,
+              "document": 67.353,
+              "redevelop": 17.904,
+              "report": 36.352000000000004,
+              "validate": 381.41700000000003
+            },
+            "n": 6,
+            "n_human_review": 0,
+            "replay_runs": [
+              "R-M2-DEMO4",
+              "R1112021015-m2"
+            ],
+            "review_not_measured": [
+              "R-BENCH-m2-1",
+              "R-BENCH-m2-2",
+              "R-BENCH-m2-3",
+              "R-BENCH-m2-4",
+              "R-M2-DEMO3",
+              "R-M2-DEMO5"
+            ],
+            "run_ids": [
+              "R-BENCH-m2-1",
+              "R-BENCH-m2-2",
+              "R-BENCH-m2-3",
+              "R-BENCH-m2-4",
+              "R-M2-DEMO3",
+              "R-M2-DEMO5"
+            ]
+          },
+          "m9": {
+            "cold_reviewer_runs": {},
+            "median_machine_s": 112.286,
+            "median_stage_s": {
+              "discover": 1.737,
+              "document": 26.806,
+              "redevelop": 0.001,
+              "report": 27.295,
+              "validate": 51.312
+            },
+            "n": 5,
+            "n_human_review": 0,
+            "replay_runs": [
+              "R1115030631-m9"
+            ],
+            "review_not_measured": [
+              "R-BENCH-m9-1",
+              "R-BENCH-m9-2",
+              "R-BENCH-m9-3",
+              "R-BENCH-m9-4",
+              "R-M9-DEMO2"
+            ],
+            "run_ids": [
+              "R-BENCH-m9-1",
+              "R-BENCH-m9-2",
+              "R-BENCH-m9-3",
+              "R-BENCH-m9-4",
+              "R-M9-DEMO2"
+            ]
+          }
+        }
+      },
+      "display": "m1: machine time median 3.5 min; human review not measured in 6 run(s) (scripted or unlabelled sign-offs); m2: machine time median 8.2 min; human review not measured in 6 run(s) (scripted or unlabelled sign-offs); m9: machine time median 1.9 min; human review not measured in 5 run(s) (scripted or unlabelled sign-offs)",
+      "key": "time_per_stage",
+      "label": "Time per stage, including human review",
+      "method": "Stage wall-clock from the audit log plus Approval.seconds_spent at G1–G5; medians with n. Runs with scripted sign-offs give machine time only (I-22)",
+      "numerator": null,
+      "reason": null,
+      "sources": [
+        "runs"
+      ],
+      "status": "measured",
+      "unit": "seconds",
+      "value": null
+    }
+  },
+  "policy": "Separate denominators (D-021): never pooled. Recall always states who planted and who scored (BLUEPRINT §9.4 rule 2). Every number on a slide traces to this file or a run ID.",
+  "schema_version": 1
+}

@@ -1,0 +1,80 @@
+# Written by scripts/write_cache_manifest.py after complete record runs. Replay mode needs no API key.
+written_at: '2026-11-15T03:04:29Z'
+factory_commit: a09fd09
+answers_in_cache: 32
+key_version: 2
+approvals: tests/fixtures/approvals/<model>_demo.yaml (scripted; disclosed)
+prompt_versions:
+  discover: discover-v2
+  document: document-v2
+  redevelop: redevelop-v2
+  validator: validator-v2
+  report: report-v2
+recordings:
+- recorded_run: R-M1-DEMO3
+  model_key: m1
+  llm_calls_in_run: 5
+  served_models:
+  - 'discover: gemini-3.6-flash'
+  - 'document: gemini-3.6-flash'
+  - 'redevelop: gemini-3.6-flash'
+  - 'report: gemini-3.6-flash'
+  - 'validator: gemini-3.8-flash'
+  opinion: fit_with_conditions
+  recorded_on: '2026-11-15'
+- recorded_run: R-M2-DEMO5
+  model_key: m2
+  llm_calls_in_run: 8
+  served_models:
+  - 'discover: gemini-3.5-flash-lite'
+  - 'document: gemini-3.5-flash-lite'
+  - 'redevelop: gemini-3.6-flash'
+  - 'report: gemini-3.6-flash'
+  - 'validator: gemini-3.8-flash'
+  opinion: not_fit
+  recorded_on: '2026-11-15'
+- recorded_run: R-M3-DEMO
+  model_key: m3
+  llm_calls_in_run: 2
+  served_models:
+  - 'discover: gemini-3.5-flash-lite'
+  - 'document: gemini-3.6-flash'
+  opinion: null
+  recorded_on: '2026-11-06'
+  approvals: scripted (tests/fixtures/approvals/m3_document_only.yaml)
+- recorded_run: R-M9-DEMO2
+  model_key: m9
+  llm_calls_in_run: 6
+  served_models:
+  - 'discover: gemini-3.5-flash-lite'
+  - 'document: gemini-3.6-flash'
+  - 'report: gemini-3.6-flash'
+  - 'validator: gemini-3.8-flash'
+  opinion: fit_with_conditions
+  recorded_on: '2026-11-15'
+notes:
+  R-M3-DEMO:
+  - 'documented only, by design: the run stops at G3 (the MVP rebuilds SAS only, and
+    validation needs the full data file, which a fresh clone does not hold) (D-056)'
+  - recorded on the committed 5,000-row sample (MRF_SAMPLE_DATA=1), so it replays
+    on a fresh clone; a machine that holds data/interim/m3_ulb_fraud.parquet replays
+    it with MRF_SAMPLE_DATA=1 (D-056)
+  - discover ran on its first choice, gemini-3.5-flash-lite; document on its first
+    choice, gemini-3.5-flash, served as gemini-3.6-flash
+  R-M2-DEMO5:
+  - discover and document replayed the answers recorded by R-M2-DEMO on 5 Nov, and
+    redevelop the answer recorded by R-M2-DEMO3 on 14 Nov (record-mode cache hits,
+    D-038 (3))
+  - validator and report recorded on 15 Nov after S2 added the held-out and edge-case
+    evidence (D-072); the validator needed 3 attempts
+  R-M1-DEMO3:
+  - discover, document and redevelop replayed the answers recorded by R-M1-DEMO on
+    5 Nov (record-mode cache hits, D-038 (3), D-052)
+  - validator and report recorded on 15 Nov after S2 added the held-out and edge-case
+    evidence (D-072), on their configured models
+  R-M9-DEMO2:
+  - 'code written by others (the scorecard package''s vignette): no planted defects
+    and no answer key (D-074)'
+  - discover, document and validator recorded on 15 Nov by R-M9-DEMO (stopped at G4
+    by a fixture error, then fixed) and reused through record-mode cache hits; the
+    validator needed 3 attempts

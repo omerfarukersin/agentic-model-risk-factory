@@ -1,0 +1,17 @@
+{
+ "agent": "report",
+ "finish_reason": "STOP",
+ "key": "9df6b828bec6ede517f9e43c3499402d21c4b37aed98563863e761f3bec87787",
+ "model_requested": "gemini-3.5-flash-lite",
+ "model_served": "gemini-3.5-flash-lite",
+ "prompt_sha256": "4ff27d630e0da01366e12c85c8e3351a22f15ef479c1c06ed266f0c161cb2635",
+ "recorded_at": "2026-11-05T08:44:13.921939+00:00",
+ "role": "strong",
+ "text": "{\n  \"executive_summary\": [\n    \"This validation report evaluates the credit card behavioural PD scorecard, classified as {{E:DATA-TIER}}, supporting SS1/23 evidence under the oversight of Proofline.\",\n    \"The independent validator recorded a validation opinion of Fit with conditions, and the floor computed by code also indicates Fit with conditions.\",\n    \"A total of {{E:APPROVAL-G4-FINDINGS-CONFIRMED}} findings were confirmed or edited at G4, comprising {{E:APPROVAL-G4-FINDINGS-HIGH}} high severity findings and {{E:APPROVAL-G4-FINDINGS-MEDIUM}} medium severity findings [E:APPROVAL-G4-FINDINGS-CONFIRMED, E:APPROVAL-G4-FINDINGS-HIGH, E:APPROVAL-G4-FINDINGS-MEDIUM].\"\n  ],\n  \"performance_narrative\": \"The model demonstrates discriminative power with an AUC of {{E:MET-DISC-01-AUC-DEV}} on the development sample and {{E:MET-DISC-01-AUC-HOLDOUT}} on the holdout sample [E:MET-DISC-01-AUC-DEV, E:MET-DISC-01-AUC-HOLDOUT]. Out-of-sample back-testing revealed a relative Gini drop of {{E:MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT}} [E:MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT]. In the synthetic covariate shift out-of-time sample, the metric recorded is {{E:MET-BT-02-RELATIVE_GINI_DROP-OOT}} [E:MET-BT-02-RELATIVE_GINI_DROP-OOT]. Calibration-in-the-large is {{E:MET-CAL-05-AE_RATIO-DEV}} on development and {{E:MET-CAL-05-AE_RATIO-HOLDOUT}} on holdout [E:MET-CAL-05-AE_RATIO-DEV, E:MET-CAL-05-AE_RATIO-HOLDOUT]. Confirmed performance findings include F-04, F-05, F-06, F-07, and F-08 [E:APPROVAL-G4-FINDINGS-CONFIRMED].\",\n  \"fairness_narrative\": \"Protected attributes are present in the data [E:DATA-PROFILE-GROUPS-PRESENT]. The direct use as an input for W_AGE is recorded at {{E:MET-FAIR-07-DIRECT_USE-W_AGE}}, contributing to finding F-09 [E:MET-FAIR-07-DIRECT_USE-W_AGE]. Adverse impact ratios show disparities for younger cohorts, with AGE_BAND=<25 at {{E:MET-FAIR-04-AIR-AGE_BAND-LT25}} and holdout {{E:MET-FAIR-04-AIR-AGE_BAND-LT25-HOLDOUT}}, corresponding to confirmed high findings F-01 and F-02 [E:MET-FAIR-04-AIR-AGE_BAND-LT25, E:MET-FAIR-04-AIR-AGE_BAND-LT25-HOLDOUT].\",\n  \"limitations_narrative\": \"Several limitations and documentation drifts have been identified, totalling {{E:APPROVAL-G4-FINDINGS-CONFIRMED}} confirmed findings across multiple categories [E:APPROVAL-G4-FINDINGS-CONFIRMED]. Monotonicity under worsened delinquency shows {{E:MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT}} accounts where PD fell on holdout data, resulting in finding F-03 [E:MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT]. Documentation drift findings F-11 through F-17 further highlight gaps in model governance and record maintenance [E:APPROVAL-G4-FINDINGS-CONFIRMED].\"\n}",
+ "thinking_level": null,
+ "usage": {
+  "input": 8194,
+  "output": 881,
+  "thinking": 0
+ }
+}

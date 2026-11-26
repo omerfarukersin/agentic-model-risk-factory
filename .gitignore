@@ -1,0 +1,41 @@
+# Secrets and local environments
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Data and run outputs (download scripts are committed, data is not)
+data/raw/
+data/interim/
+runs/
+# per-visitor demo workspaces and their template (S5)
+workspaces/
+mlruns/
+mlartifacts/
+*.db
+*.sqlite
+# ...except the small fixtures CI needs (LLM replay cache, sample approvals)
+!tests/fixtures/**
+
+# Organisers' material: do not publish
+*.pptx
+
+# LaTeX build files
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Local-only research material (kept out of the repo until reviewed for publication)
+research_notes/
+reports/
+
+*.db-shm
+*.db-wal
+*.db-journal
+

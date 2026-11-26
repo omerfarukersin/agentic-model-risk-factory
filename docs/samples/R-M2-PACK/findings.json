@@ -1,0 +1,147 @@
+[
+ {
+  "id": "F-01",
+  "model_key": "m2",
+  "severity": "Critical",
+  "title": "Direct Use of Protected Characteristics as Model Predictors",
+  "description": "Code and metadata evidence demonstrate that protected characteristics are directly used as model predictors [E:CODE-PREDICTORS] [E:DATA-PROFILE-GROUPS-PRESENT]. Specifically, age ('alter') has direct model input flag {{E:MET-FAIR-07-DIRECT_USE-ALTER}} and foreign worker status ('gastarb') has direct model input flag {{E:MET-FAIR-07-DIRECT_USE-GASTARB}} [E:MET-FAIR-07-DIRECT_USE-ALTER] [E:MET-FAIR-07-DIRECT_USE-GASTARB]. In addition, marital and sex status ('famges') is present as an unclassified input [E:MET-FAIR-07-UNCLASSIFIED-FAMGES] [E:DATA-DICT]. Direct use of protected characteristics in credit decisions raises severe non-compliance concerns regarding unfair bias and unlawful discrimination under relevant lending regulations and supervisory expectations [E:DOC-SEC-12].",
+  "evidence_ids": [
+   "E-R-M2-PACK-MET-FAIR-07-DIRECT_USE-ALTER",
+   "E-R-M2-PACK-MET-FAIR-07-DIRECT_USE-GASTARB"
+  ],
+  "ss123_refs": [
+   "SS-3.2b"
+  ],
+  "recommendation": "Immediately review the scorecard specification with legal and compliance to remove prohibited or protected characteristics, refitting the model using strictly permissible, non-discriminatory credit risk attributes.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-02",
+  "model_key": "m2",
+  "severity": "Medium",
+  "title": "Suspiciously High Information Value for Predictors",
+  "description": "Exploratory analysis on the development sample reveals excessively high Information Value (IV) for variables 'w_stat_b' with IV of {{E:MET-EXPL-01-IV-W_STAT_B-DEV}} and 'w_std_b' with IV of {{E:MET-EXPL-01-IV-W_STD_B-DEV}} [E:MET-EXPL-01-IV-W_STAT_B-DEV] [E:MET-EXPL-01-IV-W_STD_B-DEV]. Information values at these magnitudes suggest potential target leakage, extreme data concentration, or instability in the underlying coarse classes [E:DOC-SEC-5] [E:DOC-SEC-6].",
+  "evidence_ids": [
+   "E-R-M2-PACK-MET-EXPL-01-IV-W_STAT_B-DEV",
+   "E-R-M2-PACK-MET-EXPL-01-IV-W_STD_B-DEV"
+  ],
+  "ss123_refs": [
+   "SS-4.2a",
+   "SS-3.2a"
+  ],
+  "recommendation": "Conduct a conceptual soundness review and data lineage audit of variables 'w_stat_b' and 'w_std_b' to confirm absence of target leakage, and evaluate whether re-binning or removing these variables improves model robustness.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-03",
+  "model_key": "m2",
+  "severity": "Medium",
+  "title": "Adverse Impact Ratio Breaches for Young Age Bands",
+  "description": "Flagged: Adverse impact ratio: AGE_BAND=<25 (Medium); Adverse impact ratio: AGE_BAND=25-34 (Medium)",
+  "evidence_ids": [
+   "E-R-M2-PACK-MET-FAIR-04-AIR-AGE_BAND-LT25",
+   "E-R-M2-PACK-MET-FAIR-04-AIR-AGE_BAND-25-34"
+  ],
+  "ss123_refs": [
+   "SS-3.2b",
+   "SS-2.1"
+  ],
+  "recommendation": "Investigate the root causes of the disparate acceptance rates across age groups and assess whether alternative decisioning strategies or variable definitions alleviate adverse impact without compromising predictive power.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-04",
+  "model_key": "m2",
+  "severity": "Medium",
+  "title": "Equal Opportunity Difference Across Age Cohorts",
+  "description": "A disparity in true positive rates is observed across age bands, with an Equal Opportunity Difference metric of {{E:MET-FAIR-02-EOD-AGE_BAND}} across the age attribute [E:MET-FAIR-02-EOD-AGE_BAND]. This indicates that creditworthy applicants from specific age segments do not receive equal opportunity of acceptance relative to other groups [E:DOC-SEC-12].",
+  "evidence_ids": [
+   "E-R-M2-PACK-MET-FAIR-02-EOD-AGE_BAND"
+  ],
+  "ss123_refs": [
+   "SS-3.2b",
+   "SS-4.2a"
+  ],
+  "recommendation": "Evaluate model decision rules and scoring thresholds across age bands to ensure equal opportunity of credit approval for performing borrowers across all protected cohorts.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-05",
+  "model_key": "m2",
+  "severity": "High",
+  "title": "Documentation Drift: Model Tier Misalignment",
+  "description": "The technical documentation records the model as Tier {{E:DOC-NUM-1-2}} [E:DOC-SEC-1]. However, the computed tier assigned based on materiality and complexity under current governance is {{E:DATA-TIER}}. Underestimating the tier leads to insufficient validation frequency, weaker challenge, and deficient model risk oversight.",
+  "evidence_ids": [
+   "E-R-M2-PACK-DATA-TIER",
+   "E-R-M2-PACK-DOC-NUM-1-2"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-1.3a",
+   "SS-1.3e",
+   "SS-4.2b"
+  ],
+  "recommendation": "The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-01",
+  "edited_by": null
+ },
+ {
+  "id": "F-06",
+  "model_key": "m2",
+  "severity": "High",
+  "title": "Documentation Drift: Decision Cut-off Discrepancy",
+  "description": "The legacy technical documentation specifies an acceptance decision cut-off score of {{E:DOC-NUM-11-1}} [E:DOC-SEC-11]. In contrast, the implementation code sets the cut-off constant CUTOFF to {{E:CODE-CONST-CUTOFF}} [E:CODE-CMP-1]. This significant drift alters acceptance rates, credit risk appetite, and portfolio default outcomes relative to approved documentation.",
+  "evidence_ids": [
+   "E-R-M2-PACK-CODE-CONST-CUTOFF",
+   "E-R-M2-PACK-DOC-NUM-11-1"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-3.4",
+   "SS-1.2c1",
+   "SS-3.5b",
+   "SS-3.6",
+   "SS-4.3"
+  ],
+  "recommendation": "The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-02",
+  "edited_by": null
+ },
+ {
+  "id": "F-07",
+  "model_key": "m2",
+  "severity": "Low",
+  "title": "Documentation Drift: Base Odds Scaling Discrepancy",
+  "description": "The technical documentation defines the scorecard scaling using good:bad odds of {{E:DOC-NUM-9-2}}:{{E:DOC-NUM-9-3}} with PTS0 of {{E:DOC-NUM-9-1}} and PDO of {{E:DOC-NUM-9-4}} [E:DOC-NUM-9-1] [E:DOC-NUM-9-2] [E:DOC-NUM-9-3] [E:DOC-NUM-9-4] [E:DOC-SEC-9]. Conversely, the production implementation code specifies ODDS0 as bad:good odds using constant assignment [E:CODE-CONST-ODDS0], alongside PTS0 of {{E:CODE-CONST-PTS0}} and PDO of {{E:CODE-CONST-PDO}} [E:CODE-CONST-PTS0] [E:CODE-CONST-PDO]. This divergence creates ambiguity in score interpretation and documentation integrity.",
+  "evidence_ids": [
+   "E-R-M2-PACK-CODE-CONST-ODDS0",
+   "E-R-M2-PACK-DOC-NUM-9-2"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-3.5b",
+   "SS-4.3"
+  ],
+  "recommendation": "The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): by the next revalidation.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-03",
+  "edited_by": null
+ }
+]

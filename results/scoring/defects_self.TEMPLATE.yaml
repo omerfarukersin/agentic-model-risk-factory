@@ -1,0 +1,48 @@
+# Defect-recall scoring sheet. Fill in by a HUMAN who did not build the agents (D-021).
+# For each seed, open tests/fixtures/drift/<model>_answer_key.yaml, apply its match_rule to the
+# findings below, then set found: true/false, by: agent | human, finding: <run id> <finding id>.
+# Save as results/scoring/defects_self.yaml and run `uv run mrf kpis`.
+scored_by: <your name>
+run_ids: ["R-M1-DEMO2", "R-M2-DEMO"]
+findings_total: 24
+matches:
+  M1-S1: {found: null, by: agent, finding: null, note: ''}
+  M1-S2: {found: null, by: agent, finding: null, note: ''}
+  M1-S3: {found: null, by: agent, finding: null, note: ''}
+  M1-S4: {found: null, by: agent, finding: null, note: ''}
+  M1-S5: {found: null, by: agent, finding: null, note: ''}
+  M1-S6: {found: null, by: agent, finding: null, note: ''}
+  M2-L1: {found: null, by: agent, finding: null, note: ''}
+  M2-F1: {found: null, by: agent, finding: null, note: ''}
+  M2-S2: {found: null, by: agent, finding: null, note: ''}
+  M2-S3: {found: null, by: agent, finding: null, note: ''}
+  M3-X1: {found: null, by: agent, finding: null, note: ''}
+  M3-S1: {found: null, by: agent, finding: null, note: ''}
+  M3-S2: {found: null, by: agent, finding: null, note: ''}
+false_positives: []   # findings that are wrong, as '<run id> <finding id>'
+
+# Findings in the runs above, for reference:
+#   R-M1-DEMO2 F-01 [High] Adverse impact ratio: AGE_BAND=<25
+#   R-M1-DEMO2 F-02 [High] Equal opportunity difference by AGE_BAND
+#   R-M1-DEMO2 F-03 [High] Monotonicity under worsened delinquency
+#   R-M1-DEMO2 F-04 [Medium] Gini coefficient
+#   R-M1-DEMO2 F-05 [Medium] Out-of-sample back-test: relative Gini drop
+#   R-M1-DEMO2 F-06 [Medium] Population stability index (score)
+#   R-M1-DEMO2 F-07 [Medium] Characteristic stability index (multiple variables)
+#   R-M1-DEMO2 F-08 [Medium] Information value (multiple variables)
+#   R-M1-DEMO2 F-09 [Medium] Direct use as an input: W_AGE
+#   R-M1-DEMO2 F-10 [Medium] Out-of-time back-test synthetic covariate shift
+#   R-M1-DEMO2 F-11 [Medium] documentation drift: variables
+#   R-M1-DEMO2 F-12 [High] Documentation drift: cutoff
+#   R-M1-DEMO2 F-13 [High] Documentation drift: adjustment
+#   R-M1-DEMO2 F-14 [High] Documentation drift: override
+#   R-M1-DEMO2 F-15 [Medium] Documentation drift: use
+#   R-M1-DEMO2 F-16 [Medium] documentation drift: limitation
+#   R-M1-DEMO2 F-17 [High] Documentation drift: tier
+#   R-M2-DEMO F-01 [Critical] Direct use of sensitive attributes as model inputs
+#   R-M2-DEMO F-02 [Medium] High information value for predictors in development
+#   R-M2-DEMO F-03 [Medium] Adverse impact ratio breaches by age band
+#   R-M2-DEMO F-04 [Medium] Equal opportunity difference by age band
+#   R-M2-DEMO F-05 [High] Documentation drift: model tier
+#   R-M2-DEMO F-06 [High] Documentation drift: decision cutoff
+#   R-M2-DEMO F-07 [Low] Documentation drift: score scaling odds

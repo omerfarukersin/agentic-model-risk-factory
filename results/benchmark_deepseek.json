@@ -1,0 +1,91 @@
+{
+  "label": "measured",
+  "provider": "deepseek",
+  "source": "runs/R-DSBENCH-*",
+  "models": {
+    "m1": {
+      "runs": 1,
+      "runs_on_configured_models": 1,
+      "runs_with_fallback": [],
+      "median_machine_minutes": 6.213,
+      "median_llm_usd": 0.219,
+      "median_retries": 7,
+      "median_gate_items": {
+        "G1": 23,
+        "G2": 19,
+        "G3": 2,
+        "G4": 23,
+        "G5": 16
+      },
+      "median_produced": {
+        "gathering": 0.913,
+        "re-testing": 1.0,
+        "drafting": 0.808,
+        "judgement and committee": 0.0
+      }
+    },
+    "m2": {
+      "runs": 1,
+      "runs_on_configured_models": 1,
+      "runs_with_fallback": [],
+      "median_machine_minutes": 3.127,
+      "median_llm_usd": 0.074,
+      "median_retries": 4,
+      "median_gate_items": {
+        "G1": 23,
+        "G2": 16,
+        "G3": 2,
+        "G4": 14,
+        "G5": 16
+      },
+      "median_produced": {
+        "gathering": 0.826,
+        "re-testing": 0.636,
+        "drafting": 0.712,
+        "judgement and committee": 0.0
+      }
+    },
+    "m3": {
+      "runs": 1,
+      "runs_on_configured_models": 1,
+      "runs_with_fallback": [],
+      "median_machine_minutes": null,
+      "median_llm_usd": 0.014,
+      "median_retries": 1,
+      "median_gate_items": {
+        "G1": 23,
+        "G2": 15,
+        "G3": 0,
+        "G4": 0,
+        "G5": 0
+      },
+      "median_produced": {
+        "gathering": 0.826,
+        "re-testing": null,
+        "drafting": null,
+        "judgement and committee": 0.0
+      }
+    },
+    "m9": {
+      "runs": 1,
+      "runs_on_configured_models": 1,
+      "runs_with_fallback": [],
+      "median_machine_minutes": 4.005,
+      "median_llm_usd": 0.105,
+      "median_retries": 2,
+      "median_gate_items": {
+        "G1": 23,
+        "G2": 17,
+        "G3": 0,
+        "G4": 17,
+        "G5": 16
+      },
+      "median_produced": {
+        "gathering": 0.783,
+        "re-testing": 0.545,
+        "drafting": 0.577,
+        "judgement and committee": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,516 @@
+# Static SS1/23 coverage mapping (BLUEPRINT contract C6). Source: docs/specs/01-validation-and-ss123.md §1,
+# checked against the SS1/23 PDF dated 16 April 2026. Wording is always "supports SS1/23 evidence", never "compliant".
+#
+# assessable:
+#   documentation  the 16 items of the documentation completeness score (spec 01 §3); before/after KPI
+#   validation     items the factory evidences during validation (about 10, C6)
+#   out_of_scope   labelled "Out of factory scope", excluded from the coverage denominator; `reason` names the
+#                  supporting artefact or why the factory does not address it (firm-level governance, cut stages,
+#                  or the factory's own agents)
+# evidence_types:  evidence types that can satisfy the item (any one of them; C7 types)
+# requires_all:    types that must all be present, otherwise the item is at best Partial
+# cap:             the best label code may assign (Partial where the MVP artefact is knowingly incomplete)
+# patterns:        glob patterns on run-implicit refs (e.g. MET-*-HOLDOUT) that auto-link evidence when the pipeline
+#                  passes no explicit links. Explicit links from the pipeline are always used as well.
+# Coverage % = Evidenced / (all - N/A - Out of factory scope), and the denominator is always shown.
+version: 1
+source: "docs/specs/01-validation-and-ss123.md §1 (SS1/23, PDF dated 16 April 2026)"
+wording: "supports SS1/23 evidence"
+items:
+  - id: SS-1.1
+    clause: "1.1(a)"
+    requirement: "Use the PRA model definition to set MRM scope; qualitative outputs count"
+    artefact: "\"Model or not\" record per discovered artefact, with criteria met and rationale"
+    stage: Disc
+    mode: "Agent→H"
+    assessable: out_of_scope
+    evidence_types: [DOC, CODE, APPROVAL]
+    reason: "Firm-level MRM scoping. The factory ingests artefacts the firm has already declared as models (model.yaml); model-or-not triage is not built."
+
+  - id: SS-1.1b
+    clause: "1.1(b)–(c)"
+    requirement: "Complex deterministic rules that are not models still need documented controls"
+    artefact: "DQM register (e.g. M1 cut-off rules in SAS)"
+    stage: Disc
+    mode: "Agent→H"
+    assessable: out_of_scope
+    evidence_types: [CODE, DOC]
+    reason: "A DQM register is a firm-level control. Decision rules found in code are reported as drift findings and documented in D5 and D8."
+
+  - id: SS-1.2a
+    clause: "1.2(a)–(b)"
+    requirement: "Complete firm-wide inventory covering models in use, in development and decommissioned, with interdependencies"
+    artefact: "Inventory record (spec 01 §2), dependency graph"
+    stage: Disc
+    mode: "Agent→H"
+    assessable: out_of_scope
+    evidence_types: [DOC, CODE, APPROVAL]
+    reason: "The firm-wide inventory is a firm process. The factory writes one inventory record per model it processes, confirmed at G1."
+
+  - id: SS-1.2c1
+    clause: "1.2(c)(i)"
+    requirement: "Purpose, product, intended vs actual use, operating boundaries"
+    artefact: "intended_use, actual_use, use_mismatch; boundaries computed from development data (fn 7)"
+    stage: "Disc, Doc"
+    mode: "Auto (bounds); H (actual use)"
+    assessable: documentation
+    doc_sections: [D2, D7]
+    report_section: "2"
+    evidence_types: [DOC, CODE, DATA]
+    patterns: ["DOC-*USE*", "DOC-*PURPOSE*", "DATA-*BOUND*", "CODE-*USE*"]
+
+  - id: SS-1.2c2
+    clause: "1.2(c)(ii)"
+    requirement: "Assumptions and limitations"
+    artefact: "Limitation register, every item cited"
+    stage: Doc
+    mode: "Agent→H"
+    assessable: documentation
+    doc_sections: [D8]
+    report_section: "12"
+    evidence_types: [DOC, CODE, DATA, MET]
+    patterns: ["DOC-*LIMIT*", "DOC-*ASSUMP*"]
+
+  - id: SS-1.2c3
+    clause: "1.2(c)(iii)"
+    requirement: "Validation findings, dates indicators were last updated, open remediation"
+    artefact: "Findings and KPI snapshot (as_of) written back to the inventory"
+    stage: "Val, Rep"
+    mode: Auto
+    assessable: out_of_scope
+    evidence_types: [APPROVAL, MET]
+    reason: "Inventory write-back happens after G5 release, and monitoring indicators need the Monitor stage, which is cut (D-014). Supporting artefact: findings.json and the G4/G5 approvals in audit.jsonl."
+
+  - id: SS-1.2c4
+    clause: "1.2(c)(iv)"
+    requirement: "Named validators, last validation date, future frequency"
+    artefact: "Sign-off record; next_validation_due set from the tier"
+    stage: Rep
+    mode: "H sign-off; Auto dates"
+    assessable: documentation
+    doc_sections: [D0]
+    report_section: "1"
+    evidence_types: [APPROVAL, DOC]
+    patterns: ["APPROVAL-*", "DOC-*VALIDAT*"]
+
+  - id: SS-1.3a
+    clause: "1.3(a)–(c)"
+    requirement: "Tier from materiality (size and qualitative) and complexity (data, method, implementation, use, interpretability, bias)"
+    artefact: "Tiering worksheet (spec 01 §2.2) with inputs and rule version"
+    stage: Disc
+    mode: "Agent→H"
+    assessable: documentation
+    doc_sections: [D1]
+    report_section: "2"
+    evidence_types: [APPROVAL, DATA, CODE, DOC]
+    patterns: ["DATA-*TIER*", "DOC-*TIER*", "APPROVAL-G1*"]
+
+  - id: SS-1.3d
+    clause: "1.3(d)"
+    requirement: "The tiering approach itself is reviewed periodically"
+    artefact: "Versioned tiering config and change log"
+    stage: "—"
+    mode: "H (out of factory scope)"
+    assessable: out_of_scope
+    evidence_types: [DOC]
+    reason: "Firm-level review of the tiering approach. Supporting artefact: the tiering rule version recorded with each inventory record."
+
+  - id: SS-1.3e
+    clause: "1.3(e)"
+    requirement: "Tier independently reassessed at each validation"
+    artefact: "Validator re-scores the tier without seeing the developer's tier; a mismatch becomes a finding"
+    stage: Val
+    mode: "Agent→H"
+    assessable: validation
+    report_section: "2"
+    evidence_types: [APPROVAL]
+    cap: Partial
+    cap_reason: "The independent validator approves the proposed tier at G1, but the blind re-score is not built."
+    patterns: ["APPROVAL-G1*"]
+
+  - id: SS-2.1
+    clause: "2.1(c)(iv)"
+    requirement: "Risk appetite includes performance thresholds and error tolerance"
+    artefact: "thresholds.yaml and parity.yaml, hashed and approved at G1"
+    stage: Config
+    mode: "H approves; Auto applies"
+    assessable: out_of_scope
+    evidence_types: [APPROVAL]
+    reason: "Risk appetite is set by the firm. Supporting artefact: thresholds.yaml and parity.yaml, hashed and approved by the IV at G1 before any result exists (C17)."
+
+  - id: SS-2.2
+    clause: "2.2(b)(iii)–(iv); Intro 2.14"
+    requirement: "Ensure effective challenge and independent validation"
+    artefact: "Information barrier, validator agent, named human validator, audit log"
+    stage: Val
+    mode: "Agent→H"
+    assessable: validation
+    report_section: "1"
+    evidence_types: [APPROVAL, TEST]
+    requires_all: [APPROVAL]
+    patterns: ["APPROVAL-G4*", "TEST-*BARRIER*", "TEST-*CANARY*"]
+
+  - id: SS-2.3
+    clause: "2.3(c)(iii),(v),(vi)"
+    requirement: "Written standards for development, validation and monitoring, including thresholds, recalibration criteria and back-testing"
+    artefact: "Spec 01, the thresholds file and the monitoring triggers"
+    stage: "—"
+    mode: "H authors; Auto applies"
+    assessable: out_of_scope
+    evidence_types: [DOC]
+    reason: "Firm-level written standards. Supporting artefact: docs/specs/01-validation-and-ss123.md and thresholds.yaml."
+
+  - id: SS-2.4
+    clause: "2.4(a),(c)–(f)"
+    requirement: "Owner, users and developers documented; validators have expertise and standing"
+    artefact: "Inventory role fields; validator identity on sign-off"
+    stage: "Disc, Rep"
+    mode: H
+    assessable: documentation
+    doc_sections: [D0, D10]
+    report_section: "1"
+    evidence_types: [APPROVAL, DOC, CODE]
+    patterns: ["DOC-*OWNER*", "CODE-*OWNER*", "APPROVAL-*"]
+
+  - id: SS-2.5
+    clause: "2.5(b)"
+    requirement: "Internal audit can verify controls"
+    artefact: "Append-only audit trail export: approvals, edits, evidence hashes"
+    stage: All
+    mode: Auto
+    assessable: out_of_scope
+    evidence_types: [TEST, APPROVAL]
+    reason: "Internal audit is a firm function. Supporting artefact: the hash-chained audit log exported to runs/<run_id>/audit.jsonl, checked by verify_chain()."
+
+  - id: SS-2.6
+    clause: "2.6(b)(i)–(iii)"
+    requirement: "Vendor models: validated to the firm's standard, own use validated, monitored with own outcomes"
+    artefact: "Hosted LLMs registered as vendor models (P5); agent evaluation suite on every run"
+    stage: Self
+    mode: "Agent→H"
+    assessable: out_of_scope
+    evidence_types: [TEST, DOC]
+    reason: "Applies to the factory's own LLM agents, which are inventoried with agent cards (P5), not to the model under validation."
+
+  - id: SS-3.1
+    clause: "3.1(a)–(b)"
+    requirement: "Clear purpose and design objectives; technique backed by research or practice; compared with alternatives"
+    artefact: "Doc D2/D4; conceptual-soundness tests EXPL-01–03; challenger"
+    stage: "Doc, Val"
+    mode: "Agent→H"
+    assessable: documentation
+    doc_sections: [D2, D4]
+    report_section: "3"
+    evidence_types: [DOC, CODE, MET]
+    patterns: ["DOC-*PURPOSE*", "CODE-*MODEL*", "MET-*BENCH*"]
+
+  - id: SS-3.1c
+    clause: "3.1(c)"
+    requirement: "Communicate merits, limitations and sensitivities"
+    artefact: "Sensitivity results and limitation register"
+    stage: Val
+    mode: Auto
+    assessable: documentation
+    doc_sections: [D7]
+    report_section: "9"
+    evidence_types: [MET, DOC]
+    patterns: ["MET-SENS*", "DOC-*LIMIT*"]
+
+  - id: SS-3.2a
+    clause: "3.2(a),(c)"
+    requirement: "Data suitable and representative; if not, assess the impact and reflect it in the tier"
+    artefact: "Data profile; representativeness statement, which becomes a finding"
+    stage: "Doc, Val"
+    mode: "Agent→H"
+    assessable: documentation
+    doc_sections: [D3]
+    report_section: "4"
+    evidence_types: [DATA, MET]
+    patterns: ["DATA-*PROFILE*", "MET-DQ*"]
+
+  - id: SS-3.2b
+    clause: "3.2(b)"
+    requirement: "No inappropriate bias in the data; data use meets privacy requirements"
+    artefact: "DQ-03 group representation, FAIR-06 proxies, licence/PII check"
+    stage: Val
+    mode: Auto
+    assessable: documentation
+    doc_sections: [D3]
+    report_section: "11"
+    evidence_types: [DATA, MET, TEST]
+    patterns: ["MET-FAIR*", "MET-DQ03*", "DATA-*GROUP*", "TEST-*LICEN*"]
+
+  - id: SS-3.2d
+    clause: "3.2(d)–(e)"
+    requirement: "Data adjustments and proxies documented, validated and recorded in the inventory; alternative data recorded"
+    artefact: "Transformation log extracted from code; inventory fields"
+    stage: "Disc, Doc"
+    mode: Auto
+    assessable: documentation
+    doc_sections: [D3]
+    report_section: "4"
+    evidence_types: [CODE, DATA]
+    patterns: ["CODE-*TRANSFORM*", "CODE-*WOE*", "DATA-*DICT*"]
+
+  - id: SS-3.3a
+    clause: "3.3(a), 3.5(b)(iii)"
+    requirement: "Clear quality tests; outline of the monitoring pack"
+    artefact: "Monitoring pack (metrics, thresholds, frequency) in doc D6"
+    stage: Doc
+    mode: "Agent→H"
+    assessable: documentation
+    doc_sections: [D6]
+    report_section: "12"
+    evidence_types: [MET, DOC]
+    patterns: ["MET-*-DEV", "DOC-*MONITOR*"]
+
+  - id: SS-3.3b1
+    clause: "3.3(b)(i)"
+    requirement: "Backward-looking tests across a range of conditions"
+    artefact: "BT-01 out-of-sample; BT-02 out-of-time where dates exist (M1: synthetic shift, labelled); a finding where they don't"
+    stage: Val
+    mode: Auto
+    assessable: validation
+    report_section: "6"
+    evidence_types: [MET]
+    patterns: ["MET-BT*", "MET-*-HOLDOUT", "MET-*-OOT"]
+
+  - id: SS-3.3b2
+    clause: "3.3(b)(ii)"
+    requirement: "Forward-looking scenarios; sensitivity analysis to set operating boundaries"
+    artefact: "SENS-01–04, STRESS-01"
+    stage: Val
+    mode: Auto
+    assessable: validation
+    report_section: "9"
+    evidence_types: [MET]
+    cap: Partial
+    cap_reason: "Only SENS-02 (monotonicity) is in the MVP; SENS-01, SENS-03, SENS-04 and STRESS-01 are cut (D-014)."
+    patterns: ["MET-SENS*", "MET-STRESS*"]
+
+  - id: SS-3.3b3
+    clause: "3.3(b)(iii)"
+    requirement: "Comparison with challenger models"
+    artefact: "BENCH-01 gradient-boosting challenger"
+    stage: Val
+    mode: Auto
+    assessable: validation
+    report_section: "10"
+    evidence_types: [MET]
+    patterns: ["MET-BENCH*", "MET-*CHALLENGER*"]
+
+  - id: SS-3.3c
+    clause: "3.3(c)"
+    requirement: "Material change: parallel outcomes analysis of before vs after against actual outcomes"
+    artefact: "Parity report, with both models scored against actual defaults"
+    stage: Redev
+    mode: "Agent→H"
+    assessable: validation
+    report_section: "5"
+    evidence_types: [PAR]
+    patterns: ["PAR-*"]
+
+  - id: SS-3.4
+    clause: "3.4(a)–(g)"
+    requirement: "Expert-judgement adjustments justified, recorded in the inventory and governed"
+    artefact: "Adjustment register detected from code (overrides, caps, floors, manual cut-offs)"
+    stage: Doc
+    mode: "Auto detect; H justifies"
+    assessable: documentation
+    doc_sections: [D8]
+    report_section: "12"
+    evidence_types: [CODE, MET, DOC]
+    patterns: ["CODE-*OVERRIDE*", "CODE-*ADJ*", "CODE-*CUTOFF*"]
+
+  - id: SS-3.5a
+    clause: "3.5(a)"
+    requirement: "A third party could understand the model and replicate its estimates"
+    artefact: "Generated documentation plus Run B replication within the parity tolerances"
+    stage: "Doc, Redev"
+    mode: "Agent→H"
+    assessable: documentation
+    doc_sections: [D0, D9]
+    report_section: "5"
+    evidence_types: [DOC, CODE, PAR]
+    patterns: ["PAR-*L1*", "DOC-*DRIFT*"]
+
+  - id: SS-3.5b
+    clause: "3.5(b)(i)–(iv)"
+    requirement: "Documentation covers data, methodology, performance tests, limitations and expert judgement"
+    artefact: "Doc sections D3, D4, D6, D8 with evidence; completeness score"
+    stage: Doc
+    mode: "Agent→H"
+    assessable: documentation
+    doc_sections: [D3, D4, D6, D8]
+    report_section: "3"
+    evidence_types: [DATA, CODE, MET, DOC]
+    patterns: ["DOC-*METHOD*", "CODE-*MODEL*"]
+
+  - id: SS-3.6
+    clause: "3.6(a)–(b)"
+    requirement: "Tested systems with quality and change control; implementation test results documented"
+    artefact: "pytest report, git SHA, lock file, MLflow run"
+    stage: Redev
+    mode: Auto
+    assessable: documentation
+    doc_sections: [D5]
+    report_section: "5"
+    evidence_types: [TEST, CODE]
+    patterns: ["TEST-*"]
+
+  - id: SS-4.1
+    clause: "4.1(a)–(e)"
+    requirement: "Objective validation, independent of developers and owners"
+    artefact: "Validator agent behind an information barrier; human validator is neither developer nor owner"
+    stage: Val
+    mode: "Agent→H"
+    assessable: validation
+    report_section: "1"
+    evidence_types: [APPROVAL, TEST]
+    requires_all: [APPROVAL]
+    patterns: ["APPROVAL-G4*", "TEST-*BARRIER*", "TEST-*CANARY*"]
+
+  - id: SS-4.2a
+    clause: "4.2(a)(i)–(iii)"
+    requirement: "Review all components and conceptual soundness; critically analyse development evidence and data"
+    artefact: "Report §3–§5; coverage matrix by component"
+    stage: Val
+    mode: "Agent→H"
+    assessable: validation
+    report_section: "3"
+    evidence_types: [MET, PLOT, DOC]
+    patterns: ["MET-EXPL*", "MET-IV*", "MET-SIGN*", "MET-VIF*"]
+
+  - id: SS-4.2a4
+    clause: "4.2(a)(iv)"
+    requirement: "Evaluate qualitative judgements"
+    artefact: "Review of the adjustment register and OWNER INPUT items"
+    stage: Val
+    mode: H
+    assessable: out_of_scope
+    evidence_types: [APPROVAL]
+    reason: "A judgement of the named human validator. The factory lists the adjustments and OWNER INPUT items and records the IV's disposition at G4."
+
+  - id: SS-4.2a5
+    clause: "4.2(a)(v)"
+    requirement: "Additional testing; review the developer's sensitivity analysis"
+    artefact: "The toolkit re-runs the suite in a separate validation run; the validator agent adds probes"
+    stage: Val
+    mode: Auto
+    assessable: validation
+    report_section: "6"
+    evidence_types: [MET, TEST]
+    patterns: ["MET-*"]
+
+  - id: SS-4.2b
+    clause: "4.2(b)"
+    requirement: "Depth of review set by tier"
+    artefact: "Test profile chosen by tier (Tier 1 runs the full suite)"
+    stage: Val
+    mode: Auto
+    assessable: out_of_scope
+    evidence_types: [TEST]
+    reason: "Tier-based test profiles are not built (D-014): every model receives the same core suite, which is the Tier 1 depth for the metrics in scope."
+
+  - id: SS-4.3
+    clause: "4.3(a)(i)–(iii)"
+    requirement: "Verify inputs; code that is accurate, controlled and auditable; reporting outputs"
+    artefact: "DQ tests; four-level parity; numeric fact-checker log"
+    stage: "Redev, Val, Rep"
+    mode: Auto
+    assessable: validation
+    report_section: "5"
+    evidence_types: [MET, PAR, FC, TEST]
+    patterns: ["MET-DQ*", "PAR-*", "FC-*"]
+
+  - id: SS-4.4
+    clause: "4.4(a)–(e)"
+    requirement: "Monitor against development thresholds using benchmarking, sensitivity, override analysis and parallel outcomes; frequency set by tier"
+    artefact: "Monitoring plan; drift monitor (stretch)"
+    stage: Mon
+    mode: Auto
+    assessable: out_of_scope
+    evidence_types: [MET]
+    reason: "The Monitor stage is cut (D-014). Supporting artefact: the monitoring pack in documentation section D6."
+
+  - id: SS-4.5
+    clause: "4.5(a)–(b)"
+    requirement: "Periodic revalidation at a tier-based frequency"
+    artefact: "next_validation_due; triggers"
+    stage: "Rep, Mon"
+    mode: "Agent→H"
+    assessable: out_of_scope
+    evidence_types: [APPROVAL]
+    reason: "Revalidation scheduling is a firm process. Supporting artefact: the report states the next revalidation date from the tier."
+
+  - id: SS-5.1
+    clause: "5.1(a)–(g)"
+    requirement: "PMAs governed; results reported with and without PMAs; independent review"
+    artefact: "PMA register; every metric computed with and without each PMA"
+    stage: Val
+    mode: "Auto calc; H approves"
+    assessable: documentation
+    doc_sections: [D8]
+    report_section: "12"
+    evidence_types: [CODE, MET]
+    patterns: ["CODE-*PMA*", "CODE-*OVERLAY*", "MET-*PMA*", "MET-*OVERLAY*"]
+
+  - id: SS-5.2
+    clause: "5.2(a)–(b)"
+    requirement: "Restrict use when deficiencies are significant; track remediation in the inventory"
+    artefact: "Proposed restriction per finding; use_restrictions field, decided at G5"
+    stage: Rep
+    mode: "Agent→H"
+    assessable: out_of_scope
+    evidence_types: [APPROVAL]
+    reason: "Use restrictions are decided by the Approver at G5 and remediation is tracked by the firm. Supporting artefact: the G5 approval in audit.jsonl."
+
+  - id: SS-5.3
+    clause: "5.3(a)–(b), fn 23"
+    requirement: "Exceptions escalated: unvalidated use, use outside purpose, persistent breaches, back-tests inconsistent with outcomes"
+    artefact: "Exception flags (use_mismatch, overdue validation, red monitoring)"
+    stage: "Disc, Mon"
+    mode: "Auto detect; H escalates"
+    assessable: out_of_scope
+    evidence_types: [DOC, CODE]
+    reason: "Escalation is a firm process. Supporting artefact: drift findings flag use beyond the stated purpose and overdue validation."
+
+  - id: SS-AI.1
+    clause: "1.1(a), fn 4"
+    requirement: "LLM agents whose outputs inform decisions meet the model definition"
+    artefact: "Factory agents inventoried and tiered (P5)"
+    stage: Self
+    mode: "H confirms"
+    assessable: out_of_scope
+    evidence_types: [DOC]
+    reason: "Applies to the factory's own LLM agents (agent cards, P5), not to the model under validation."
+
+  - id: SS-AI.2
+    clause: "1.3(c)(i)–(ii)"
+    requirement: "Complexity uplift for advanced techniques"
+    artefact: "Complexity factors F2, F5 and F6 scored for agents"
+    stage: Disc
+    mode: Auto
+    assessable: out_of_scope
+    evidence_types: [DOC]
+    reason: "Applies to the factory's own LLM agents (C12: any LLM or agentic method sets complexity to 3), not to the model under validation."
+
+  - id: SS-AI.3
+    clause: "3.3(c), fn 19"
+    requirement: "Models that change autonomously must be re-tested"
+    artefact: "Pinned LLM versions; a provider version or prompt change counts as material and re-runs the agent evaluation suite"
+    stage: Self
+    mode: Auto
+    assessable: out_of_scope
+    evidence_types: [TEST]
+    reason: "Applies to the factory's own LLM agents (pinned model IDs and served versions on agent cards), not to the model under validation."
+
+  - id: SS-AI.4
+    clause: "2.3(a)"
+    requirement: "Policies reviewed for new technologies"
+    artefact: "Factory AI-use policy (RAI note)"
+    stage: "—"
+    mode: H
+    assessable: out_of_scope
+    evidence_types: [DOC]
+    reason: "Firm-level policy review. Supporting artefact: the factory's Responsible AI note."

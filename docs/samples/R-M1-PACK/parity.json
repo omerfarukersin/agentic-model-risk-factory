@@ -1,0 +1,3551 @@
+{
+ "schema": "proofline.parity/v1",
+ "model_key": "m1",
+ "run_id": "R-M1-PACK",
+ "status": {
+  "overall": "PASS",
+  "A": "PASS",
+  "B": "PASS"
+ },
+ "tolerances": {
+  "source": "/Users/laloanaya/TCD/BU7154 - Foundations of Business Analytics/Hackathon/proofline/config/parity.yaml",
+  "sha256": "3053880875fdf1a604c90bc59c78cf9ef0c0da9c7818f53d16f2a8fc7975b706",
+  "version": 1,
+  "L0": {
+   "rule": "identical",
+   "atol": 0.0
+  },
+  "L1": {
+   "rtol": 1e-06,
+   "atol": 1e-06
+  },
+  "L2": {
+   "atol": 1e-06
+  },
+  "L3": {
+   "rule": "identical_except_listed_rounding_ties",
+   "tie_eps": {
+    "A": 1e-09,
+    "B": 1e-06
+   },
+   "max_tie_share": 0.001
+  },
+  "L4": {
+   "min_match_rate": 1.0
+  },
+  "runs": {
+   "A": [
+    "L0",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "B": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ]
+  },
+  "max_iterations": 4,
+  "detectors_implemented": [
+   "G1",
+   "G4",
+   "G5",
+   "G7",
+   "G9",
+   "R1",
+   "R2",
+   "R3",
+   "R4"
+  ],
+  "notes": []
+ },
+ "baseline": {
+  "dir": "/Users/laloanaya/TCD/BU7154 - Foundations of Business Analytics/Hackathon/proofline/legacy_models/m1_cc_pd_sas/baseline",
+  "n_rows": 30000,
+  "n_terms": 13,
+  "files": {
+   "coefficients.csv": "d415c4d00de8b2ac6461b7af170b9144ae59bb28ab4f010de95f42145d3edd89",
+   "scored.csv": "3b10b0d71ab55bf53306127df83db0d9b85f434319d373987109e24e4f390ec6",
+   "bins.csv": "e89397977b5e1dc441d23d2735d0950ae23f565bf6dc64738b01eeabdedcfbf8",
+   "scaling.json": "9190442a9591064e6afcabb9b720d6b5480beee2f2a3a7842c9bafecc3836e4a"
+  },
+  "integrity": {
+   "status": "verified",
+   "files_checked": 8,
+   "sha256sums": "941dbee5a6bf5b2add2f030e6dfddbf9a680251f4dae91559011eac61d8d51ae"
+  },
+  "log": "logs/m1_twin_run.log"
+ },
+ "legacy_program": {
+  "entrypoint": "m1_pd_scorecard.sas",
+  "sha256": {
+   "m1_pd_scorecard.sas": "b2ded6fdd4638cd2931e45421f06000bb0bf7fa727dbb3cf05f6df1a44e674ae",
+   "m1_woe_bins.sas": "135d98139f30a9905b063f0468ae209b42dcf5f39a04f6fe6388e1c0f32cf077"
+  },
+  "language": "sas",
+  "not_ported": [
+   "OPTIONS statement (m1_pd_scorecard.sas:14): output settings only",
+   "PROC PRINTTO (m1_pd_scorecard.sas:15): reporting or export only",
+   "ODS statement (m1_pd_scorecard.sas:16): output settings only",
+   "PROC SQL (m1_pd_scorecard.sas:66): reporting or export only",
+   "%EXP(...) (m1_pd_scorecard.sas:77): export of PE to coefficients.csv",
+   "%EXP(...) (m1_pd_scorecard.sas:78): export of SCORED to scored.csv",
+   "%EXP(...) (m1_pd_scorecard.sas:79): export of BANDS to score_bands.csv",
+   "%EXP(...) (m1_pd_scorecard.sas:80): export of SCORED to ifrs9_pd_feed.csv",
+   "ODS statement (m1_pd_scorecard.sas:81): output settings only",
+   "PROC PRINTTO (m1_pd_scorecard.sas:82): reporting or export only"
+  ],
+  "porter_version": "1"
+ },
+ "legacy_rerun": null,
+ "checks": {
+  "held_out": {
+   "status": "PASS",
+   "seed": 7,
+   "engine": "R emulation of the SAS program (D-022)",
+   "n_rows": 30000,
+   "n_dev": 18000,
+   "n_dev_moved": 16816,
+   "levels": [
+    {
+     "run": "B",
+     "level": "L0",
+     "metric": "woe_per_row",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": null,
+     "details": {
+      "rule": "identical",
+      "n_legacy": 30000,
+      "n_rebuilt": 30000,
+      "n_missing_in_rebuilt": 0,
+      "n_extra_in_rebuilt": 0,
+      "n_duplicate_ids": 0,
+      "columns_compared": [
+       "W_DLQ_CUR",
+       "W_DLQ_MAX5",
+       "W_DLQ_CNT6",
+       "W_REV_CNT6",
+       "W_NOUSE_CNT6",
+       "W_PIF_CNT6",
+       "W_UTIL_M1",
+       "W_PAYR_M1",
+       "W_LIMIT_BAL",
+       "W_PAYAMT_AVG3",
+       "W_AGE",
+       "W_BAL_GRW3"
+      ],
+      "columns_missing_in_rebuilt": [],
+      "mismatch_by_column": {
+       "W_DLQ_CUR": 0,
+       "W_DLQ_MAX5": 0,
+       "W_DLQ_CNT6": 0,
+       "W_REV_CNT6": 0,
+       "W_NOUSE_CNT6": 0,
+       "W_PIF_CNT6": 0,
+       "W_UTIL_M1": 0,
+       "W_PAYR_M1": 0,
+       "W_LIMIT_BAL": 0,
+       "W_PAYAMT_AVG3": 0,
+       "W_AGE": 0,
+       "W_BAL_GRW3": 0
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "B",
+     "level": "L1",
+     "metric": "coefficients",
+     "n_compared": 13,
+     "n_mismatch": 0,
+     "max_abs_diff": 1.2656542480726785e-14,
+     "tolerance_abs": 1e-06,
+     "tolerance_rel": 1e-06,
+     "passed": true,
+     "evidence_id": null,
+     "details": {
+      "rule": "|b_rebuilt - b_legacy| <= atol + rtol * |b_legacy| for every term",
+      "terms": [
+       {
+        "term": "Intercept",
+        "legacy": 1.3282967472508438,
+        "rebuilt": 1.3282967472508314,
+        "abs_diff": 1.2434497875801753e-14,
+        "allowed": 2.3282967472508437e-06,
+        "within": true
+       },
+       {
+        "term": "W_DLQ_CUR",
+        "legacy": 0.652627683856639,
+        "rebuilt": 0.6526276838566264,
+        "abs_diff": 1.2656542480726785e-14,
+        "allowed": 1.652627683856639e-06,
+        "within": true
+       },
+       {
+        "term": "W_DLQ_MAX5",
+        "legacy": 0.20299591206245632,
+        "rebuilt": 0.2029959120624543,
+        "abs_diff": 2.0261570199409107e-15,
+        "allowed": 1.2029959120624564e-06,
+        "within": true
+       },
+       {
+        "term": "W_DLQ_CNT6",
+        "legacy": 0.19854116835816651,
+        "rebuilt": 0.19854116835817145,
+        "abs_diff": 4.9404924595819466e-15,
+        "allowed": 1.1985411683581665e-06,
+        "within": true
+       },
+       {
+        "term": "W_REV_CNT6",
+        "legacy": 0.3193289306012915,
+        "rebuilt": 0.31932893060128964,
+        "abs_diff": 1.887379141862766e-15,
+        "allowed": 1.3193289306012915e-06,
+        "within": true
+       },
+       {
+        "term": "W_NOUSE_CNT6",
+        "legacy": 0.2121395970326324,
+        "rebuilt": 0.2121395970326401,
+        "abs_diff": 7.688294445529209e-15,
+        "allowed": 1.2121395970326323e-06,
+        "within": true
+       },
+       {
+        "term": "W_PIF_CNT6",
+        "legacy": 0.2372437241816619,
+        "rebuilt": 0.23724372418166287,
+        "abs_diff": 9.71445146547012e-16,
+        "allowed": 1.2372437241816619e-06,
+        "within": true
+       },
+       {
+        "term": "W_UTIL_M1",
+        "legacy": 0.39469295369656626,
+        "rebuilt": 0.39469295369656154,
+        "abs_diff": 4.718447854656915e-15,
+        "allowed": 1.3946929536965661e-06,
+        "within": true
+       },
+       {
+        "term": "W_PAYR_M1",
+        "legacy": 0.17569300000542615,
+        "rebuilt": 0.17569300000542845,
+        "abs_diff": 2.3037127760972e-15,
+        "allowed": 1.1756930000054261e-06,
+        "within": true
+       },
+       {
+        "term": "W_LIMIT_BAL",
+        "legacy": 0.1457730089268021,
+        "rebuilt": 0.14577300892680364,
+        "abs_diff": 1.5543122344752192e-15,
+        "allowed": 1.145773008926802e-06,
+        "within": true
+       },
+       {
+        "term": "W_PAYAMT_AVG3",
+        "legacy": 0.5466263841111915,
+        "rebuilt": 0.5466263841111977,
+        "abs_diff": 6.217248937900877e-15,
+        "allowed": 1.5466263841111914e-06,
+        "within": true
+       },
+       {
+        "term": "W_AGE",
+        "legacy": 0.356187014756223,
+        "rebuilt": 0.3561870147562233,
+        "abs_diff": 2.7755575615628914e-16,
+        "allowed": 1.356187014756223e-06,
+        "within": true
+       },
+       {
+        "term": "W_BAL_GRW3",
+        "legacy": 0.5033984021553863,
+        "rebuilt": 0.5033984021553898,
+        "abs_diff": 3.4416913763379853e-15,
+        "allowed": 1.5033984021553863e-06,
+        "within": true
+       }
+      ],
+      "missing_in_rebuilt": [],
+      "extra_in_rebuilt": [],
+      "n_sign_flips": 0,
+      "se_max_rel_diff": null,
+      "se_note": "standard errors are reported for information; parity.yaml sets no SE tolerance"
+     }
+    },
+    {
+     "run": "B",
+     "level": "L2",
+     "metric": "probabilities",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 7.216449660063518e-15,
+     "tolerance_abs": 1e-06,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": null,
+     "details": {
+      "column": "PD",
+      "rule": "|p_rebuilt - p_legacy| <= 1e-06 on every row",
+      "worst_id": "13624",
+      "mean_abs_diff": 1.9636144562203603e-15,
+      "n_nan_mismatch": 0,
+      "n_missing_rows": 0,
+      "p_event_final": {
+       "column": "PD_ADJ",
+       "max_abs_diff": 8.271161533457416e-15
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "B",
+     "level": "L3",
+     "metric": "points",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": null,
+     "details": {
+      "column": "SCORE",
+      "rule": "identical_except_listed_rounding_ties",
+      "tie_eps": 1e-06,
+      "max_tie_share": 0.001,
+      "unrounded_available": [
+       "rebuilt"
+      ],
+      "tie_cap": 30,
+      "n_ties_listed": 0,
+      "tie_ids": [],
+      "tie_ids_truncated": false,
+      "n_non_tie_mismatch": 0,
+      "diff_counts": {
+       "-1": 0,
+       "+1": 0,
+       "other": 0
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "B",
+     "level": "L4",
+     "metric": "decisions",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": null,
+     "details": {
+      "column": "DECISION",
+      "match_rate": 1.0,
+      "min_match_rate": 1.0,
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false,
+      "reversal": {
+       "n_compared": 30000,
+       "n_reversed": 0,
+       "approve_to_decline": 0,
+       "decline_to_approve": 0,
+       "n_unmatched_rows": 0,
+       "share_reversed": 0.0,
+       "positive_label": "APPROVE",
+       "by_split": {}
+      },
+      "override_code_mismatches": 0
+     }
+    }
+   ],
+   "isolation": "seatbelt",
+   "duration_s": 0.839
+  },
+  "edge_cases": {
+   "status": "PASS",
+   "engine": "R emulation of the SAS program (D-022)",
+   "input_sha256": "c762e18513a0f5d5ca61ef410cd4275d8fa69ca4afd1f93fbd4672e7ce011e05",
+   "n_cases": 36,
+   "n_match": 36,
+   "n_not_verified": 7,
+   "cases": [
+    {
+     "id": 30001,
+     "transformation": "W_DLQ_CUR = bins of DLQ_CUR",
+     "variable": "DLQ_CUR",
+     "woe": "W_DLQ_CUR",
+     "case": "on break 1",
+     "input": 1.0,
+     "row": "real row on the break",
+     "legacy": -0.5889,
+     "port": -0.5889,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5139635403491751,
+      "score": 476,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5139635403491756,
+      "score": 476,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30002,
+     "transformation": "W_DLQ_CUR = bins of DLQ_CUR",
+     "variable": "DLQ_CUR",
+     "woe": "W_DLQ_CUR",
+     "case": "on break 2",
+     "input": 2.0,
+     "row": "real row on the break",
+     "legacy": -2.0936,
+     "port": -2.0936,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5837751679494203,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5837751679494181,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30003,
+     "transformation": "W_DLQ_CUR = bins of DLQ_CUR",
+     "variable": "DLQ_CUR",
+     "woe": "W_DLQ_CUR",
+     "case": "on break 3",
+     "input": 3.0,
+     "row": "real row on the break",
+     "legacy": -2.3241,
+     "port": -2.3241,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.7616001696463663,
+      "score": 431,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.7616001696463655,
+      "score": 431,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30004,
+     "transformation": "W_DLQ_CUR = bins of DLQ_CUR",
+     "variable": "DLQ_CUR",
+     "woe": "W_DLQ_CUR",
+     "case": "missing PAY_0",
+     "input": null,
+     "row": "synthetic",
+     "legacy": -2.3241,
+     "port": 0.4855,
+     "step_match": false,
+     "end_match": false,
+     "legacy_end": {
+      "p": 0.52802585407215,
+      "score": 475,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.20838369888222816,
+      "score": 520,
+      "decision": "APPROVE"
+     },
+     "match": false,
+     "verified": false,
+     "cause": "not verified against SAS: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it), and the R emulation does not; the reviewed data has no missing values"
+    },
+    {
+     "id": 30005,
+     "transformation": "W_DLQ_MAX5 = bins of DLQ_MAX5",
+     "variable": "DLQ_MAX5",
+     "woe": "W_DLQ_MAX5",
+     "case": "on break 1",
+     "input": 1.0,
+     "row": "real row on the break",
+     "legacy": -0.9901,
+     "port": -0.9901,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.4399480744762576,
+      "score": 486,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.43994807447625695,
+      "score": 486,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30006,
+     "transformation": "W_DLQ_MAX5 = bins of DLQ_MAX5",
+     "variable": "DLQ_MAX5",
+     "woe": "W_DLQ_MAX5",
+     "case": "on break 3",
+     "input": 3.0,
+     "row": "real row on the break",
+     "legacy": -1.7896,
+     "port": -1.7896,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.35256669731481227,
+      "score": 498,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.3525666973148124,
+      "score": 498,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30007,
+     "transformation": "W_DLQ_MAX5 = bins of DLQ_MAX5",
+     "variable": "DLQ_MAX5",
+     "woe": "W_DLQ_MAX5",
+     "case": "missing PAY_2, PAY_6",
+     "input": null,
+     "row": "synthetic",
+     "legacy": -1.7896,
+     "port": 0.4678,
+     "step_match": false,
+     "end_match": false,
+     "legacy_end": {
+      "p": 0.5348046708129768,
+      "score": 474,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.47990206092647075,
+      "score": 481,
+      "decision": "DECLINE"
+     },
+     "match": false,
+     "verified": false,
+     "cause": "not verified against SAS: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it), and the R emulation does not; the reviewed data has no missing values"
+    },
+    {
+     "id": 30008,
+     "transformation": "W_DLQ_CNT6 = bins of DLQ_CNT6",
+     "variable": "DLQ_CNT6",
+     "woe": "W_DLQ_CNT6",
+     "case": "on break 1",
+     "input": 1.0,
+     "row": "real row on the break",
+     "legacy": -0.4844,
+     "port": -0.4844,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.199458018766002,
+      "score": 522,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.19945801876600094,
+      "score": 522,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30009,
+     "transformation": "W_DLQ_CNT6 = bins of DLQ_CNT6",
+     "variable": "DLQ_CNT6",
+     "woe": "W_DLQ_CNT6",
+     "case": "on break 2",
+     "input": 2.0,
+     "row": "real row on the break",
+     "legacy": -1.0857,
+     "port": -1.0857,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5837751679494203,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5837751679494181,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30010,
+     "transformation": "W_DLQ_CNT6 = bins of DLQ_CNT6",
+     "variable": "DLQ_CNT6",
+     "woe": "W_DLQ_CNT6",
+     "case": "on break 4",
+     "input": 4.0,
+     "row": "real row on the break",
+     "legacy": -1.9165,
+     "port": -1.9165,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5139635403491751,
+      "score": 476,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5139635403491756,
+      "score": 476,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30011,
+     "transformation": "W_REV_CNT6 = bins of REV_CNT6",
+     "variable": "REV_CNT6",
+     "woe": "W_REV_CNT6",
+     "case": "on break 1",
+     "input": 1.0,
+     "row": "real row on the break",
+     "legacy": -0.4021,
+     "port": -0.4021,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.11030322258862357,
+      "score": 543,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.11030322258862288,
+      "score": 543,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30012,
+     "transformation": "W_REV_CNT6 = bins of REV_CNT6",
+     "variable": "REV_CNT6",
+     "woe": "W_REV_CNT6",
+     "case": "on break 4",
+     "input": 4.0,
+     "row": "real row on the break",
+     "legacy": -0.296,
+     "port": -0.296,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.10256028427936448,
+      "score": 545,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.10256028427936317,
+      "score": 545,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30013,
+     "transformation": "W_REV_CNT6 = bins of REV_CNT6",
+     "variable": "REV_CNT6",
+     "woe": "W_REV_CNT6",
+     "case": "on break 6",
+     "input": 6.0,
+     "row": "real row on the break",
+     "legacy": 0.8384,
+     "port": 0.8384,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.08918293698231028,
+      "score": 550,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.0891829369823092,
+      "score": 550,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30014,
+     "transformation": "W_NOUSE_CNT6 = bins of NOUSE_CNT6",
+     "variable": "NOUSE_CNT6",
+     "woe": "W_NOUSE_CNT6",
+     "case": "on break 1",
+     "input": 1.0,
+     "row": "real row on the break",
+     "legacy": 0.0917,
+     "port": 0.0917,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.3165068060366648,
+      "score": 503,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.3165068060366648,
+      "score": 503,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30015,
+     "transformation": "W_NOUSE_CNT6 = bins of NOUSE_CNT6",
+     "variable": "NOUSE_CNT6",
+     "woe": "W_NOUSE_CNT6",
+     "case": "on break 4",
+     "input": 4.0,
+     "row": "real row on the break",
+     "legacy": 0.1937,
+     "port": 0.1937,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.17017684502754515,
+      "score": 528,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.17017684502754413,
+      "score": 528,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30016,
+     "transformation": "W_PIF_CNT6 = bins of PIF_CNT6",
+     "variable": "PIF_CNT6",
+     "woe": "W_PIF_CNT6",
+     "case": "on break 1",
+     "input": 1.0,
+     "row": "real row on the break",
+     "legacy": 0.19,
+     "port": 0.19,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.3170085200290481,
+      "score": 503,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.3170085200290483,
+      "score": 503,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30017,
+     "transformation": "W_PIF_CNT6 = bins of PIF_CNT6",
+     "variable": "PIF_CNT6",
+     "woe": "W_PIF_CNT6",
+     "case": "on break 4",
+     "input": 4.0,
+     "row": "real row on the break",
+     "legacy": 0.3164,
+     "port": 0.3164,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.3165068060366648,
+      "score": 503,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.3165068060366648,
+      "score": 503,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30018,
+     "transformation": "W_UTIL_M1 = bins of UTIL_M1",
+     "variable": "UTIL_M1",
+     "woe": "W_UTIL_M1",
+     "case": "on break 0.05",
+     "input": 0.05,
+     "row": "real row on the break",
+     "legacy": 0.4421,
+     "port": 0.4421,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.17639560660883513,
+      "score": 527,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.17639560660883372,
+      "score": 527,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30019,
+     "transformation": "W_UTIL_M1 = bins of UTIL_M1",
+     "variable": "UTIL_M1",
+     "woe": "W_UTIL_M1",
+     "case": "on break 0.3",
+     "input": 0.3,
+     "row": "real row on the break",
+     "legacy": -0.0353,
+     "port": -0.0353,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.11624840246465384,
+      "score": 541,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.11624840246465257,
+      "score": 541,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30020,
+     "transformation": "W_UTIL_M1 = bins of UTIL_M1",
+     "variable": "UTIL_M1",
+     "woe": "W_UTIL_M1",
+     "case": "on break 0.9",
+     "input": 0.9,
+     "row": "real row on the break",
+     "legacy": -0.2664,
+     "port": -0.2664,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.8148854522482272,
+      "score": 409,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.8148854522482272,
+      "score": 409,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30021,
+     "transformation": "W_UTIL_M1 = bins of UTIL_M1",
+     "variable": "UTIL_M1",
+     "woe": "W_UTIL_M1",
+     "case": "missing BILL_AMT1, LIMIT_BAL",
+     "input": null,
+     "row": "synthetic",
+     "legacy": -0.2664,
+     "port": 0.0784,
+     "step_match": false,
+     "end_match": false,
+     "legacy_end": {
+      "p": 0.70212646072465,
+      "score": 446,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.7305372808379248,
+      "score": 439,
+      "decision": "DECLINE"
+     },
+     "match": false,
+     "verified": false,
+     "cause": "not verified against SAS: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it), and the R emulation does not; the reviewed data has no missing values"
+    },
+    {
+     "id": 30022,
+     "transformation": "W_PAYR_M1 = bins of PAYR_M1",
+     "variable": "PAYR_M1",
+     "woe": "W_PAYR_M1",
+     "case": "on break 0",
+     "input": 0.0,
+     "row": "real row on the break",
+     "legacy": -0.5857,
+     "port": -0.5857,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5837751679494203,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5837751679494181,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30023,
+     "transformation": "W_PAYR_M1 = bins of PAYR_M1",
+     "variable": "PAYR_M1",
+     "woe": "W_PAYR_M1",
+     "case": "on break 0.1",
+     "input": 0.1,
+     "row": "real row on the break",
+     "legacy": 0.0535,
+     "port": 0.0535,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.1574360002782449,
+      "score": 531,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.15743600027824411,
+      "score": 531,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30024,
+     "transformation": "W_PAYR_M1 = bins of PAYR_M1",
+     "variable": "PAYR_M1",
+     "woe": "W_PAYR_M1",
+     "case": "on break 0.5",
+     "input": 0.5,
+     "row": "real row on the break",
+     "legacy": 0.2702,
+     "port": 0.2702,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.2702079569002903,
+      "score": 510,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.2702079569002902,
+      "score": 510,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30025,
+     "transformation": "W_PAYR_M1 = bins of PAYR_M1",
+     "variable": "PAYR_M1",
+     "woe": "W_PAYR_M1",
+     "case": "on break 1",
+     "input": 1.0,
+     "row": "real row on the break",
+     "legacy": 0.4655,
+     "port": 0.4655,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.12118260062448305,
+      "score": 540,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.12118260062448251,
+      "score": 540,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30026,
+     "transformation": "W_LIMIT_BAL = bins of LIMIT_BAL",
+     "variable": "LIMIT_BAL",
+     "woe": "W_LIMIT_BAL",
+     "case": "on break 50000",
+     "input": 50000.0,
+     "row": "synthetic",
+     "legacy": -0.2207,
+     "port": -0.2207,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.628828319254308,
+      "score": 459,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.6288283192543062,
+      "score": 459,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30027,
+     "transformation": "W_LIMIT_BAL = bins of LIMIT_BAL",
+     "variable": "LIMIT_BAL",
+     "woe": "W_LIMIT_BAL",
+     "case": "on break 100000",
+     "input": 100000.0,
+     "row": "synthetic",
+     "legacy": 0.0985,
+     "port": 0.0985,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.6734012889280176,
+      "score": 452,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.6734012889280162,
+      "score": 452,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30028,
+     "transformation": "W_LIMIT_BAL = bins of LIMIT_BAL",
+     "variable": "LIMIT_BAL",
+     "woe": "W_LIMIT_BAL",
+     "case": "on break 200000",
+     "input": 200000.0,
+     "row": "synthetic",
+     "legacy": 0.3269,
+     "port": 0.3269,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.665682026749892,
+      "score": 453,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.6656820267498904,
+      "score": 453,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30029,
+     "transformation": "W_LIMIT_BAL = bins of LIMIT_BAL",
+     "variable": "LIMIT_BAL",
+     "woe": "W_LIMIT_BAL",
+     "case": "on break 360000",
+     "input": 360000.0,
+     "row": "synthetic",
+     "legacy": 0.537,
+     "port": 0.537,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.6585019215615038,
+      "score": 454,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.6585019215615021,
+      "score": 454,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30030,
+     "transformation": "W_LIMIT_BAL = bins of LIMIT_BAL",
+     "variable": "LIMIT_BAL",
+     "woe": "W_LIMIT_BAL",
+     "case": "missing LIMIT_BAL",
+     "input": null,
+     "row": "synthetic",
+     "legacy": 0.537,
+     "port": -0.6945,
+     "step_match": false,
+     "end_match": false,
+     "legacy_end": {
+      "p": 0.70212646072465,
+      "score": 446,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.7305372808379248,
+      "score": 439,
+      "decision": "DECLINE"
+     },
+     "match": false,
+     "verified": false,
+     "cause": "not verified against SAS: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it), and the R emulation does not; the reviewed data has no missing values"
+    },
+    {
+     "id": 30031,
+     "transformation": "W_PAYAMT_AVG3 = bins of PAYAMT_AVG3",
+     "variable": "PAYAMT_AVG3",
+     "woe": "W_PAYAMT_AVG3",
+     "case": "on break 1000",
+     "input": 1000.0,
+     "row": "real row on the break",
+     "legacy": -0.1844,
+     "port": -0.1844,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.584542986313503,
+      "score": 466,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5845429863135027,
+      "score": 466,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30032,
+     "transformation": "W_PAYAMT_AVG3 = bins of PAYAMT_AVG3",
+     "variable": "PAYAMT_AVG3",
+     "woe": "W_PAYAMT_AVG3",
+     "case": "on break 3000",
+     "input": 3000.0,
+     "row": "real row on the break",
+     "legacy": 0.3657,
+     "port": 0.3657,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.05986751473288754,
+      "score": 562,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.05986751473288641,
+      "score": 562,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30033,
+     "transformation": "W_PAYAMT_AVG3 = bins of PAYAMT_AVG3",
+     "variable": "PAYAMT_AVG3",
+     "woe": "W_PAYAMT_AVG3",
+     "case": "on break 10000",
+     "input": 10000.0,
+     "row": "real row on the break",
+     "legacy": 0.7789,
+     "port": 0.7789,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.058547173687595544,
+      "score": 563,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.05854717368759428,
+      "score": 563,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30034,
+     "transformation": "W_PAYAMT_AVG3 = bins of PAYAMT_AVG3",
+     "variable": "PAYAMT_AVG3",
+     "woe": "W_PAYAMT_AVG3",
+     "case": "missing PAY_AMT1, PAY_AMT3",
+     "input": null,
+     "row": "synthetic",
+     "legacy": 0.7789,
+     "port": -0.4702,
+     "step_match": false,
+     "end_match": false,
+     "legacy_end": {
+      "p": 0.3542684918127017,
+      "score": 498,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5639639998969244,
+      "score": 469,
+      "decision": "DECLINE"
+     },
+     "match": false,
+     "verified": false,
+     "cause": "not verified against SAS: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it), and the R emulation does not; the reviewed data has no missing values"
+    },
+    {
+     "id": 30035,
+     "transformation": "W_AGE = bins of AGE",
+     "variable": "AGE",
+     "woe": "W_AGE",
+     "case": "on break 25",
+     "input": 25.0,
+     "row": "synthetic",
+     "legacy": 0.0756,
+     "port": 0.0756,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5571349576679911,
+      "score": 470,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5571349576679892,
+      "score": 470,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30036,
+     "transformation": "W_AGE = bins of AGE",
+     "variable": "AGE",
+     "woe": "W_AGE",
+     "case": "on break 30",
+     "input": 30.0,
+     "row": "synthetic",
+     "legacy": 0.1855,
+     "port": 0.1855,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5449278123244465,
+      "score": 472,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5449278123244446,
+      "score": 472,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30037,
+     "transformation": "W_AGE = bins of AGE",
+     "variable": "AGE",
+     "woe": "W_AGE",
+     "case": "on break 35",
+     "input": 35.0,
+     "row": "synthetic",
+     "legacy": 0.0048,
+     "port": 0.0048,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.564963615334231,
+      "score": 469,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5649636153342289,
+      "score": 469,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30038,
+     "transformation": "W_AGE = bins of AGE",
+     "variable": "AGE",
+     "woe": "W_AGE",
+     "case": "on break 45",
+     "input": 45.0,
+     "row": "synthetic",
+     "legacy": -0.1506,
+     "port": -0.1506,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.5820285416455405,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5820285416455382,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30039,
+     "transformation": "W_AGE = bins of AGE",
+     "variable": "AGE",
+     "woe": "W_AGE",
+     "case": "on break 55",
+     "input": 55.0,
+     "row": "synthetic",
+     "legacy": -0.3676,
+     "port": -0.3676,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.6055248478892784,
+      "score": 463,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.6055248478892757,
+      "score": 463,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30040,
+     "transformation": "W_AGE = bins of AGE",
+     "variable": "AGE",
+     "woe": "W_AGE",
+     "case": "missing AGE",
+     "input": null,
+     "row": "synthetic",
+     "legacy": -0.3676,
+     "port": -0.1666,
+     "step_match": false,
+     "end_match": false,
+     "legacy_end": {
+      "p": 0.6055248478892784,
+      "score": 463,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.5837751679494181,
+      "score": 467,
+      "decision": "DECLINE"
+     },
+     "match": false,
+     "verified": false,
+     "cause": "not verified against SAS: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it), and the R emulation does not; the reviewed data has no missing values"
+    },
+    {
+     "id": 30041,
+     "transformation": "W_BAL_GRW3 = bins of BAL_GRW3",
+     "variable": "BAL_GRW3",
+     "woe": "W_BAL_GRW3",
+     "case": "on break -0.1",
+     "input": -0.1,
+     "row": "real row on the break",
+     "legacy": -0.0224,
+     "port": -0.0224,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.7398707065509661,
+      "score": 437,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.7398707065509657,
+      "score": 437,
+      "decision": "DECLINE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30042,
+     "transformation": "W_BAL_GRW3 = bins of BAL_GRW3",
+     "variable": "BAL_GRW3",
+     "woe": "W_BAL_GRW3",
+     "case": "on break 0.1",
+     "input": 0.1,
+     "row": "real row on the break",
+     "legacy": 0.3404,
+     "port": 0.3404,
+     "step_match": true,
+     "end_match": true,
+     "legacy_end": {
+      "p": 0.07600068998863574,
+      "score": 555,
+      "decision": "APPROVE"
+     },
+     "port_end": {
+      "p": 0.07600068998863484,
+      "score": 555,
+      "decision": "APPROVE"
+     },
+     "match": true,
+     "verified": true
+    },
+    {
+     "id": 30043,
+     "transformation": "W_BAL_GRW3 = bins of BAL_GRW3",
+     "variable": "BAL_GRW3",
+     "woe": "W_BAL_GRW3",
+     "case": "missing BILL_AMT1, BILL_AMT4, LIMIT_BAL",
+     "input": null,
+     "row": "synthetic",
+     "legacy": 0.0215,
+     "port": -0.2343,
+     "step_match": false,
+     "end_match": false,
+     "legacy_end": {
+      "p": 0.70212646072465,
+      "score": 446,
+      "decision": "DECLINE"
+     },
+     "port_end": {
+      "p": 0.7305372808379248,
+      "score": 439,
+      "decision": "DECLINE"
+     },
+     "match": false,
+     "verified": false,
+     "cause": "not verified against SAS: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it), and the R emulation does not; the reviewed data has no missing values"
+    }
+   ],
+   "skipped": [
+    {
+     "transformation": "W_DLQ_CNT6 = bins of DLQ_CNT6",
+     "case": "missing input",
+     "reason": "no raw input traced"
+    },
+    {
+     "transformation": "W_REV_CNT6 = bins of REV_CNT6",
+     "case": "missing input",
+     "reason": "no raw input traced"
+    },
+    {
+     "transformation": "W_NOUSE_CNT6 = bins of NOUSE_CNT6",
+     "case": "missing input",
+     "reason": "no raw input traced"
+    },
+    {
+     "transformation": "W_PIF_CNT6 = bins of PIF_CNT6",
+     "case": "missing input",
+     "reason": "no raw input traced"
+    },
+    {
+     "transformation": "W_UTIL_M1 = bins of UTIL_M1",
+     "case": "on break 0.6",
+     "reason": "no row reaches it"
+    },
+    {
+     "transformation": "W_PAYR_M1 = bins of PAYR_M1",
+     "case": "on break 0.04",
+     "reason": "no row reaches it"
+    },
+    {
+     "transformation": "W_PAYR_M1 = bins of PAYR_M1",
+     "case": "missing input",
+     "reason": "no raw input traced"
+    },
+    {
+     "transformation": "W_BAL_GRW3 = bins of BAL_GRW3",
+     "case": "on break 0.3",
+     "reason": "no row reaches it"
+    }
+   ],
+   "isolation": "seatbelt",
+   "duration_s": 0.84
+  }
+ },
+ "runs": {
+  "A": {
+   "status": "PASS",
+   "first_pass_status": "PASS",
+   "final_iteration": 1,
+   "levels": [
+    {
+     "run": "A",
+     "level": "L0",
+     "metric": "woe_per_row",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-A-L0",
+     "details": {
+      "rule": "identical",
+      "n_legacy": 30000,
+      "n_rebuilt": 30000,
+      "n_missing_in_rebuilt": 0,
+      "n_extra_in_rebuilt": 0,
+      "n_duplicate_ids": 0,
+      "columns_compared": [
+       "W_DLQ_CUR",
+       "W_DLQ_MAX5",
+       "W_DLQ_CNT6",
+       "W_REV_CNT6",
+       "W_NOUSE_CNT6",
+       "W_PIF_CNT6",
+       "W_UTIL_M1",
+       "W_PAYR_M1",
+       "W_LIMIT_BAL",
+       "W_PAYAMT_AVG3",
+       "W_AGE",
+       "W_BAL_GRW3"
+      ],
+      "columns_missing_in_rebuilt": [],
+      "mismatch_by_column": {
+       "W_DLQ_CUR": 0,
+       "W_DLQ_MAX5": 0,
+       "W_DLQ_CNT6": 0,
+       "W_REV_CNT6": 0,
+       "W_NOUSE_CNT6": 0,
+       "W_PIF_CNT6": 0,
+       "W_UTIL_M1": 0,
+       "W_PAYR_M1": 0,
+       "W_LIMIT_BAL": 0,
+       "W_PAYAMT_AVG3": 0,
+       "W_AGE": 0,
+       "W_BAL_GRW3": 0
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "A",
+     "level": "L2",
+     "metric": "probabilities",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 2.220446049250313e-16,
+     "tolerance_abs": 1e-06,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-A-L2",
+     "details": {
+      "column": "PD",
+      "rule": "|p_rebuilt - p_legacy| <= 1e-06 on every row",
+      "worst_id": "69",
+      "mean_abs_diff": 5.505850405225961e-17,
+      "n_nan_mismatch": 0,
+      "n_missing_rows": 0,
+      "p_event_final": {
+       "column": "PD_ADJ",
+       "max_abs_diff": 3.3306690738754696e-16
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "A",
+     "level": "L3",
+     "metric": "points",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-A-L3",
+     "details": {
+      "column": "SCORE",
+      "rule": "identical_except_listed_rounding_ties",
+      "tie_eps": 1e-09,
+      "max_tie_share": 0.001,
+      "unrounded_available": [
+       "rebuilt"
+      ],
+      "tie_cap": 30,
+      "n_ties_listed": 0,
+      "tie_ids": [],
+      "tie_ids_truncated": false,
+      "n_non_tie_mismatch": 0,
+      "diff_counts": {
+       "-1": 0,
+       "+1": 0,
+       "other": 0
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "A",
+     "level": "L4",
+     "metric": "decisions",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-A-L4",
+     "details": {
+      "column": "DECISION",
+      "match_rate": 1.0,
+      "min_match_rate": 1.0,
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false,
+      "reversal": {
+       "n_compared": 30000,
+       "n_reversed": 0,
+       "approve_to_decline": 0,
+       "decline_to_approve": 0,
+       "n_unmatched_rows": 0,
+       "share_reversed": 0.0,
+       "positive_label": "APPROVE",
+       "by_split": {}
+      },
+      "override_code_mismatches": 0
+     }
+    }
+   ],
+   "iterations": [
+    {
+     "iteration": 1,
+     "variant": "literal",
+     "status": "PASS",
+     "port_sha256": "0ba4069a04ce1d5ac509e30b865ed84a1d7e0efb88920dc8bc3cda1e70b83471",
+     "port": {
+      "porter_version": "1",
+      "variant": "literal",
+      "mode": "frozen",
+      "response": "BAD_DEV",
+      "event_value": null,
+      "n_rows": 30000,
+      "n_fit": 0,
+      "method": null,
+      "converged": null,
+      "iterations": null
+     },
+     "execution": {
+      "isolation": "seatbelt",
+      "sandboxed": true,
+      "duration_s": 2.656,
+      "notes": [
+       "macOS Seatbelt: network denied, writes only inside the work directory, .env and ~/.ssh unreadable"
+      ]
+     },
+     "levels": [
+      {
+       "run": "A",
+       "level": "L0",
+       "metric": "woe_per_row",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 0.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-A-L0",
+       "details": {
+        "rule": "identical",
+        "n_legacy": 30000,
+        "n_rebuilt": 30000,
+        "n_missing_in_rebuilt": 0,
+        "n_extra_in_rebuilt": 0,
+        "n_duplicate_ids": 0,
+        "columns_compared": [
+         "W_DLQ_CUR",
+         "W_DLQ_MAX5",
+         "W_DLQ_CNT6",
+         "W_REV_CNT6",
+         "W_NOUSE_CNT6",
+         "W_PIF_CNT6",
+         "W_UTIL_M1",
+         "W_PAYR_M1",
+         "W_LIMIT_BAL",
+         "W_PAYAMT_AVG3",
+         "W_AGE",
+         "W_BAL_GRW3"
+        ],
+        "columns_missing_in_rebuilt": [],
+        "mismatch_by_column": {
+         "W_DLQ_CUR": 0,
+         "W_DLQ_MAX5": 0,
+         "W_DLQ_CNT6": 0,
+         "W_REV_CNT6": 0,
+         "W_NOUSE_CNT6": 0,
+         "W_PIF_CNT6": 0,
+         "W_UTIL_M1": 0,
+         "W_PAYR_M1": 0,
+         "W_LIMIT_BAL": 0,
+         "W_PAYAMT_AVG3": 0,
+         "W_AGE": 0,
+         "W_BAL_GRW3": 0
+        },
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false
+       }
+      },
+      {
+       "run": "A",
+       "level": "L2",
+       "metric": "probabilities",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 2.220446049250313e-16,
+       "tolerance_abs": 1e-06,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-A-L2",
+       "details": {
+        "column": "PD",
+        "rule": "|p_rebuilt - p_legacy| <= 1e-06 on every row",
+        "worst_id": "69",
+        "mean_abs_diff": 5.505850405225961e-17,
+        "n_nan_mismatch": 0,
+        "n_missing_rows": 0,
+        "p_event_final": {
+         "column": "PD_ADJ",
+         "max_abs_diff": 3.3306690738754696e-16
+        },
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false
+       }
+      },
+      {
+       "run": "A",
+       "level": "L3",
+       "metric": "points",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 0.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-A-L3",
+       "details": {
+        "column": "SCORE",
+        "rule": "identical_except_listed_rounding_ties",
+        "tie_eps": 1e-09,
+        "max_tie_share": 0.001,
+        "unrounded_available": [
+         "rebuilt"
+        ],
+        "tie_cap": 30,
+        "n_ties_listed": 0,
+        "tie_ids": [],
+        "tie_ids_truncated": false,
+        "n_non_tie_mismatch": 0,
+        "diff_counts": {
+         "-1": 0,
+         "+1": 0,
+         "other": 0
+        },
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false
+       }
+      },
+      {
+       "run": "A",
+       "level": "L4",
+       "metric": "decisions",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 0.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-A-L4",
+       "details": {
+        "column": "DECISION",
+        "match_rate": 1.0,
+        "min_match_rate": 1.0,
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false,
+        "reversal": {
+         "n_compared": 30000,
+         "n_reversed": 0,
+         "approve_to_decline": 0,
+         "decline_to_approve": 0,
+         "n_unmatched_rows": 0,
+         "share_reversed": 0.0,
+         "positive_label": "APPROVE",
+         "by_split": {}
+        },
+        "override_code_mismatches": 0
+       }
+      }
+     ],
+     "diagnosis": null,
+     "decisions_reversed": {
+      "n_compared": 30000,
+      "n_reversed": 0,
+      "approve_to_decline": 0,
+      "decline_to_approve": 0,
+      "n_unmatched_rows": 0,
+      "share_reversed": 0.0,
+      "positive_label": "APPROVE",
+      "by_split": {}
+     },
+     "approval": null,
+     "rebuilt_coefficients": {
+      "Intercept": 1.3454377052620385,
+      "W_DLQ_CUR": 0.6039997303819282,
+      "W_DLQ_MAX5": 0.2081864873061012,
+      "W_DLQ_CNT6": 0.19160213107013244,
+      "W_REV_CNT6": 0.4113689449970913,
+      "W_NOUSE_CNT6": 0.6949229461982835,
+      "W_PIF_CNT6": 0.19702987814393433,
+      "W_UTIL_M1": 0.6741147801756467,
+      "W_PAYR_M1": 0.16508707392572922,
+      "W_LIMIT_BAL": 0.1527566696918067,
+      "W_PAYAMT_AVG3": 0.612504629383035,
+      "W_AGE": 0.4490004985751623,
+      "W_BAL_GRW3": 0.7201745696975665
+     }
+    }
+   ]
+  },
+  "B": {
+   "status": "PASS",
+   "first_pass_status": "FAIL",
+   "final_iteration": 2,
+   "levels": [
+    {
+     "run": "B",
+     "level": "L0",
+     "metric": "woe_per_row",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-B-L0",
+     "details": {
+      "rule": "identical",
+      "n_legacy": 30000,
+      "n_rebuilt": 30000,
+      "n_missing_in_rebuilt": 0,
+      "n_extra_in_rebuilt": 0,
+      "n_duplicate_ids": 0,
+      "columns_compared": [
+       "W_DLQ_CUR",
+       "W_DLQ_MAX5",
+       "W_DLQ_CNT6",
+       "W_REV_CNT6",
+       "W_NOUSE_CNT6",
+       "W_PIF_CNT6",
+       "W_UTIL_M1",
+       "W_PAYR_M1",
+       "W_LIMIT_BAL",
+       "W_PAYAMT_AVG3",
+       "W_AGE",
+       "W_BAL_GRW3"
+      ],
+      "columns_missing_in_rebuilt": [],
+      "mismatch_by_column": {
+       "W_DLQ_CUR": 0,
+       "W_DLQ_MAX5": 0,
+       "W_DLQ_CNT6": 0,
+       "W_REV_CNT6": 0,
+       "W_NOUSE_CNT6": 0,
+       "W_PIF_CNT6": 0,
+       "W_UTIL_M1": 0,
+       "W_PAYR_M1": 0,
+       "W_LIMIT_BAL": 0,
+       "W_PAYAMT_AVG3": 0,
+       "W_AGE": 0,
+       "W_BAL_GRW3": 0
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "B",
+     "level": "L1",
+     "metric": "coefficients",
+     "n_compared": 13,
+     "n_mismatch": 0,
+     "max_abs_diff": 1.454392162258955e-14,
+     "tolerance_abs": 1e-06,
+     "tolerance_rel": 1e-06,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-B-L1",
+     "details": {
+      "rule": "|b_rebuilt - b_legacy| <= atol + rtol * |b_legacy| for every term",
+      "terms": [
+       {
+        "term": "Intercept",
+        "legacy": 1.3454377052620385,
+        "rebuilt": 1.3454377052620377,
+        "abs_diff": 8.881784197001252e-16,
+        "allowed": 2.3454377052620384e-06,
+        "within": true,
+        "se_legacy": 0.020826705605944944,
+        "se_rebuilt": 0.020826705991926132,
+        "se_rel_diff": 1.8532992941208653e-08
+       },
+       {
+        "term": "W_DLQ_CUR",
+        "legacy": 0.6039997303819282,
+        "rebuilt": 0.6039997303819301,
+        "abs_diff": 1.887379141862766e-15,
+        "allowed": 1.603999730381928e-06,
+        "within": true,
+        "se_legacy": 0.03668550342549467,
+        "se_rebuilt": 0.0366855035529013,
+        "se_rel_diff": 3.4729422239737047e-09
+       },
+       {
+        "term": "W_DLQ_MAX5",
+        "legacy": 0.2081864873061012,
+        "rebuilt": 0.20818648730610084,
+        "abs_diff": 3.608224830031759e-16,
+        "allowed": 1.2081864873061011e-06,
+        "within": true,
+        "se_legacy": 0.06538935239694524,
+        "se_rebuilt": 0.06538935266824247,
+        "se_rel_diff": 4.148951239500605e-09
+       },
+       {
+        "term": "W_DLQ_CNT6",
+        "legacy": 0.19160213107013244,
+        "rebuilt": 0.19160213107013485,
+        "abs_diff": 2.4147350785597155e-15,
+        "allowed": 1.1916021310701324e-06,
+        "within": true,
+        "se_legacy": 0.06355201174958082,
+        "se_rebuilt": 0.06355201198642245,
+        "se_rel_diff": 3.7267369375324606e-09
+       },
+       {
+        "term": "W_REV_CNT6",
+        "legacy": 0.4113689449970913,
+        "rebuilt": 0.41136894499709237,
+        "abs_diff": 1.0547118733938987e-15,
+        "allowed": 1.4113689449970913e-06,
+        "within": true,
+        "se_legacy": 0.07137707708420339,
+        "se_rebuilt": 0.07137707807956949,
+        "se_rel_diff": 1.39451787011127e-08
+       },
+       {
+        "term": "W_NOUSE_CNT6",
+        "legacy": 0.6949229461982835,
+        "rebuilt": 0.6949229461982981,
+        "abs_diff": 1.454392162258955e-14,
+        "allowed": 1.6949229461982835e-06,
+        "within": true,
+        "se_legacy": 0.33873313038408487,
+        "se_rebuilt": 0.33873313348400047,
+        "se_rel_diff": 9.151498108480178e-09
+       },
+       {
+        "term": "W_PIF_CNT6",
+        "legacy": 0.19702987814393433,
+        "rebuilt": 0.19702987814393835,
+        "abs_diff": 4.0245584642661925e-15,
+        "allowed": 1.1970298781439343e-06,
+        "within": true,
+        "se_legacy": 0.16251054093383036,
+        "se_rebuilt": 0.162510542121825,
+        "se_rel_diff": 7.310262092993877e-09
+       },
+       {
+        "term": "W_UTIL_M1",
+        "legacy": 0.6741147801756467,
+        "rebuilt": 0.6741147801756413,
+        "abs_diff": 5.440092820663267e-15,
+        "allowed": 1.6741147801756467e-06,
+        "within": true,
+        "se_legacy": 0.0976333999231665,
+        "se_rebuilt": 0.09763340213067968,
+        "se_rel_diff": 2.2610225474824883e-08
+       },
+       {
+        "term": "W_PAYR_M1",
+        "legacy": 0.16508707392572922,
+        "rebuilt": 0.16508707392572752,
+        "abs_diff": 1.6930901125533637e-15,
+        "allowed": 1.1650870739257292e-06,
+        "within": true,
+        "se_legacy": 0.0719441111082519,
+        "se_rebuilt": 0.07194411193589743,
+        "se_rel_diff": 1.1504006689221971e-08
+       },
+       {
+        "term": "W_LIMIT_BAL",
+        "legacy": 0.1527566696918067,
+        "rebuilt": 0.15275666969180493,
+        "abs_diff": 1.7763568394002505e-15,
+        "allowed": 1.1527566696918066e-06,
+        "within": true,
+        "se_legacy": 0.06389319363635536,
+        "se_rebuilt": 0.06389319435570408,
+        "se_rel_diff": 1.1258612671237399e-08
+       },
+       {
+        "term": "W_PAYAMT_AVG3",
+        "legacy": 0.612504629383035,
+        "rebuilt": 0.6125046293830406,
+        "abs_diff": 5.662137425588298e-15,
+        "allowed": 1.6125046293830348e-06,
+        "within": true,
+        "se_legacy": 0.061301052560141525,
+        "se_rebuilt": 0.06130105369151616,
+        "se_rel_diff": 1.845603926225994e-08
+       },
+       {
+        "term": "W_AGE",
+        "legacy": 0.4490004985751623,
+        "rebuilt": 0.449000498575162,
+        "abs_diff": 2.7755575615628914e-16,
+        "allowed": 1.4490004985751622e-06,
+        "within": true,
+        "se_legacy": 0.14835522588409947,
+        "se_rebuilt": 0.14835522773230622,
+        "se_rel_diff": 1.2457982139104051e-08
+       },
+       {
+        "term": "W_BAL_GRW3",
+        "legacy": 0.7201745696975665,
+        "rebuilt": 0.7201745696975662,
+        "abs_diff": 3.3306690738754696e-16,
+        "allowed": 1.7201745696975664e-06,
+        "within": true,
+        "se_legacy": 0.1679055263380585,
+        "se_rebuilt": 0.16790553039741163,
+        "se_rel_diff": 2.417641169975942e-08
+       }
+      ],
+      "missing_in_rebuilt": [],
+      "extra_in_rebuilt": [],
+      "n_sign_flips": 0,
+      "se_max_rel_diff": 2.417641169975942e-08,
+      "se_note": "standard errors are reported for information; parity.yaml sets no SE tolerance"
+     }
+    },
+    {
+     "run": "B",
+     "level": "L2",
+     "metric": "probabilities",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 3.552713678800501e-15,
+     "tolerance_abs": 1e-06,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-B-L2",
+     "details": {
+      "column": "PD",
+      "rule": "|p_rebuilt - p_legacy| <= 1e-06 on every row",
+      "worst_id": "11626",
+      "mean_abs_diff": 5.5513024732611885e-16,
+      "n_nan_mismatch": 0,
+      "n_missing_rows": 0,
+      "p_event_final": {
+       "column": "PD_ADJ",
+       "max_abs_diff": 4.107825191113079e-15
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "B",
+     "level": "L3",
+     "metric": "points",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-B-L3",
+     "details": {
+      "column": "SCORE",
+      "rule": "identical_except_listed_rounding_ties",
+      "tie_eps": 1e-06,
+      "max_tie_share": 0.001,
+      "unrounded_available": [
+       "rebuilt"
+      ],
+      "tie_cap": 30,
+      "n_ties_listed": 0,
+      "tie_ids": [],
+      "tie_ids_truncated": false,
+      "n_non_tie_mismatch": 0,
+      "diff_counts": {
+       "-1": 0,
+       "+1": 0,
+       "other": 0
+      },
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false
+     }
+    },
+    {
+     "run": "B",
+     "level": "L4",
+     "metric": "decisions",
+     "n_compared": 30000,
+     "n_mismatch": 0,
+     "max_abs_diff": 0.0,
+     "tolerance_abs": 0.0,
+     "tolerance_rel": null,
+     "passed": true,
+     "evidence_id": "E-R-M1-PACK-PAR-B-L4",
+     "details": {
+      "column": "DECISION",
+      "match_rate": 1.0,
+      "min_match_rate": 1.0,
+      "mismatch_ids": [],
+      "mismatch_ids_truncated": false,
+      "reversal": {
+       "n_compared": 30000,
+       "n_reversed": 0,
+       "approve_to_decline": 0,
+       "decline_to_approve": 0,
+       "n_unmatched_rows": 0,
+       "share_reversed": 0.0,
+       "positive_label": "APPROVE",
+       "by_split": {}
+      },
+      "override_code_mismatches": 0
+     }
+    }
+   ],
+   "iterations": [
+    {
+     "iteration": 1,
+     "variant": "literal",
+     "status": "FAIL",
+     "port_sha256": "0ba4069a04ce1d5ac509e30b865ed84a1d7e0efb88920dc8bc3cda1e70b83471",
+     "port": {
+      "porter_version": "1",
+      "variant": "literal",
+      "mode": "fit",
+      "response": "BAD_DEV",
+      "event_value": 1.0,
+      "n_rows": 30000,
+      "n_fit": 18000,
+      "method": "newton",
+      "converged": true,
+      "iterations": 7
+     },
+     "execution": {
+      "isolation": "seatbelt",
+      "sandboxed": true,
+      "duration_s": 2.682,
+      "notes": [
+       "macOS Seatbelt: network denied, writes only inside the work directory, .env and ~/.ssh unreadable"
+      ]
+     },
+     "levels": [
+      {
+       "run": "B",
+       "level": "L0",
+       "metric": "woe_per_row",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 0.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT1-L0",
+       "details": {
+        "rule": "identical",
+        "n_legacy": 30000,
+        "n_rebuilt": 30000,
+        "n_missing_in_rebuilt": 0,
+        "n_extra_in_rebuilt": 0,
+        "n_duplicate_ids": 0,
+        "columns_compared": [
+         "W_DLQ_CUR",
+         "W_DLQ_MAX5",
+         "W_DLQ_CNT6",
+         "W_REV_CNT6",
+         "W_NOUSE_CNT6",
+         "W_PIF_CNT6",
+         "W_UTIL_M1",
+         "W_PAYR_M1",
+         "W_LIMIT_BAL",
+         "W_PAYAMT_AVG3",
+         "W_AGE",
+         "W_BAL_GRW3"
+        ],
+        "columns_missing_in_rebuilt": [],
+        "mismatch_by_column": {
+         "W_DLQ_CUR": 0,
+         "W_DLQ_MAX5": 0,
+         "W_DLQ_CNT6": 0,
+         "W_REV_CNT6": 0,
+         "W_NOUSE_CNT6": 0,
+         "W_PIF_CNT6": 0,
+         "W_UTIL_M1": 0,
+         "W_PAYR_M1": 0,
+         "W_LIMIT_BAL": 0,
+         "W_PAYAMT_AVG3": 0,
+         "W_AGE": 0,
+         "W_BAL_GRW3": 0
+        },
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false
+       }
+      },
+      {
+       "run": "B",
+       "level": "L1",
+       "metric": "coefficients",
+       "n_compared": 13,
+       "n_mismatch": 13,
+       "max_abs_diff": 2.690875410524076,
+       "tolerance_abs": 1e-06,
+       "tolerance_rel": 1e-06,
+       "passed": false,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT1-L1",
+       "details": {
+        "rule": "|b_rebuilt - b_legacy| <= atol + rtol * |b_legacy| for every term",
+        "terms": [
+         {
+          "term": "Intercept",
+          "legacy": 1.3454377052620385,
+          "rebuilt": -1.3454377052620377,
+          "abs_diff": 2.690875410524076,
+          "allowed": 2.3454377052620384e-06,
+          "within": false,
+          "se_legacy": 0.020826705605944944,
+          "se_rebuilt": 0.02082670599192613,
+          "se_rel_diff": 1.8532992774622204e-08
+         },
+         {
+          "term": "W_DLQ_CUR",
+          "legacy": 0.6039997303819282,
+          "rebuilt": -0.6039997303819302,
+          "abs_diff": 1.2079994607638584,
+          "allowed": 1.603999730381928e-06,
+          "within": false,
+          "se_legacy": 0.03668550342549467,
+          "se_rebuilt": 0.036685503552901344,
+          "se_rel_diff": 3.472943358846053e-09
+         },
+         {
+          "term": "W_DLQ_MAX5",
+          "legacy": 0.2081864873061012,
+          "rebuilt": -0.20818648730610118,
+          "abs_diff": 0.41637297461220235,
+          "allowed": 1.2081864873061011e-06,
+          "within": false,
+          "se_legacy": 0.06538935239694524,
+          "se_rebuilt": 0.06538935266824258,
+          "se_rel_diff": 4.148952937365753e-09
+         },
+         {
+          "term": "W_DLQ_CNT6",
+          "legacy": 0.19160213107013244,
+          "rebuilt": -0.19160213107013463,
+          "abs_diff": 0.38320426214026704,
+          "allowed": 1.1916021310701324e-06,
+          "within": false,
+          "se_legacy": 0.06355201174958082,
+          "se_rebuilt": 0.06355201198642252,
+          "se_rel_diff": 3.726738029377347e-09
+         },
+         {
+          "term": "W_REV_CNT6",
+          "legacy": 0.4113689449970913,
+          "rebuilt": -0.41136894499709226,
+          "abs_diff": 0.8227378899941835,
+          "allowed": 1.4113689449970913e-06,
+          "within": false,
+          "se_legacy": 0.07137707708420339,
+          "se_rebuilt": 0.07137707807956953,
+          "se_rel_diff": 1.3945179284400291e-08
+         },
+         {
+          "term": "W_NOUSE_CNT6",
+          "legacy": 0.6949229461982835,
+          "rebuilt": -0.6949229461982973,
+          "abs_diff": 1.3898458923965809,
+          "allowed": 1.6949229461982835e-06,
+          "within": false,
+          "se_legacy": 0.33873313038408487,
+          "se_rebuilt": 0.3387331334840008,
+          "se_rel_diff": 9.151499091752489e-09
+         },
+         {
+          "term": "W_PIF_CNT6",
+          "legacy": 0.19702987814393433,
+          "rebuilt": -0.19702987814393827,
+          "abs_diff": 0.3940597562878726,
+          "allowed": 1.1970298781439343e-06,
+          "within": false,
+          "se_legacy": 0.16251054093383036,
+          "se_rebuilt": 0.16251054212182509,
+          "se_rel_diff": 7.3102626053712675e-09
+         },
+         {
+          "term": "W_UTIL_M1",
+          "legacy": 0.6741147801756467,
+          "rebuilt": -0.6741147801756412,
+          "abs_diff": 1.348229560351288,
+          "allowed": 1.6741147801756467e-06,
+          "within": false,
+          "se_legacy": 0.0976333999231665,
+          "se_rebuilt": 0.0976334021306797,
+          "se_rel_diff": 2.261022561696669e-08
+         },
+         {
+          "term": "W_PAYR_M1",
+          "legacy": 0.16508707392572922,
+          "rebuilt": -0.16508707392572747,
+          "abs_diff": 0.3301741478514567,
+          "allowed": 1.1650870739257292e-06,
+          "within": false,
+          "se_legacy": 0.0719441111082519,
+          "se_rebuilt": 0.07194411193589749,
+          "se_rel_diff": 1.1504007460809115e-08
+         },
+         {
+          "term": "W_LIMIT_BAL",
+          "legacy": 0.1527566696918067,
+          "rebuilt": -0.15275666969180499,
+          "abs_diff": 0.3055133393836117,
+          "allowed": 1.1527566696918066e-06,
+          "within": false,
+          "se_legacy": 0.06389319363635536,
+          "se_rebuilt": 0.06389319435570409,
+          "se_rel_diff": 1.1258612888440312e-08
+         },
+         {
+          "term": "W_PAYAMT_AVG3",
+          "legacy": 0.612504629383035,
+          "rebuilt": -0.6125046293830405,
+          "abs_diff": 1.2250092587660755,
+          "allowed": 1.6125046293830348e-06,
+          "within": false,
+          "se_legacy": 0.061301052560141525,
+          "se_rebuilt": 0.06130105369151619,
+          "se_rel_diff": 1.8456039828228514e-08
+         },
+         {
+          "term": "W_AGE",
+          "legacy": 0.4490004985751623,
+          "rebuilt": -0.4490004985751619,
+          "abs_diff": 0.8980009971503242,
+          "allowed": 1.4490004985751622e-06,
+          "within": false,
+          "se_legacy": 0.14835522588409947,
+          "se_rebuilt": 0.14835522773230622,
+          "se_rel_diff": 1.2457982139104051e-08
+         },
+         {
+          "term": "W_BAL_GRW3",
+          "legacy": 0.7201745696975665,
+          "rebuilt": -0.7201745696975661,
+          "abs_diff": 1.4403491393951326,
+          "allowed": 1.7201745696975664e-06,
+          "within": false,
+          "se_legacy": 0.1679055263380585,
+          "se_rebuilt": 0.16790553039741166,
+          "se_rel_diff": 2.4176411865064138e-08
+         }
+        ],
+        "missing_in_rebuilt": [],
+        "extra_in_rebuilt": [],
+        "n_sign_flips": 13,
+        "se_max_rel_diff": 2.4176411865064138e-08,
+        "se_note": "standard errors are reported for information; parity.yaml sets no SE tolerance"
+       }
+      },
+      {
+       "run": "B",
+       "level": "L2",
+       "metric": "probabilities",
+       "n_compared": 30000,
+       "n_mismatch": 30000,
+       "max_abs_diff": 0.9345927202474167,
+       "tolerance_abs": 1e-06,
+       "tolerance_rel": null,
+       "passed": false,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT1-L2",
+       "details": {
+        "column": "PD",
+        "rule": "|p_rebuilt - p_legacy| <= 1e-06 on every row",
+        "worst_id": "6545",
+        "mean_abs_diff": 0.6348827648018622,
+        "n_nan_mismatch": 0,
+        "n_missing_rows": 0,
+        "p_event_final": {
+         "column": "PD_ADJ",
+         "max_abs_diff": 0.9622908141422646
+        },
+        "mismatch_ids": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10",
+         "11",
+         "12",
+         "13",
+         "14",
+         "15",
+         "16",
+         "17",
+         "18",
+         "19",
+         "20",
+         "21",
+         "22",
+         "23",
+         "24",
+         "25",
+         "26",
+         "27",
+         "28",
+         "29",
+         "30",
+         "31",
+         "32",
+         "33",
+         "34",
+         "35",
+         "36",
+         "37",
+         "38",
+         "39",
+         "40",
+         "41",
+         "42",
+         "43",
+         "44",
+         "45",
+         "46",
+         "47",
+         "48",
+         "49",
+         "50",
+         "51",
+         "52",
+         "53",
+         "54",
+         "55",
+         "56",
+         "57",
+         "58",
+         "59",
+         "60",
+         "61",
+         "62",
+         "63",
+         "64",
+         "65",
+         "66",
+         "67",
+         "68",
+         "69",
+         "70",
+         "71",
+         "72",
+         "73",
+         "74",
+         "75",
+         "76",
+         "77",
+         "78",
+         "79",
+         "80",
+         "81",
+         "82",
+         "83",
+         "84",
+         "85",
+         "86",
+         "87",
+         "88",
+         "89",
+         "90",
+         "91",
+         "92",
+         "93",
+         "94",
+         "95",
+         "96",
+         "97",
+         "98",
+         "99",
+         "100"
+        ],
+        "mismatch_ids_truncated": true
+       }
+      },
+      {
+       "run": "B",
+       "level": "L3",
+       "metric": "points",
+       "n_compared": 30000,
+       "n_mismatch": 29983,
+       "max_abs_diff": 360.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": false,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT1-L3",
+       "details": {
+        "column": "SCORE",
+        "rule": "identical_except_listed_rounding_ties",
+        "tie_eps": 1e-06,
+        "max_tie_share": 0.001,
+        "unrounded_available": [
+         "rebuilt"
+        ],
+        "tie_cap": 30,
+        "n_ties_listed": 0,
+        "tie_ids": [],
+        "tie_ids_truncated": false,
+        "n_non_tie_mismatch": 29983,
+        "diff_counts": {
+         "-1": 59,
+         "+1": 94,
+         "other": 29830
+        },
+        "mismatch_ids": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10",
+         "11",
+         "12",
+         "13",
+         "14",
+         "15",
+         "16",
+         "17",
+         "18",
+         "19",
+         "20",
+         "21",
+         "22",
+         "23",
+         "24",
+         "25",
+         "26",
+         "27",
+         "28",
+         "29",
+         "30",
+         "31",
+         "32",
+         "33",
+         "34",
+         "35",
+         "36",
+         "37",
+         "38",
+         "39",
+         "40",
+         "41",
+         "42",
+         "43",
+         "44",
+         "45",
+         "46",
+         "47",
+         "48",
+         "49",
+         "50",
+         "51",
+         "52",
+         "53",
+         "54",
+         "55",
+         "56",
+         "57",
+         "58",
+         "59",
+         "60",
+         "61",
+         "62",
+         "63",
+         "64",
+         "65",
+         "66",
+         "67",
+         "68",
+         "69",
+         "70",
+         "71",
+         "72",
+         "73",
+         "74",
+         "75",
+         "76",
+         "77",
+         "78",
+         "79",
+         "80",
+         "81",
+         "82",
+         "83",
+         "84",
+         "85",
+         "86",
+         "87",
+         "88",
+         "89",
+         "90",
+         "91",
+         "92",
+         "93",
+         "94",
+         "95",
+         "96",
+         "97",
+         "98",
+         "99",
+         "100"
+        ],
+        "mismatch_ids_truncated": true
+       }
+      },
+      {
+       "run": "B",
+       "level": "L4",
+       "metric": "decisions",
+       "n_compared": 30000,
+       "n_mismatch": 19831,
+       "max_abs_diff": 0.6610333333333334,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": false,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT1-L4",
+       "details": {
+        "column": "DECISION",
+        "match_rate": 0.33896666666666664,
+        "min_match_rate": 1.0,
+        "mismatch_ids": [
+         "3",
+         "4",
+         "5",
+         "7",
+         "8",
+         "9",
+         "10",
+         "11",
+         "12",
+         "13",
+         "15",
+         "18",
+         "21",
+         "22",
+         "24",
+         "25",
+         "26",
+         "28",
+         "29",
+         "30",
+         "31",
+         "33",
+         "34",
+         "35",
+         "36",
+         "37",
+         "38",
+         "40",
+         "41",
+         "42",
+         "43",
+         "44",
+         "46",
+         "48",
+         "49",
+         "50",
+         "52",
+         "53",
+         "56",
+         "57",
+         "58",
+         "61",
+         "65",
+         "71",
+         "73",
+         "75",
+         "77",
+         "78",
+         "79",
+         "81",
+         "82",
+         "83",
+         "84",
+         "85",
+         "86",
+         "88",
+         "89",
+         "92",
+         "93",
+         "94",
+         "95",
+         "96",
+         "97",
+         "98",
+         "99",
+         "100",
+         "101",
+         "102",
+         "104",
+         "106",
+         "107",
+         "108",
+         "111",
+         "114",
+         "115",
+         "117",
+         "119",
+         "120",
+         "125",
+         "127",
+         "128",
+         "129",
+         "131",
+         "133",
+         "134",
+         "135",
+         "137",
+         "138",
+         "139",
+         "142",
+         "144",
+         "145",
+         "147",
+         "151",
+         "152",
+         "154",
+         "155",
+         "156",
+         "157",
+         "158"
+        ],
+        "mismatch_ids_truncated": true,
+        "reversal": {
+         "n_compared": 30000,
+         "n_reversed": 19831,
+         "approve_to_decline": 19638,
+         "decline_to_approve": 193,
+         "n_unmatched_rows": 0,
+         "share_reversed": 0.6610333333333334,
+         "positive_label": "APPROVE",
+         "by_split": {
+          "DEV": 12512,
+          "HOLDOUT": 4146,
+          "OOT": 3173
+         }
+        },
+        "override_code_mismatches": 1381
+       }
+      }
+     ],
+     "diagnosis": {
+      "run": "B",
+      "failed_levels": [
+       "L1",
+       "L2",
+       "L3",
+       "L4"
+      ],
+      "matches": [
+       {
+        "gotcha_id": "G1",
+        "confidence": 1.0,
+        "signature": {
+         "catalogue_signature": "Every coefficient has the opposite sign; p_py ≈ 1 − p_legacy (correlation ≈ −1); intercept flipped",
+         "n_terms": 13,
+         "n_slopes": 12,
+         "slopes_flipped": 12,
+         "intercept_flipped": true,
+         "max_rel_magnitude_diff": 2.0003523194284838e-14,
+         "corr_p_vs_legacy": -0.9999999999999992,
+         "corr_p_vs_one_minus_legacy": 0.9999999999999991,
+         "max_abs_diff_vs_legacy": 0.9345927202474167,
+         "max_abs_diff_vs_one_minus_legacy": 3.7192471324942744e-15,
+         "rebuilt_event_value": "1"
+        },
+        "explanation": "The old SAS model was predicting the chance of *not* defaulting. Python predicts the chance of defaulting. Same model, opposite question.",
+        "fix_hint": "Model P(Y=1) in Python and compare against 1 − p_legacy, **or** refit SAS with `EVENT='1'`. Document which convention the bank's score uses. For a faithful rebuild, fit the response level the legacy PROC LOGISTIC modelled (the lowest ordered value unless DESCENDING or EVENT= is set), so the coefficients keep their legacy sign and the legacy scoring formula keeps its meaning."
+       }
+      ],
+      "unexplained_levels": [],
+      "escalate": false,
+      "escalation_reason": null,
+      "checked": [
+       "G4",
+       "G1",
+       "G5",
+       "G7",
+       "G9"
+      ],
+      "not_implemented": [
+       "G2",
+       "G6",
+       "G3",
+       "G8",
+       "G10",
+       "G12"
+      ],
+      "signature_summary": {
+       "run": "B",
+       "row_counts": {
+        "legacy": 30000,
+        "rebuilt": 30000,
+        "missing_in_rebuilt": 0,
+        "extra_in_rebuilt": 0
+       },
+       "levels": {
+        "L0": {
+         "passed": true,
+         "n_mismatch": 0,
+         "max_abs_diff": 0.0
+        },
+        "L1": {
+         "passed": false,
+         "n_mismatch": 13,
+         "max_abs_diff": 2.690875410524076
+        },
+        "L2": {
+         "passed": false,
+         "n_mismatch": 30000,
+         "max_abs_diff": 0.9345927202474167
+        },
+        "L3": {
+         "passed": false,
+         "n_mismatch": 29983,
+         "max_abs_diff": 360.0
+        },
+        "L4": {
+         "passed": false,
+         "n_mismatch": 19831,
+         "max_abs_diff": 0.6610333333333334
+        }
+       },
+       "coefficients": {
+        "n_terms": 13,
+        "n_sign_flips": 13,
+        "intercept_flipped": true
+       },
+       "probabilities": {
+        "corr_vs_legacy": -0.9999999999999992,
+        "corr_vs_one_minus_legacy": 0.9999999999999991,
+        "max_abs_diff": 0.9345927202474167,
+        "max_abs_diff_vs_one_minus_legacy": 3.7192471324942744e-15
+       },
+       "scores": {
+        "n_mismatch": 29983,
+        "median_diff_when_different": -170.0,
+        "constant_offset": false,
+        "all_diffs_plus_minus_one": false
+       },
+       "decisions": {
+        "n_mismatch": 19831
+       }
+      }
+     },
+     "decisions_reversed": {
+      "n_compared": 30000,
+      "n_reversed": 19831,
+      "approve_to_decline": 19638,
+      "decline_to_approve": 193,
+      "n_unmatched_rows": 0,
+      "share_reversed": 0.6610333333333334,
+      "positive_label": "APPROVE",
+      "by_split": {
+       "DEV": 12512,
+       "HOLDOUT": 4146,
+       "OOT": 3173
+      }
+     },
+     "approval": null,
+     "rebuilt_coefficients": {
+      "Intercept": -1.3454377052620377,
+      "W_DLQ_CUR": -0.6039997303819302,
+      "W_DLQ_MAX5": -0.20818648730610118,
+      "W_DLQ_CNT6": -0.19160213107013463,
+      "W_REV_CNT6": -0.41136894499709226,
+      "W_NOUSE_CNT6": -0.6949229461982973,
+      "W_PIF_CNT6": -0.19702987814393827,
+      "W_UTIL_M1": -0.6741147801756412,
+      "W_PAYR_M1": -0.16508707392572747,
+      "W_LIMIT_BAL": -0.15275666969180499,
+      "W_PAYAMT_AVG3": -0.6125046293830405,
+      "W_AGE": -0.4490004985751619,
+      "W_BAL_GRW3": -0.7201745696975661
+     }
+    },
+    {
+     "iteration": 2,
+     "variant": "corrected",
+     "status": "PASS",
+     "port_sha256": "be82ffc22ea2c1aea2bcc5427fea3fe3792526326d49301f742d2ccd0a44fa78",
+     "port": {
+      "porter_version": "1",
+      "variant": "corrected",
+      "mode": "fit",
+      "response": "BAD_DEV",
+      "event_value": 0.0,
+      "n_rows": 30000,
+      "n_fit": 18000,
+      "method": "newton",
+      "converged": true,
+      "iterations": 7
+     },
+     "execution": {
+      "isolation": "seatbelt",
+      "sandboxed": true,
+      "duration_s": 2.734,
+      "notes": [
+       "macOS Seatbelt: network denied, writes only inside the work directory, .env and ~/.ssh unreadable"
+      ]
+     },
+     "levels": [
+      {
+       "run": "B",
+       "level": "L0",
+       "metric": "woe_per_row",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 0.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT2-L0",
+       "details": {
+        "rule": "identical",
+        "n_legacy": 30000,
+        "n_rebuilt": 30000,
+        "n_missing_in_rebuilt": 0,
+        "n_extra_in_rebuilt": 0,
+        "n_duplicate_ids": 0,
+        "columns_compared": [
+         "W_DLQ_CUR",
+         "W_DLQ_MAX5",
+         "W_DLQ_CNT6",
+         "W_REV_CNT6",
+         "W_NOUSE_CNT6",
+         "W_PIF_CNT6",
+         "W_UTIL_M1",
+         "W_PAYR_M1",
+         "W_LIMIT_BAL",
+         "W_PAYAMT_AVG3",
+         "W_AGE",
+         "W_BAL_GRW3"
+        ],
+        "columns_missing_in_rebuilt": [],
+        "mismatch_by_column": {
+         "W_DLQ_CUR": 0,
+         "W_DLQ_MAX5": 0,
+         "W_DLQ_CNT6": 0,
+         "W_REV_CNT6": 0,
+         "W_NOUSE_CNT6": 0,
+         "W_PIF_CNT6": 0,
+         "W_UTIL_M1": 0,
+         "W_PAYR_M1": 0,
+         "W_LIMIT_BAL": 0,
+         "W_PAYAMT_AVG3": 0,
+         "W_AGE": 0,
+         "W_BAL_GRW3": 0
+        },
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false
+       }
+      },
+      {
+       "run": "B",
+       "level": "L1",
+       "metric": "coefficients",
+       "n_compared": 13,
+       "n_mismatch": 0,
+       "max_abs_diff": 1.454392162258955e-14,
+       "tolerance_abs": 1e-06,
+       "tolerance_rel": 1e-06,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT2-L1",
+       "details": {
+        "rule": "|b_rebuilt - b_legacy| <= atol + rtol * |b_legacy| for every term",
+        "terms": [
+         {
+          "term": "Intercept",
+          "legacy": 1.3454377052620385,
+          "rebuilt": 1.3454377052620377,
+          "abs_diff": 8.881784197001252e-16,
+          "allowed": 2.3454377052620384e-06,
+          "within": true,
+          "se_legacy": 0.020826705605944944,
+          "se_rebuilt": 0.020826705991926132,
+          "se_rel_diff": 1.8532992941208653e-08
+         },
+         {
+          "term": "W_DLQ_CUR",
+          "legacy": 0.6039997303819282,
+          "rebuilt": 0.6039997303819301,
+          "abs_diff": 1.887379141862766e-15,
+          "allowed": 1.603999730381928e-06,
+          "within": true,
+          "se_legacy": 0.03668550342549467,
+          "se_rebuilt": 0.0366855035529013,
+          "se_rel_diff": 3.4729422239737047e-09
+         },
+         {
+          "term": "W_DLQ_MAX5",
+          "legacy": 0.2081864873061012,
+          "rebuilt": 0.20818648730610084,
+          "abs_diff": 3.608224830031759e-16,
+          "allowed": 1.2081864873061011e-06,
+          "within": true,
+          "se_legacy": 0.06538935239694524,
+          "se_rebuilt": 0.06538935266824247,
+          "se_rel_diff": 4.148951239500605e-09
+         },
+         {
+          "term": "W_DLQ_CNT6",
+          "legacy": 0.19160213107013244,
+          "rebuilt": 0.19160213107013485,
+          "abs_diff": 2.4147350785597155e-15,
+          "allowed": 1.1916021310701324e-06,
+          "within": true,
+          "se_legacy": 0.06355201174958082,
+          "se_rebuilt": 0.06355201198642245,
+          "se_rel_diff": 3.7267369375324606e-09
+         },
+         {
+          "term": "W_REV_CNT6",
+          "legacy": 0.4113689449970913,
+          "rebuilt": 0.41136894499709237,
+          "abs_diff": 1.0547118733938987e-15,
+          "allowed": 1.4113689449970913e-06,
+          "within": true,
+          "se_legacy": 0.07137707708420339,
+          "se_rebuilt": 0.07137707807956949,
+          "se_rel_diff": 1.39451787011127e-08
+         },
+         {
+          "term": "W_NOUSE_CNT6",
+          "legacy": 0.6949229461982835,
+          "rebuilt": 0.6949229461982981,
+          "abs_diff": 1.454392162258955e-14,
+          "allowed": 1.6949229461982835e-06,
+          "within": true,
+          "se_legacy": 0.33873313038408487,
+          "se_rebuilt": 0.33873313348400047,
+          "se_rel_diff": 9.151498108480178e-09
+         },
+         {
+          "term": "W_PIF_CNT6",
+          "legacy": 0.19702987814393433,
+          "rebuilt": 0.19702987814393835,
+          "abs_diff": 4.0245584642661925e-15,
+          "allowed": 1.1970298781439343e-06,
+          "within": true,
+          "se_legacy": 0.16251054093383036,
+          "se_rebuilt": 0.162510542121825,
+          "se_rel_diff": 7.310262092993877e-09
+         },
+         {
+          "term": "W_UTIL_M1",
+          "legacy": 0.6741147801756467,
+          "rebuilt": 0.6741147801756413,
+          "abs_diff": 5.440092820663267e-15,
+          "allowed": 1.6741147801756467e-06,
+          "within": true,
+          "se_legacy": 0.0976333999231665,
+          "se_rebuilt": 0.09763340213067968,
+          "se_rel_diff": 2.2610225474824883e-08
+         },
+         {
+          "term": "W_PAYR_M1",
+          "legacy": 0.16508707392572922,
+          "rebuilt": 0.16508707392572752,
+          "abs_diff": 1.6930901125533637e-15,
+          "allowed": 1.1650870739257292e-06,
+          "within": true,
+          "se_legacy": 0.0719441111082519,
+          "se_rebuilt": 0.07194411193589743,
+          "se_rel_diff": 1.1504006689221971e-08
+         },
+         {
+          "term": "W_LIMIT_BAL",
+          "legacy": 0.1527566696918067,
+          "rebuilt": 0.15275666969180493,
+          "abs_diff": 1.7763568394002505e-15,
+          "allowed": 1.1527566696918066e-06,
+          "within": true,
+          "se_legacy": 0.06389319363635536,
+          "se_rebuilt": 0.06389319435570408,
+          "se_rel_diff": 1.1258612671237399e-08
+         },
+         {
+          "term": "W_PAYAMT_AVG3",
+          "legacy": 0.612504629383035,
+          "rebuilt": 0.6125046293830406,
+          "abs_diff": 5.662137425588298e-15,
+          "allowed": 1.6125046293830348e-06,
+          "within": true,
+          "se_legacy": 0.061301052560141525,
+          "se_rebuilt": 0.06130105369151616,
+          "se_rel_diff": 1.845603926225994e-08
+         },
+         {
+          "term": "W_AGE",
+          "legacy": 0.4490004985751623,
+          "rebuilt": 0.449000498575162,
+          "abs_diff": 2.7755575615628914e-16,
+          "allowed": 1.4490004985751622e-06,
+          "within": true,
+          "se_legacy": 0.14835522588409947,
+          "se_rebuilt": 0.14835522773230622,
+          "se_rel_diff": 1.2457982139104051e-08
+         },
+         {
+          "term": "W_BAL_GRW3",
+          "legacy": 0.7201745696975665,
+          "rebuilt": 0.7201745696975662,
+          "abs_diff": 3.3306690738754696e-16,
+          "allowed": 1.7201745696975664e-06,
+          "within": true,
+          "se_legacy": 0.1679055263380585,
+          "se_rebuilt": 0.16790553039741163,
+          "se_rel_diff": 2.417641169975942e-08
+         }
+        ],
+        "missing_in_rebuilt": [],
+        "extra_in_rebuilt": [],
+        "n_sign_flips": 0,
+        "se_max_rel_diff": 2.417641169975942e-08,
+        "se_note": "standard errors are reported for information; parity.yaml sets no SE tolerance"
+       }
+      },
+      {
+       "run": "B",
+       "level": "L2",
+       "metric": "probabilities",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 3.552713678800501e-15,
+       "tolerance_abs": 1e-06,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT2-L2",
+       "details": {
+        "column": "PD",
+        "rule": "|p_rebuilt - p_legacy| <= 1e-06 on every row",
+        "worst_id": "11626",
+        "mean_abs_diff": 5.5513024732611885e-16,
+        "n_nan_mismatch": 0,
+        "n_missing_rows": 0,
+        "p_event_final": {
+         "column": "PD_ADJ",
+         "max_abs_diff": 4.107825191113079e-15
+        },
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false
+       }
+      },
+      {
+       "run": "B",
+       "level": "L3",
+       "metric": "points",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 0.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT2-L3",
+       "details": {
+        "column": "SCORE",
+        "rule": "identical_except_listed_rounding_ties",
+        "tie_eps": 1e-06,
+        "max_tie_share": 0.001,
+        "unrounded_available": [
+         "rebuilt"
+        ],
+        "tie_cap": 30,
+        "n_ties_listed": 0,
+        "tie_ids": [],
+        "tie_ids_truncated": false,
+        "n_non_tie_mismatch": 0,
+        "diff_counts": {
+         "-1": 0,
+         "+1": 0,
+         "other": 0
+        },
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false
+       }
+      },
+      {
+       "run": "B",
+       "level": "L4",
+       "metric": "decisions",
+       "n_compared": 30000,
+       "n_mismatch": 0,
+       "max_abs_diff": 0.0,
+       "tolerance_abs": 0.0,
+       "tolerance_rel": null,
+       "passed": true,
+       "evidence_id": "E-R-M1-PACK-PAR-B-IT2-L4",
+       "details": {
+        "column": "DECISION",
+        "match_rate": 1.0,
+        "min_match_rate": 1.0,
+        "mismatch_ids": [],
+        "mismatch_ids_truncated": false,
+        "reversal": {
+         "n_compared": 30000,
+         "n_reversed": 0,
+         "approve_to_decline": 0,
+         "decline_to_approve": 0,
+         "n_unmatched_rows": 0,
+         "share_reversed": 0.0,
+         "positive_label": "APPROVE",
+         "by_split": {}
+        },
+        "override_code_mismatches": 0
+       }
+      }
+     ],
+     "diagnosis": null,
+     "decisions_reversed": {
+      "n_compared": 30000,
+      "n_reversed": 0,
+      "approve_to_decline": 0,
+      "decline_to_approve": 0,
+      "n_unmatched_rows": 0,
+      "share_reversed": 0.0,
+      "positive_label": "APPROVE",
+      "by_split": {}
+     },
+     "approval": {
+      "gate": "G3",
+      "role": "model_developer",
+      "reviewer": "Demo Developer",
+      "decision": "approve",
+      "comment": "Detector diagnosis agreed. Approve the corrected event ordering; Run A stays the production candidate.",
+      "edits": {},
+      "seconds_spent": null,
+      "scripted": true
+     },
+     "rebuilt_coefficients": {
+      "Intercept": 1.3454377052620377,
+      "W_DLQ_CUR": 0.6039997303819301,
+      "W_DLQ_MAX5": 0.20818648730610084,
+      "W_DLQ_CNT6": 0.19160213107013485,
+      "W_REV_CNT6": 0.41136894499709237,
+      "W_NOUSE_CNT6": 0.6949229461982981,
+      "W_PIF_CNT6": 0.19702987814393835,
+      "W_UTIL_M1": 0.6741147801756413,
+      "W_PAYR_M1": 0.16508707392572752,
+      "W_LIMIT_BAL": 0.15275666969180493,
+      "W_PAYAMT_AVG3": 0.6125046293830406,
+      "W_AGE": 0.449000498575162,
+      "W_BAL_GRW3": 0.7201745696975662
+     }
+    }
+   ]
+  }
+ },
+ "metrics": {
+  "parity.max_abs_beta_diff": 1.454392162258955e-14,
+  "parity.max_abs_pd_diff": 3.552713678800501e-15,
+  "parity.points_mismatch_rate": 0.0,
+  "parity.decision_agreement": 1.0
+ },
+ "kpis": {
+  "run_b_first_pass": "FAIL",
+  "run_b_iterations": 2
+ },
+ "evidence": [
+  {
+   "id": "E-R-M1-PACK-PAR-A-STATUS",
+   "slug": "A-STATUS",
+   "ref": "PAR-A-STATUS",
+   "title": "Run A parity status (final iteration)",
+   "value": "PASS",
+   "display": "PASS",
+   "unit": null
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-A-L0",
+   "slug": "A-L0",
+   "ref": "PAR-A-L0",
+   "title": "Run A L0 woe_per_row: pass",
+   "value": 0.0,
+   "display": "0",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-A-L2",
+   "slug": "A-L2",
+   "ref": "PAR-A-L2",
+   "title": "Run A L2 probabilities: pass",
+   "value": 2.220446049250313e-16,
+   "display": "2.22e-16",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-A-L3",
+   "slug": "A-L3",
+   "ref": "PAR-A-L3",
+   "title": "Run A L3 points: pass",
+   "value": 0.0,
+   "display": "0",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-A-L4",
+   "slug": "A-L4",
+   "ref": "PAR-A-L4",
+   "title": "Run A L4 decisions: pass",
+   "value": 1.0,
+   "display": "1",
+   "unit": "match rate"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-IT1-STATUS",
+   "slug": "B-IT1-STATUS",
+   "ref": "PAR-B-IT1-STATUS",
+   "title": "Run B iteration 1 (literal) parity status",
+   "value": "FAIL",
+   "display": "FAIL",
+   "unit": null
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-IT1-REVERSED",
+   "slug": "B-IT1-REVERSED",
+   "ref": "PAR-B-IT1-REVERSED",
+   "title": "Decisions Run B iteration 1 (literal) would reverse against the legacy model",
+   "value": 19831,
+   "display": "19,831",
+   "unit": "decisions"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-IT1-DIAGNOSIS",
+   "slug": "B-IT1-DIAGNOSIS",
+   "ref": "PAR-B-IT1-DIAGNOSIS",
+   "title": "Deterministic diagnosis of Run B iteration 1",
+   "value": "G1",
+   "display": "G1 (confidence 1.00)",
+   "unit": null
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-IT2-STATUS",
+   "slug": "B-IT2-STATUS",
+   "ref": "PAR-B-IT2-STATUS",
+   "title": "Run B iteration 2 (corrected) parity status",
+   "value": "PASS",
+   "display": "PASS",
+   "unit": null
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-IT2-REVERSED",
+   "slug": "B-IT2-REVERSED",
+   "ref": "PAR-B-IT2-REVERSED",
+   "title": "Decisions Run B iteration 2 (corrected) would reverse against the legacy model",
+   "value": 0,
+   "display": "0",
+   "unit": "decisions"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-STATUS",
+   "slug": "B-STATUS",
+   "ref": "PAR-B-STATUS",
+   "title": "Run B parity status (final iteration)",
+   "value": "PASS",
+   "display": "PASS",
+   "unit": null
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-L0",
+   "slug": "B-L0",
+   "ref": "PAR-B-L0",
+   "title": "Run B L0 woe_per_row: pass",
+   "value": 0.0,
+   "display": "0",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-L1",
+   "slug": "B-L1",
+   "ref": "PAR-B-L1",
+   "title": "Run B L1 coefficients: pass",
+   "value": 1.454392162258955e-14,
+   "display": "1.45e-14",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-L2",
+   "slug": "B-L2",
+   "ref": "PAR-B-L2",
+   "title": "Run B L2 probabilities: pass",
+   "value": 3.552713678800501e-15,
+   "display": "3.55e-15",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-L3",
+   "slug": "B-L3",
+   "ref": "PAR-B-L3",
+   "title": "Run B L3 points: pass",
+   "value": 0.0,
+   "display": "0",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-B-L4",
+   "slug": "B-L4",
+   "ref": "PAR-B-L4",
+   "title": "Run B L4 decisions: pass",
+   "value": 1.0,
+   "display": "1",
+   "unit": "match rate"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-HELDOUT-STATUS",
+   "slug": "HELDOUT-STATUS",
+   "ref": "PAR-HELDOUT-STATUS",
+   "title": "Held-out split (seed 7) against the R emulation of the SAS program (D-022)",
+   "value": "PASS",
+   "display": "PASS",
+   "unit": null
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-HELDOUT-L0",
+   "slug": "HELDOUT-L0",
+   "ref": "PAR-HELDOUT-L0",
+   "title": "Held-out split L0 woe_per_row: pass",
+   "value": 0.0,
+   "display": "0",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-HELDOUT-L1",
+   "slug": "HELDOUT-L1",
+   "ref": "PAR-HELDOUT-L1",
+   "title": "Held-out split L1 coefficients: pass",
+   "value": 1.2656542480726785e-14,
+   "display": "1.27e-14",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-HELDOUT-L2",
+   "slug": "HELDOUT-L2",
+   "ref": "PAR-HELDOUT-L2",
+   "title": "Held-out split L2 probabilities: pass",
+   "value": 7.216449660063518e-15,
+   "display": "7.22e-15",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-HELDOUT-L3",
+   "slug": "HELDOUT-L3",
+   "ref": "PAR-HELDOUT-L3",
+   "title": "Held-out split L3 points: pass",
+   "value": 0.0,
+   "display": "0",
+   "unit": "max abs diff"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-HELDOUT-L4",
+   "slug": "HELDOUT-L4",
+   "ref": "PAR-HELDOUT-L4",
+   "title": "Held-out split L4 decisions: pass",
+   "value": 1.0,
+   "display": "1",
+   "unit": "match rate"
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-EDGE-STATUS",
+   "slug": "EDGE-STATUS",
+   "ref": "PAR-EDGE-STATUS",
+   "title": "Edge cases against the R emulation of the SAS program (D-022)",
+   "value": "PASS",
+   "display": "PASS",
+   "unit": null
+  },
+  {
+   "id": "E-R-M1-PACK-PAR-EDGE-MATCH",
+   "slug": "EDGE-MATCH",
+   "ref": "PAR-EDGE-MATCH",
+   "title": "Edge cases where the port matches the R emulation of the SAS program (D-022)",
+   "value": 36,
+   "display": "36 of 36 · 7 not verified against SAS",
+   "unit": "cases"
+  }
+ ]
+}

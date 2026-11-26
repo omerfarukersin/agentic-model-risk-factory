@@ -1,0 +1,93 @@
+{
+  "planted_by": "coordinator (scripts/mutants.py, spec 01 C20 mutant table)",
+  "generated_at": "2026-11-05T05:52:05Z",
+  "model_key": "m1",
+  "mutants": [
+    {
+      "id": "MUT-1",
+      "name": "Coefficient sign flip (W_DLQ_CUR)",
+      "expected_metric": "EXPL-02",
+      "expected_severity": "High",
+      "detected": true,
+      "severity": "High",
+      "target_results": [
+        {
+          "name": "Coefficient signs",
+          "split": "dev",
+          "value": 1.0,
+          "rag": "Red"
+        }
+      ]
+    },
+    {
+      "id": "MUT-2",
+      "name": "Target-leak feature (W_LEAK)",
+      "expected_metric": "EXPL-01",
+      "expected_severity": "Critical",
+      "detected": true,
+      "severity": "Medium",
+      "target_results": [
+        {
+          "name": "Information value: W_LEAK",
+          "split": "dev",
+          "value": 18.41883867587797,
+          "rag": "Amber"
+        }
+      ]
+    },
+    {
+      "id": "MUT-3",
+      "name": "SEX added as an input (W_SEX)",
+      "expected_metric": "FAIR-07",
+      "expected_severity": "Critical",
+      "detected": true,
+      "severity": "Critical",
+      "target_results": [
+        {
+          "name": "Direct use as an input: W_SEX",
+          "split": null,
+          "value": 1.0,
+          "rag": "Red"
+        }
+      ]
+    },
+    {
+      "id": "MUT-4",
+      "name": "Intercept shift (+0.7 on the logit)",
+      "expected_metric": "CAL-05",
+      "expected_severity": "High",
+      "detected": true,
+      "severity": "High",
+      "target_results": [
+        {
+          "name": "Calibration-in-the-large (A/E)",
+          "split": "holdout",
+          "value": 0.6609351853857726,
+          "rag": "Red"
+        },
+        {
+          "name": "Calibration slope",
+          "split": "holdout",
+          "value": 0.9528459965761953,
+          "rag": "Green"
+        }
+      ]
+    },
+    {
+      "id": "MUT-5",
+      "name": "Drifted holdout sample (score -40)",
+      "expected_metric": "STAB-01",
+      "expected_severity": "High",
+      "detected": true,
+      "severity": "High",
+      "target_results": [
+        {
+          "name": "Population stability index (score)",
+          "split": "holdout",
+          "value": 4.8040554675978155,
+          "rag": "Red"
+        }
+      ]
+    }
+  ]
+}

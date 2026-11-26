@@ -1,0 +1,47 @@
+[
+ {
+  "id": "DRIFT-01",
+  "model_key": "m2",
+  "category": "tier",
+  "doc_says": "Model tier is stated as {{E:DOC-NUM-1-2}} in the legacy document",
+  "code_does": "Computed tier is evaluated as {{E:DATA-TIER}}",
+  "doc_locator": "DOC-NUM-1-2",
+  "code_locator": "DATA-TIER",
+  "severity": "High",
+  "evidence_ids": [
+   "E-R-M2-PACK-DATA-TIER",
+   "E-R-M2-PACK-DOC-NUM-1-2"
+  ],
+  "found_by": "both"
+ },
+ {
+  "id": "DRIFT-02",
+  "model_key": "m2",
+  "category": "cutoff",
+  "doc_says": "Decision rule specifies acceptance if score is {{E:DOC-NUM-11-1}} or higher",
+  "code_does": "Code applies threshold CUTOFF equals {{E:CODE-CONST-CUTOFF}}",
+  "doc_locator": "DOC-NUM-11-1",
+  "code_locator": "CODE-CONST-CUTOFF",
+  "severity": "High",
+  "evidence_ids": [
+   "E-R-M2-PACK-CODE-CONST-CUTOFF",
+   "E-R-M2-PACK-DOC-NUM-11-1"
+  ],
+  "found_by": "both"
+ },
+ {
+  "id": "DRIFT-03",
+  "model_key": "m2",
+  "category": "other",
+  "doc_says": "Scaling odds are defined with good:bad odds of {{E:DOC-NUM-9-2}}:{{E:DOC-NUM-9-3}}",
+  "code_does": "Code defines ODDS0 as {{E:CODE-CONST-ODDS0}}",
+  "doc_locator": "DOC-NUM-9-2",
+  "code_locator": "CODE-CONST-ODDS0",
+  "severity": "Low",
+  "evidence_ids": [
+   "E-R-M2-PACK-CODE-CONST-ODDS0",
+   "E-R-M2-PACK-DOC-NUM-9-2"
+  ],
+  "found_by": "agent"
+ }
+]

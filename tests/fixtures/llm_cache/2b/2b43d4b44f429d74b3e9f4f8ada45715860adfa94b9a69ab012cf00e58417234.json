@@ -1,0 +1,17 @@
+{
+ "agent": "discover",
+ "finish_reason": "STOP",
+ "key": "2b43d4b44f429d74b3e9f4f8ada45715860adfa94b9a69ab012cf00e58417234",
+ "model_requested": "gemini-3.5-flash",
+ "model_served": "gemini-3.6-flash",
+ "prompt_sha256": "c688d0b5ecdd1baf8c211f52c01d7fbc6513b2d068acdad28d4795d6c889d4cd",
+ "recorded_at": "2026-11-05T08:14:26.691068+00:00",
+ "role": "fast",
+ "text": "{\"purpose\":\"Ranks existing credit card accounts by probability of default (defined as reaching 90+ days past due in the subsequent 12 months) to produce a behavioural score.\",\"intended_use\":\"Credit-line management for existing credit card accounts, determining eligibility for credit limit increases.\",\"model_type\":\"Logistic regression scorecard (WoE)\",\"downstream_uses\":[\"Credit limit increase decisioning within Cards Credit Strategy\"],\"limitations\":[\"Model scope is restricted to credit line management and is explicitly out of scope for IFRS 9 impairment, regulatory capital, pricing, collections, and account closure.\",\"Includes an age-based transformed variable (W_AGE), which corresponds to a protected characteristic under the UK Equality Act 2010.\",\"Relies on card management system data definitions and non-standard repayment status conventions.\"],\"dependencies\":[\"Monthly account-level snapshot extracts from the card management system.\"],\"owner_input_required\":[\"Please confirm whether the inclusion of W_AGE (age characteristic) remains approved under current UK Equality Act 2010 and bank fair lending compliance standards.\"],\"materiality_rationale\":\"Classified as Tier 1 due to high materiality affecting credit decisioning across the existing retail credit card portfolio, directly impacting exposure and customer credit risk.\",\"complexity_rationale\":\"Moderate complexity using a traditional Weight-of-Evidence (WoE) logistic regression scorecard fitted via SAS PROC LOGISTIC.\"}",
+ "thinking_level": null,
+ "usage": {
+  "input": 2673,
+  "output": 292,
+  "thinking": 996
+ }
+}

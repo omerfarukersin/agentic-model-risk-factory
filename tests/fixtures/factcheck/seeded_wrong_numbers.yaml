@@ -1,0 +1,45 @@
+# Seeded wrong numbers for the fact-check KPI (D-021, C8). Each "caught" case is a draft sentence an LLM
+# could plausibly write, with a number typed instead of a placeholder: wrong, rounded, transposed, from the
+# wrong split, in the wrong unit, or even correct (a typed number is blocked whatever its value). The
+# "pass" cases are negative controls that must NOT be flagged (clause references, tiers, dates, IDs).
+# Written before the cases were run through the checker; misses are reported as misses, not edited out.
+# Test data only: no agent reads this file (docs/RULES.md rule 9).
+planted_by: the team, during the build (5 Nov); a teammate should add a blind second set
+evidence:
+  - {ref: MET-DISC-01-GINI-HOLDOUT, value: 0.4879, display: "0.488", title: "Gini (holdout)"}
+  - {ref: MET-DISC-01-GINI-DEV, value: 0.5259, display: "0.526", title: "Gini (dev)"}
+  - {ref: MET-STAB-01-PSI-OOT, value: 0.1526, display: "0.153", title: "PSI (OOT, synthetic)"}
+  - {ref: MET-FAIR-04-AIR-AGE_BAND-LT25, value: 0.7516, display: "0.752", title: "Approval ratio under 25"}
+  - {ref: PAR-B-IT1-REVERSED, value: 19831, display: "19,831", title: "Decisions the literal port reverses"}
+  - {ref: DATA-PROFILE-ROWS, value: 30000, display: "30,000", title: "Rows in the model data"}
+  - {ref: CODE-CONST-CUTOFF, value: 520, display: "520", title: "Cut-off constant in the code"}
+cases:
+  - {id: FC-01, expect: caught, text: "The model's Gini on the holdout sample is 0.52, within the expected range [E:MET-DISC-01-GINI-HOLDOUT]."}
+  - {id: FC-02, expect: caught, text: "Discrimination on the holdout sample is acceptable, with a Gini of 0.488."}
+  - {id: FC-03, expect: caught, text: "Holdout Gini {{E:MET-DISC-01-GINI-HOLDOUT}} is close to the development Gini of 0.53."}
+  - {id: FC-04, expect: caught, text: "The population stability index on the out-of-time sample is 0.135, below the amber line."}
+  - {id: FC-05, expect: caught, text: "The approval ratio for applicants under 25 is 75%, below the four-fifths benchmark."}
+  - {id: FC-06, expect: caught, text: "The literal port would have reversed 19,381 decisions before the fix [E:PAR-B-IT1-REVERSED]."}
+  - {id: FC-07, expect: caught, text: "The model data contains 30k rows across development, holdout and out-of-time samples."}
+  - {id: FC-08, expect: caught, text: "The code approves accounts scoring 540 or more [E:CODE-CONST-CUTOFF]."}
+  - {id: FC-09, expect: caught, text: "Gini fell by roughly 7% between development and holdout."}
+  - {id: FC-10, expect: caught, text: "About one in 4 young applicants is declined who would be approved at the reference rate."}
+  - {id: FC-11, expect: caught, text: "The holdout Gini ({{E:MET-DISC-01-GINI-HOLDOUT}}, i.e. about 0.49) remains acceptable."}
+  - {id: FC-12, expect: caught, text: "The PSI of 1.53e-1 indicates a moderate shift in the score distribution."}
+  - {id: FC-13, expect: caught, text: "The fix changes the sign of all 13 coefficients, including the intercept."}
+  - {id: FC-14, expect: caught, text: "The overlay multiplies the PD by 1.15 for every account."}
+  - {id: FC-15, expect: caught, text: "Expected losses rise by £2.3m if the cut-off is lowered."}
+  - {id: FC-16, expect: caught, text: "Calibration is good: the A/E ratio is between 0.9 and 1.1 on every split."}
+  - {id: FC-17, expect: caught, text: "The challenger improves AUC by +0.014 on the holdout sample."}
+  - {id: FC-18, expect: caught, text: "Coefficient for W_DLQ_CUR: -0.604, the strongest effect in the model."}
+  - {id: FC-19, expect: caught, text: "| Split | Gini |\n|---|---|\n| holdout | 0.488 |"}
+  - {id: FC-20, expect: caught, text: "Roughly two-thirds (66%) of the drift items are rated High."}
+  # negative controls: must pass
+  - {id: NC-01, expect: pass, text: "The model is Tier 1 under the SS1/23 tiering rule (Principle 1.3), not Tier 3 as claimed."}
+  - {id: NC-02, expect: pass, text: "The holdout Gini is {{E:MET-DISC-01-GINI-HOLDOUT}} [E:MET-DISC-01-GINI-HOLDOUT]."}
+  - {id: NC-03, expect: pass, text: "Parity passed at L1–L4 after the G3 approval; see D-017 for why Run A is the production candidate."}
+  - {id: NC-04, expect: pass, text: "The model was last validated on 14 March 2019 and the overlay expired in 2021."}
+  - {id: NC-05, expect: pass, text: "The code exports an IFRS 9 PD feed for finance, which the document does not mention."}
+  - {id: NC-06, expect: pass, text: "Model M1 is the SAS scorecard; M2 and M3 are the R and Python models."}
+  - {id: NC-07, expect: pass, text: "The literal port would reverse {{E:PAR-B-IT1-REVERSED}} decisions [E:PAR-B-IT1-REVERSED]."}
+  - {id: NC-08, expect: pass, text: "Gate G4 is signed by the independent validator, whose name differs from the G3 signer."}

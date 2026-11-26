@@ -1,0 +1,24 @@
+# Scripted gate decisions for M3 (Python fraud model). Test fixture only (docs/RULES.md rule 4).
+reviewers:
+  model_developer: Demo Developer
+  independent_validator: Demo Validator
+  approver: Demo Approver
+gates:
+  G1:
+    - {role: model_developer, comment: Code facts confirmed., seconds_spent: 200}
+    - {role: independent_validator, comment: Tier and thresholds approved., seconds_spent: 240}
+  G2:
+    - {role: model_developer, comment: Regenerated document accepted; drift goes to validation., seconds_spent: 480}
+  G3:
+    - {role: model_developer, comment: No rebuild in scope for a Python model in the MVP; noted., seconds_spent: 60}
+  G4:
+    - role: independent_validator
+      comment: Findings reviewed.
+      edits:
+        opinion: not_fit
+        opinion_rationale: >-
+          The deployed model is not the documented one and has never been validated; it is not fit for use until
+          the replacement is documented and validated.
+      seconds_spent: 600
+  G5:
+    - {role: approver, comment: Report released., seconds_spent: 120}

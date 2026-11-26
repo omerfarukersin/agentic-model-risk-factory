@@ -1,0 +1,340 @@
+[
+ {
+  "id": "F-01",
+  "model_key": "m1",
+  "severity": "High",
+  "title": "FAIR-04 · 4 results flagged",
+  "description": "Flagged: Adverse impact ratio: AGE_BAND=<25 (High); Adverse impact ratio: AGE_BAND=55+ (Medium); Adverse impact ratio: AGE_BAND=<25 · holdout (Medium); Adverse impact ratio: AGE_BAND=55+ · holdout (Medium)",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-FAIR-04-AIR-AGE_BAND-LT25",
+   "E-R-M1-PACK-MET-FAIR-04-AIR-AGE_BAND-55PLUS",
+   "E-R-M1-PACK-MET-FAIR-04-AIR-AGE_BAND-LT25-HOLDOUT",
+   "E-R-M1-PACK-MET-FAIR-04-AIR-AGE_BAND-55PLUS-HOLDOUT"
+  ],
+  "ss123_refs": [
+   "SS-3.2b"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-02",
+  "model_key": "m1",
+  "severity": "High",
+  "title": "FAIR-02 · Equal opportunity difference by AGE_BAND",
+  "description": "FAIR-02 · Equal opportunity difference by AGE_BAND",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-FAIR-02-EOD-AGE_BAND"
+  ],
+  "ss123_refs": [
+   "SS-3.2b"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-03",
+  "model_key": "m1",
+  "severity": "High",
+  "title": "SENS-02 · Monotonicity under worsened delinquency",
+  "description": "SENS-02 · Monotonicity under worsened delinquency",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT"
+  ],
+  "ss123_refs": [
+   "SS-3.3b2"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-04",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "DISC-01 · Gini",
+  "description": "DISC-01 · Gini",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-DISC-01-GINI-HOLDOUT"
+  ],
+  "ss123_refs": [
+   "SS-3.3b1"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-05",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "BT-01 · Out-of-sample back-test: relative Gini drop (dev to holdout)",
+  "description": "BT-01 · Out-of-sample back-test: relative Gini drop (dev to holdout)",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT"
+  ],
+  "ss123_refs": [
+   "SS-3.3b1"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-06",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "STAB-01 · Population stability index (score)",
+  "description": "STAB-01 · Population stability index (score)",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-STAB-01-PSI-OOT"
+  ],
+  "ss123_refs": [
+   "SS-4.4"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-07",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "STAB-02 · 5 results flagged",
+  "description": "Flagged: Characteristic stability index: W_DLQ_CUR · oot (Medium); Characteristic stability index: W_DLQ_MAX5 · oot (Medium); Characteristic stability index: W_DLQ_CNT6 · oot (Medium); Characteristic stability index: W_UTIL_M1 · oot (Medium); Characteristic stability index: W_PAYR_M1 · oot (Medium)",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-STAB-02-CSI-W_DLQ_CUR-OOT",
+   "E-R-M1-PACK-MET-STAB-02-CSI-W_DLQ_MAX5-OOT",
+   "E-R-M1-PACK-MET-STAB-02-CSI-W_DLQ_CNT6-OOT",
+   "E-R-M1-PACK-MET-STAB-02-CSI-W_UTIL_M1-OOT",
+   "E-R-M1-PACK-MET-STAB-02-CSI-W_PAYR_M1-OOT"
+  ],
+  "ss123_refs": [
+   "SS-4.4"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-08",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "EXPL-01 · 6 results flagged",
+  "description": "Flagged: Information value: W_DLQ_CUR · dev (Medium); Information value: W_DLQ_MAX5 · dev (Medium); Information value: W_DLQ_CNT6 · dev (Medium); Information value: W_NOUSE_CNT6 · dev (Medium); Information value: W_AGE · dev (Medium); Information value: W_BAL_GRW3 · dev (Medium)",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-EXPL-01-IV-W_DLQ_CUR-DEV",
+   "E-R-M1-PACK-MET-EXPL-01-IV-W_DLQ_MAX5-DEV",
+   "E-R-M1-PACK-MET-EXPL-01-IV-W_DLQ_CNT6-DEV",
+   "E-R-M1-PACK-MET-EXPL-01-IV-W_NOUSE_CNT6-DEV",
+   "E-R-M1-PACK-MET-EXPL-01-IV-W_AGE-DEV",
+   "E-R-M1-PACK-MET-EXPL-01-IV-W_BAL_GRW3-DEV"
+  ],
+  "ss123_refs": [
+   "SS-4.2a"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-09",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "FAIR-07 · Direct use as an input: W_AGE",
+  "description": "FAIR-07 · Direct use as an input: W_AGE",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-FAIR-07-DIRECT_USE-W_AGE"
+  ],
+  "ss123_refs": [
+   "SS-3.2b"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-10",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "BT-02 synthetic",
+  "description": "No genuine out-of-time data: the OOT sample is a synthetic covariate shift.",
+  "evidence_ids": [
+   "E-R-M1-PACK-MET-BT-02-RELATIVE_GINI_DROP-OOT"
+  ],
+  "ss123_refs": [
+   "SS-3.3b1"
+  ],
+  "recommendation": "Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.",
+  "status": "confirmed",
+  "source": "rule",
+  "drift_id": null,
+  "edited_by": null
+ },
+ {
+  "id": "F-11",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "documentation drift: variables",
+  "description": "Documentation drift (variables): compare the document evidence DOC-SEC-5 with the code evidence CODE-PREDICTORS",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-PREDICTORS",
+   "E-R-M1-PACK-DOC-SEC-5"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-3.1",
+   "SS-3.5b"
+  ],
+  "recommendation": "The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): within 180 days.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-01",
+  "edited_by": null
+ },
+ {
+  "id": "F-12",
+  "model_key": "m1",
+  "severity": "High",
+  "title": "documentation drift: cutoff",
+  "description": "Documentation drift (cutoff): compare the document evidence DOC-SEC-7 with the code evidence CODE-CONST-CUTOFF",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-CONST-CUTOFF",
+   "E-R-M1-PACK-DOC-SEC-7"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-3.4"
+  ],
+  "recommendation": "The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-02",
+  "edited_by": null
+ },
+ {
+  "id": "F-13",
+  "model_key": "m1",
+  "severity": "High",
+  "title": "documentation drift: adjustment",
+  "description": "Documentation drift (adjustment): compare the document evidence DOC-SEC-7 with the code evidence CODE-ADJ-1",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-ADJ-1",
+   "E-R-M1-PACK-DOC-SEC-7"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-5.1",
+   "SS-3.4",
+   "SS-3.5b"
+  ],
+  "recommendation": "Record the post-model adjustment as unapproved. The model owner then either removes it through change control, with its impact on decisions assessed and approved, or justifies it with results with and without it, its approval and a review or expiry date; the independent validator reviews either outcome: a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-03",
+  "edited_by": null
+ },
+ {
+  "id": "F-14",
+  "model_key": "m1",
+  "severity": "High",
+  "title": "documentation drift: override",
+  "description": "Documentation drift (override): compare the document evidence DOC-SEC-7 with the code evidence CODE-OVR-1",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-OVR-1",
+   "E-R-M1-PACK-DOC-SEC-7"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-3.4"
+  ],
+  "recommendation": "Record the override rules as unapproved. The model owner then either removes them through change control, with their impact on decisions assessed and approved, or documents and justifies them: who may override, on what grounds, how each override is approved and how overrides are monitored; the independent validator reviews either outcome: a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-04",
+  "edited_by": null
+ },
+ {
+  "id": "F-15",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "documentation drift: use",
+  "description": "Documentation drift (use): compare the document evidence DOC-SEC-3 with the code evidence CODE-NOTE-2",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-NOTE-2",
+   "E-R-M1-PACK-DOC-SEC-3"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-1.2c1",
+   "SS-5.3"
+  ],
+  "recommendation": "Escalate this use to model risk management: the model owner either has the model approved and validated for it and recorded in the inventory, or stops it; until then it is recorded as an exception: within 180 days.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-05",
+  "edited_by": null
+ },
+ {
+  "id": "F-16",
+  "model_key": "m1",
+  "severity": "Medium",
+  "title": "documentation drift: limitation",
+  "description": "Documentation drift (limitation): compare the document evidence DOC-SEC-8 with the code evidence CODE-PREDICTORS",
+  "evidence_ids": [
+   "E-R-M1-PACK-CODE-PREDICTORS",
+   "E-R-M1-PACK-DOC-SEC-8"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-1.2c2",
+   "SS-3.1c"
+  ],
+  "recommendation": "The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): within 180 days.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-06",
+  "edited_by": null
+ },
+ {
+  "id": "F-17",
+  "model_key": "m1",
+  "severity": "High",
+  "title": "documentation drift: tier",
+  "description": "Documentation drift (tier): compare the document evidence DOC-SEC-1 with the code evidence DATA-TIER",
+  "evidence_ids": [
+   "E-R-M1-PACK-DATA-TIER",
+   "E-R-M1-PACK-DOC-SEC-1"
+  ],
+  "ss123_refs": [
+   "SS-3.5a",
+   "SS-1.3a",
+   "SS-1.3e"
+  ],
+  "recommendation": "The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): a plan within 90 days, with an interim control.",
+  "status": "confirmed",
+  "source": "drift",
+  "drift_id": "DRIFT-07",
+  "edited_by": null
+ }
+]

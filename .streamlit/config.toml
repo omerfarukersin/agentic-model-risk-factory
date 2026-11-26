@@ -1,0 +1,79 @@
+# Proofline UI settings. Usage statistics stay off: the demo sends nothing anywhere (I-60, D-044).
+[browser]
+gatherUsageStats = false
+
+[server]
+# Only this computer can open the app: anyone else on the network could otherwise sign a gate (review R10).
+address = "localhost"
+
+[client]
+# Hide the developer menu (Deploy, Rerun, Clear cache): viewers see the product only (I-108).
+toolbarMode = "viewer"
+
+# The Proofline look, shared with the README banner, the deck and the video cards (I-108): navy, violet for what
+# agents draft, teal for what code proves, amber for what people sign. Fonts are local (Avenir Next on a Mac, then
+# the system font), so the app fetches nothing from the internet. Colours are set here, never in CSS.
+[theme]
+base = "light"
+font = "'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif"
+headingFont = "'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif"
+codeFont = "Menlo, Consolas, 'Courier New', monospace"
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+headingFontSizes = ["2.3rem", "1.65rem", "1.3rem", "1.1rem", "1rem", "0.9rem"]
+primaryColor = "#0B6B63"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F5F7"
+textColor = "#1F2328"
+linkColor = "#0B6B63"
+borderColor = "#D8DEE4"
+codeBackgroundColor = "#F6F8FA"
+baseRadius = "0.6rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
+paddingTop = "2.5rem"
+# agents draft
+violetColor = "#8250DF"
+violetBackgroundColor = "#F4EEFF"
+violetTextColor = "#6639BA"
+# code proves (also PASS)
+greenColor = "#0B6B63"
+greenBackgroundColor = "#E6F4F1"
+greenTextColor = "#0B6B63"
+# people sign (also the "for you to check" box)
+yellowColor = "#9A6700"
+yellowBackgroundColor = "#FFF8E1"
+yellowTextColor = "#7A5200"
+# severity and status
+redColor = "#CF222E"
+redBackgroundColor = "#FFEBE9"
+redTextColor = "#A40E26"
+orangeColor = "#BC4C00"
+orangeBackgroundColor = "#FFF1E5"
+orangeTextColor = "#953800"
+blueColor = "#0969DA"
+blueBackgroundColor = "#EAF3FF"
+blueTextColor = "#0550AE"
+grayColor = "#59636E"
+grayBackgroundColor = "#EFF2F5"
+grayTextColor = "#59636E"
+dataframeHeaderBackgroundColor = "#F3F5F7"
+dataframeBorderColor = "#D8DEE4"
+chartCategoricalColors = ["#0B6B63", "#8250DF", "#9A6700", "#0969DA", "#CF222E", "#59636E"]
+
+[theme.sidebar]
+backgroundColor = "#0F1722"
+secondaryBackgroundColor = "#1A2433"
+codeBackgroundColor = "#1A2433"
+codeTextColor = "#C9D6E3"
+textColor = "#E6EDF3"
+borderColor = "#2B3A4D"
+primaryColor = "#4CC2B2"
+linkColor = "#4CC2B2"
+violetColor = "#B28CFF"
+violetTextColor = "#B28CFF"
+greenColor = "#4CC2B2"
+greenTextColor = "#4CC2B2"
+yellowColor = "#E3B341"
+yellowTextColor = "#E3B341"
+grayColor = "#9198A1"
+grayTextColor = "#9198A1"

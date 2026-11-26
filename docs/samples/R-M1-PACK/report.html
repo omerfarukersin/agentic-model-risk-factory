@@ -1,0 +1,4397 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Validation report · Credit card behavioural PD scorecard</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><meta name=viewport content='width=device-width,initial-scale=1'><style>
+:root{--ink:#18212d;--muted:#5a6472;--rule:#d5dae1;--accent:#0b6b63;--soft:#eef5f4}
+body{font:15px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);max-width:1080px;margin:32px auto;padding:0 20px}
+h1{font-size:26px;border-bottom:2px solid var(--accent);padding-bottom:6px}h2{font-size:19px;margin-top:30px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}th,td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}blockquote{border-left:3px solid var(--accent);margin:12px 0;padding:4px 14px;color:var(--muted);background:var(--soft)}
+code{font-size:12px;color:var(--muted)}.rag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.rag-green{background:#dff3e4;color:#1d6b33}.rag-amber{background:#fff1d6;color:#8a5a00}.rag-red{background:#fde0e0;color:#a32121}.rag-na{background:#eceff3;color:#5a6472}
+.footnote{font-size:12.5px;color:var(--muted)}
+</style></head><body><h1>Model validation report · Credit card behavioural PD scorecard</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td>m1 · inventory ID CR-PD-0001 · SAS legacy, Python rebuild</td>
+</tr>
+<tr>
+<td><strong>Run</strong></td>
+<td>R-M1-PACK · generated 2026-11-15 22:53 UTC · LLM mode: replay · sign-offs: scripted</td>
+</tr>
+<tr>
+<td><strong>Validation opinion</strong></td>
+<td><strong>Fit with conditions</strong> · scripted sign-off (fixture name: Demo Validator)</td>
+</tr>
+<tr>
+<td><strong>Opinion floor (computed by code)</strong></td>
+<td>Fit with conditions</td>
+</tr>
+<tr>
+<td><strong>Framework</strong></td>
+<td>Supports PRA SS1/23 evidence (April 2026 text). This report is not a statement of compliance.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Produced by Proofline: agents draft, code proves, people sign. Every number in this report was inserted from the
+evidence store; footnotes give the evidence ID and its source.</p>
+</blockquote>
+<p><strong>Key findings (written by code from the evidence):</strong></p>
+<ul>
+<li>A post-model adjustment in the code changes 897<sup id="fnref:35"><a class="footnote-ref" href="#fn:35">35</a></sup> decisions; the legacy document does not describe it (F-13).</li>
+<li>Documentation drift rated High by code: F-12 (cutoff), F-13 (adjustment), F-14 (override), F-17 (tier).</li>
+<li>Code computes Tier 1<sup id="fnref3:20"><a class="footnote-ref" href="#fn:20">20</a></sup>; the old inventory claims Tier 3.</li>
+<li>A literal port of the legacy code reverses 19,831<sup id="fnref3:24"><a class="footnote-ref" href="#fn:24">24</a></sup> decisions; after the fix approved at G3, parity passes at every level (section 5).</li>
+</ul>
+<h2>1. Executive summary and opinion</h2>
+<p>The independent validator recorded an overall validation opinion of Fit with conditions for the Credit card behavioural PD scorecard, which supports SS1/23 evidence <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. A total of 17<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> findings were confirmed at G4, comprising 7<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> High severity findings and 10<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> Medium severity findings, with 0<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> Critical findings <sup id="fnref3:1"><a class="footnote-ref" href="#fn:1">1</a></sup> <sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup>.</p>
+<p>Key High severity findings include F-01 regarding adverse impact ratio flags, F-02 regarding equal opportunity difference by age band, F-03 regarding monotonicity under worsened delinquency, F-12 regarding documentation drift on cutoff, F-13 regarding documentation drift on adjustment, F-14 regarding documentation drift on override, and F-17 regarding documentation drift on tier <sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup>.</p>
+<p>Medium severity findings include F-04, F-05, F-06, F-07, F-08, F-09, F-10, F-11, F-15, and F-16 covering discrimination, stability, explanatory power, direct use of age, back-testing under a synthetic shift for the M1 out-of-time sample, and documentation drift <sup id="fnref3:3"><a class="footnote-ref" href="#fn:3">3</a></sup>.</p>
+<p><strong>Validator's rationale:</strong> High findings (undocumented manual adjustments and drift between the document and the code) must be remediated before the next annual review; fairness monitoring by age band continues.</p>
+<h2>2. Scope, inventory check and tier reassessment</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>OWNER INPUT REQUIRED: purpose (the draft failed the evidence check)</td>
+</tr>
+<tr>
+<td>Intended use</td>
+<td>Credit-line management for existing credit card accounts, determining eligibility for credit limit increases.</td>
+</tr>
+<tr>
+<td>Model type</td>
+<td>Logistic regression scorecard (WoE)</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>BAD_DEV</td>
+</tr>
+<tr>
+<td>Inputs</td>
+<td>12 variables: W_DLQ_CUR, W_DLQ_MAX5, W_DLQ_CNT6, W_REV_CNT6, W_NOUSE_CNT6, W_PIF_CNT6, W_UTIL_M1, W_PAYR_M1, W_LIMIT_BAL, W_PAYAMT_AVG3, W_AGE, W_BAL_GRW3</td>
+</tr>
+<tr>
+<td>Owner (claimed in the old inventory)</td>
+<td>J. Murphy, Retail Credit Risk Analytics</td>
+</tr>
+<tr>
+<td>Tier (computed)</td>
+<td>Tier 1 (materiality 3 × complexity 2)</td>
+</tr>
+<tr>
+<td>Tier (claimed in old inventory)</td>
+<td>Tier 3</td>
+</tr>
+<tr>
+<td>Last validated (claimed)</td>
+<td>2019-03-14</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Owner input required:</strong>
+- Please confirm whether the inclusion of W_AGE (age characteristic) remains approved under current UK Equality Act 2010 and bank fair lending compliance standards.</p>
+<h2>3. Conceptual soundness</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_DLQ_CUR</td>
+<td>dev · W_DLQ_CUR</td>
+<td>0.749</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-EXPL-01-IV-W_DLQ_CUR-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_DLQ_MAX5</td>
+<td>dev · W_DLQ_MAX5</td>
+<td>0.509</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-EXPL-01-IV-W_DLQ_MAX5-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_DLQ_CNT6</td>
+<td>dev · W_DLQ_CNT6</td>
+<td>0.768</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-EXPL-01-IV-W_DLQ_CNT6-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_REV_CNT6</td>
+<td>dev · W_REV_CNT6</td>
+<td>0.241</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-EXPL-01-IV-W_REV_CNT6-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_NOUSE_CNT6</td>
+<td>dev · W_NOUSE_CNT6</td>
+<td>0.007</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-EXPL-01-IV-W_NOUSE_CNT6-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_PIF_CNT6</td>
+<td>dev · W_PIF_CNT6</td>
+<td>0.033</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-EXPL-01-IV-W_PIF_CNT6-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_UTIL_M1</td>
+<td>dev · W_UTIL_M1</td>
+<td>0.060</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-EXPL-01-IV-W_UTIL_M1-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_PAYR_M1</td>
+<td>dev · W_PAYR_M1</td>
+<td>0.119</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-EXPL-01-IV-W_PAYR_M1-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_LIMIT_BAL</td>
+<td>dev · W_LIMIT_BAL</td>
+<td>0.145</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-EXPL-01-IV-W_LIMIT_BAL-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_PAYAMT_AVG3</td>
+<td>dev · W_PAYAMT_AVG3</td>
+<td>0.163</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-EXPL-01-IV-W_PAYAMT_AVG3-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_AGE</td>
+<td>dev · W_AGE</td>
+<td>0.019</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-EXPL-01-IV-W_AGE-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-01</td>
+<td>Information value: W_BAL_GRW3</td>
+<td>dev · W_BAL_GRW3</td>
+<td>0.018</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-EXPL-01-IV-W_BAL_GRW3-DEV</code></td>
+</tr>
+<tr>
+<td>EXPL-02</td>
+<td>Coefficient signs</td>
+<td>dev</td>
+<td>0.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-EXPL-02-WRONG_SIGNS-DEV</code></td>
+</tr>
+</tbody>
+</table>
+<h2>4. Data</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data dictionary supplied with the model</td>
+<td>data_dictionary.csv</td>
+<td><code>DATA-DICT</code></td>
+</tr>
+<tr>
+<td>Event rate of BAD_FLAG (all rows)</td>
+<td>22.1%</td>
+<td><code>DATA-PROFILE-EVENT-RATE</code></td>
+</tr>
+<tr>
+<td>Event rate in the DEV sample</td>
+<td>20.5%</td>
+<td><code>DATA-PROFILE-EVENT-RATE-DEV</code></td>
+</tr>
+<tr>
+<td>Event rate in the HOLDOUT sample</td>
+<td>20.5%</td>
+<td><code>DATA-PROFILE-EVENT-RATE-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>Event rate in the OOT sample</td>
+<td>28.6%</td>
+<td><code>DATA-PROFILE-EVENT-RATE-OOT</code></td>
+</tr>
+<tr>
+<td>Protected or proxy attributes present in the data</td>
+<td>SEX, AGE, MARRIAGE, EDUCATION</td>
+<td><code>DATA-PROFILE-GROUPS-PRESENT</code></td>
+</tr>
+<tr>
+<td>Rows in the model data</td>
+<td>30,000</td>
+<td><code>DATA-PROFILE-ROWS</code></td>
+</tr>
+<tr>
+<td>Rows in the DEV sample</td>
+<td>18,000</td>
+<td><code>DATA-PROFILE-ROWS-DEV</code></td>
+</tr>
+<tr>
+<td>Rows in the HOLDOUT sample</td>
+<td>6,000</td>
+<td><code>DATA-PROFILE-ROWS-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>Rows in the OOT sample</td>
+<td>6,000</td>
+<td><code>DATA-PROFILE-ROWS-OOT</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DQ-01</td>
+<td>Schema and codes</td>
+<td>—</td>
+<td>0.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-DQ-01-COLUMNS_WITH_ISSUES</code></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Implementation and parity</h2>
+<p>Production candidate: <strong>Run A</strong> (frozen legacy coefficients in Python scoring code). Redevelopment evidence: <strong>Run B</strong> (re-estimation in the Redevelop stage: a deterministic literal port, then the catalogued fix after a named G3 approval).</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Level</th>
+<th>Comparison</th>
+<th>Rows</th>
+<th>Mismatches</th>
+<th>Max abs diff</th>
+<th>Tolerance</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run B</td>
+<td>L0</td>
+<td>woe_per_row</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run B</td>
+<td>L1</td>
+<td>coefficients</td>
+<td>13</td>
+<td>0</td>
+<td>1.45e-14</td>
+<td>1.00e-06</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run B</td>
+<td>L2</td>
+<td>probabilities</td>
+<td>30,000</td>
+<td>0</td>
+<td>3.55e-15</td>
+<td>1.00e-06</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run B</td>
+<td>L3</td>
+<td>points</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run B</td>
+<td>L4</td>
+<td>decisions</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run A</td>
+<td>L0</td>
+<td>woe_per_row</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run A</td>
+<td>L2</td>
+<td>probabilities</td>
+<td>30,000</td>
+<td>0</td>
+<td>2.22e-16</td>
+<td>1.00e-06</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run A</td>
+<td>L3</td>
+<td>points</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Run A</td>
+<td>L4</td>
+<td>decisions</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Held-out (seed 7)</td>
+<td>L0</td>
+<td>woe_per_row</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Held-out (seed 7)</td>
+<td>L1</td>
+<td>coefficients</td>
+<td>13</td>
+<td>0</td>
+<td>1.27e-14</td>
+<td>1.00e-06</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Held-out (seed 7)</td>
+<td>L2</td>
+<td>probabilities</td>
+<td>30,000</td>
+<td>0</td>
+<td>7.22e-15</td>
+<td>1.00e-06</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Held-out (seed 7)</td>
+<td>L3</td>
+<td>points</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+<tr>
+<td>Held-out (seed 7)</td>
+<td>L4</td>
+<td>decisions</td>
+<td>30,000</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td><span class="rag rag-green">PASS</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Held-out split.</strong> The split was reshuffled with seed 7 (16,816 rows changed sample), and both the R emulation of the SAS program (D-022) and the approved port re-estimated on it: PASS (rows labelled "Held-out" above).</p>
+<p><strong>Edge cases.</strong> 36 of 36 synthetic cases match the R emulation of the SAS program (D-022): values on every break, missing inputs, and for R factors each listed and an unseen code. Each case compares the transformation's WoE and the final probability, score and decision. 7 missing-input cases are <strong>not verified against SAS</strong>: the port applies SAS's documented rule for a missing value (smaller than any number; MAX and SUM skip it) and the R emulation does not. Parity on missing inputs therefore rests on SAS's documentation, not a SAS run; the reviewed data has no missing values, and every reviewed row matched real SAS output (D-061). Not run: 8 cases no row reaches or with no traced raw input.</p>
+<table>
+<thead>
+<tr>
+<th>Transformation</th>
+<th>Cases</th>
+<th>Match</th>
+<th>Not matching</th>
+<th>Not verified against SAS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>W_DLQ_CUR = bins of DLQ_CUR</code></td>
+<td>3</td>
+<td>3</td>
+<td>—</td>
+<td>missing PAY_0</td>
+</tr>
+<tr>
+<td><code>W_DLQ_MAX5 = bins of DLQ_MAX5</code></td>
+<td>2</td>
+<td>2</td>
+<td>—</td>
+<td>missing PAY_2, PAY_6</td>
+</tr>
+<tr>
+<td><code>W_DLQ_CNT6 = bins of DLQ_CNT6</code></td>
+<td>3</td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>W_REV_CNT6 = bins of REV_CNT6</code></td>
+<td>3</td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>W_NOUSE_CNT6 = bins of NOUSE_CNT6</code></td>
+<td>2</td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>W_PIF_CNT6 = bins of PIF_CNT6</code></td>
+<td>2</td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>W_UTIL_M1 = bins of UTIL_M1</code></td>
+<td>3</td>
+<td>3</td>
+<td>—</td>
+<td>missing BILL_AMT1, LIMIT_BAL</td>
+</tr>
+<tr>
+<td><code>W_PAYR_M1 = bins of PAYR_M1</code></td>
+<td>4</td>
+<td>4</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>W_LIMIT_BAL = bins of LIMIT_BAL</code></td>
+<td>4</td>
+<td>4</td>
+<td>—</td>
+<td>missing LIMIT_BAL</td>
+</tr>
+<tr>
+<td><code>W_PAYAMT_AVG3 = bins of PAYAMT_AVG3</code></td>
+<td>3</td>
+<td>3</td>
+<td>—</td>
+<td>missing PAY_AMT1, PAY_AMT3</td>
+</tr>
+<tr>
+<td><code>W_AGE = bins of AGE</code></td>
+<td>5</td>
+<td>5</td>
+<td>—</td>
+<td>missing AGE</td>
+</tr>
+<tr>
+<td><code>W_BAL_GRW3 = bins of BAL_GRW3</code></td>
+<td>2</td>
+<td>2</td>
+<td>—</td>
+<td>missing BILL_AMT1, BILL_AMT4, LIMIT_BAL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagnosis of the first-pass failure (approved at G3 by Demo Developer):</strong> At Gate G3 for model M1, deterministic detector G1 identified a target response mismatch in the literal port during Run B, resulting in failure <sup id="fnref:21"><a class="footnote-ref" href="#fn:21">21</a></sup> <sup id="fnref:22"><a class="footnote-ref" href="#fn:22">22</a></sup>. Because SAS PROC LOGISTIC had no explicit event option specified, SAS modeled the lowest ordered target level by default <sup id="fnref:23"><a class="footnote-ref" href="#fn:23">23</a></sup>. The literal port predicted the opposite outcome, reversing 19,831<sup id="fnref:24"><a class="footnote-ref" href="#fn:24">24</a></sup> decision outcomes compared to the legacy baseline <sup id="fnref2:24"><a class="footnote-ref" href="#fn:24">24</a></sup>.</p>
+<p>The first-pass literal port would have reversed 19,831 decisions; the approved fix reverses none.</p>
+<h2>6. Discrimination and back-testing</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DISC-01</td>
+<td>AUC</td>
+<td>dev</td>
+<td>0.763</td>
+<td>[0.754, 0.772]</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-DISC-01-AUC-DEV</code></td>
+</tr>
+<tr>
+<td>DISC-01</td>
+<td>Gini</td>
+<td>dev</td>
+<td>0.526</td>
+<td>[0.508, 0.543]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-DISC-01-GINI-DEV</code></td>
+</tr>
+<tr>
+<td>DISC-03</td>
+<td>KS statistic</td>
+<td>dev</td>
+<td>0.388</td>
+<td>[0.373, 0.406]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-DISC-03-KS-DEV</code></td>
+</tr>
+<tr>
+<td>DISC-01</td>
+<td>AUC</td>
+<td>holdout</td>
+<td>0.744</td>
+<td>[0.727, 0.760]</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-DISC-01-AUC-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>DISC-01</td>
+<td>Gini</td>
+<td>holdout</td>
+<td>0.488</td>
+<td>[0.455, 0.520]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-DISC-01-GINI-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>DISC-03</td>
+<td>KS statistic</td>
+<td>holdout</td>
+<td>0.371</td>
+<td>[0.346, 0.404]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-DISC-03-KS-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>DISC-01</td>
+<td>AUC</td>
+<td>oot</td>
+<td>0.800</td>
+<td>[0.786, 0.812]</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-DISC-01-AUC-OOT</code></td>
+</tr>
+<tr>
+<td>DISC-01</td>
+<td>Gini</td>
+<td>oot</td>
+<td>0.600</td>
+<td>[0.572, 0.624]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-DISC-01-GINI-OOT</code></td>
+</tr>
+<tr>
+<td>DISC-03</td>
+<td>KS statistic</td>
+<td>oot</td>
+<td>0.483</td>
+<td>[0.460, 0.507]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-DISC-03-KS-OOT</code></td>
+</tr>
+<tr>
+<td>BT-01</td>
+<td>Out-of-sample back-test: relative Gini drop (dev to holdout)</td>
+<td>holdout</td>
+<td>0.072</td>
+<td>[0.002, 0.142]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>BT-02</td>
+<td>Out-of-time back-test (synthetic covariate shift)</td>
+<td>oot</td>
+<td>-0.141</td>
+<td>[-0.205, -0.082]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-BT-02-RELATIVE_GINI_DROP-OOT</code></td>
+</tr>
+</tbody>
+</table>
+<p>Discriminatory power measured by Gini is 0.526<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> in development, 0.488<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> in holdout, and 0.600<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> in the synthetic shift M1 out-of-time sample <sup id="fnref2:5"><a class="footnote-ref" href="#fn:5">5</a></sup> <sup id="fnref2:6"><a class="footnote-ref" href="#fn:6">6</a></sup> <sup id="fnref2:7"><a class="footnote-ref" href="#fn:7">7</a></sup>. Finding F-04 highlights discrimination performance, while F-05 identifies a relative Gini drop from development to holdout of 0.072<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup>. Back-testing on the synthetic shift M1 out-of-time sample is flagged in F-10 with a relative Gini drop of -0.141<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup>. Score population stability index is 0.003<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> on holdout and 0.153<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> on the synthetic shift M1 out-of-time sample, raising stability findings F-06 and F-07 <sup id="fnref2:10"><a class="footnote-ref" href="#fn:10">10</a></sup> <sup id="fnref2:11"><a class="footnote-ref" href="#fn:11">11</a></sup>. Monotonicity analysis under worsened delinquency revealed non-monotonic behavior recorded in High finding F-03, where 54<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup> accounts exhibited falling default probabilities <sup id="fnref2:12"><a class="footnote-ref" href="#fn:12">12</a></sup>. Explanatory power checks flagged results under Medium finding F-08 <sup id="fnref4:3"><a class="footnote-ref" href="#fn:3">3</a></sup>. Overall performance supports SS1/23 evidence subject to addressing these findings <sup id="fnref4:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<h2>7. Calibration</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAL-02</td>
+<td>Brier score</td>
+<td>dev</td>
+<td>0.133</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-CAL-02-BRIER-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-02</td>
+<td>Brier skill score</td>
+<td>dev</td>
+<td>0.185</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-02-BSS-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-05</td>
+<td>Calibration-in-the-large (A/E)</td>
+<td>dev</td>
+<td>1.000</td>
+<td>[0.973, 1.025]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-05-AE_RATIO-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-05</td>
+<td>Calibration slope</td>
+<td>dev</td>
+<td>1.000</td>
+<td>[0.961, 1.039]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-05-SLOPE-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: section summary</td>
+<td>dev</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-CAL-04-RED_GRADES-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: portfolio</td>
+<td>dev · portfolio</td>
+<td>0.499</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G1</td>
+<td>dev · G1</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G1-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G2</td>
+<td>dev · G2</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G2-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G3</td>
+<td>dev · G3</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G3-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G4</td>
+<td>dev · G4</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G4-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G5</td>
+<td>dev · G5</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G5-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G6</td>
+<td>dev · G6</td>
+<td>5.88e-04</td>
+<td>—</td>
+<td><span class="rag rag-red">Red</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G6-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G7</td>
+<td>dev · G7</td>
+<td>0.029</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G7-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G8</td>
+<td>dev · G8</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G8-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G9</td>
+<td>dev · G9</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G9-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G10</td>
+<td>dev · G10</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G10-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-01</td>
+<td>Hosmer-Lemeshow test (information only)</td>
+<td>dev</td>
+<td>1.56e-05</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-CAL-01-HL_PVALUE-DEV</code></td>
+</tr>
+<tr>
+<td>CAL-02</td>
+<td>Brier score</td>
+<td>holdout</td>
+<td>0.136</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-CAL-02-BRIER-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-02</td>
+<td>Brier skill score</td>
+<td>holdout</td>
+<td>0.165</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-02-BSS-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-05</td>
+<td>Calibration-in-the-large (A/E)</td>
+<td>holdout</td>
+<td>1.014</td>
+<td>[0.969, 1.057]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-05-AE_RATIO-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-05</td>
+<td>Calibration slope</td>
+<td>holdout</td>
+<td>0.953</td>
+<td>[0.885, 1.020]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-05-SLOPE-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: section summary</td>
+<td>holdout</td>
+<td>0.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-RED_GRADES-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: portfolio</td>
+<td>holdout · portfolio</td>
+<td>0.297</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G1</td>
+<td>holdout · G1</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G1-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G2</td>
+<td>holdout · G2</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G2-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G3</td>
+<td>holdout · G3</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G3-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G4</td>
+<td>holdout · G4</td>
+<td>0.682</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G4-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G5</td>
+<td>holdout · G5</td>
+<td>0.571</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G5-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G6</td>
+<td>holdout · G6</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G6-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G7</td>
+<td>holdout · G7</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G7-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G8</td>
+<td>holdout · G8</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G8-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G9</td>
+<td>holdout · G9</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G9-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G10</td>
+<td>holdout · G10</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G10-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-01</td>
+<td>Hosmer-Lemeshow test (information only)</td>
+<td>holdout</td>
+<td>0.608</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-CAL-01-HL_PVALUE-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>CAL-02</td>
+<td>Brier score</td>
+<td>oot</td>
+<td>0.152</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-CAL-02-BRIER-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-02</td>
+<td>Brier skill score</td>
+<td>oot</td>
+<td>0.258</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-02-BSS-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-05</td>
+<td>Calibration-in-the-large (A/E)</td>
+<td>oot</td>
+<td>1.000</td>
+<td>[0.966, 1.035]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-05-AE_RATIO-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-05</td>
+<td>Calibration slope</td>
+<td>oot</td>
+<td>0.990</td>
+<td>[0.934, 1.046]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-05-SLOPE-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: section summary</td>
+<td>oot</td>
+<td>0.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-RED_GRADES-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: portfolio</td>
+<td>oot · portfolio</td>
+<td>0.497</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G1</td>
+<td>oot · G1</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G1-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G2</td>
+<td>oot · G2</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G2-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G3</td>
+<td>oot · G3</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G3-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G4</td>
+<td>oot · G4</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G4-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G5</td>
+<td>oot · G5</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G5-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G6</td>
+<td>oot · G6</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G6-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G7</td>
+<td>oot · G7</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G7-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G8</td>
+<td>oot · G8</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G8-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G9</td>
+<td>oot · G9</td>
+<td>0.074</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G9-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-04</td>
+<td>Jeffreys test: grade G10</td>
+<td>oot · G10</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G10-OOT</code></td>
+</tr>
+<tr>
+<td>CAL-01</td>
+<td>Hosmer-Lemeshow test (information only)</td>
+<td>oot</td>
+<td>0.229</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-CAL-01-HL_PVALUE-OOT</code></td>
+</tr>
+</tbody>
+</table>
+<h2>8. Stability</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STAB-01</td>
+<td>Population stability index (score)</td>
+<td>holdout</td>
+<td>0.003</td>
+<td>[0.002, 0.008]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-01-PSI-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>STAB-01</td>
+<td>Population stability index (score)</td>
+<td>oot</td>
+<td>0.153</td>
+<td>[0.131, 0.179]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-STAB-01-PSI-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_DLQ_CUR</td>
+<td>oot · W_DLQ_CUR</td>
+<td>0.105</td>
+<td>[0.087, 0.127]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-STAB-02-CSI-W_DLQ_CUR-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_DLQ_MAX5</td>
+<td>oot · W_DLQ_MAX5</td>
+<td>0.137</td>
+<td>[0.115, 0.160]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-STAB-02-CSI-W_DLQ_MAX5-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_DLQ_CNT6</td>
+<td>oot · W_DLQ_CNT6</td>
+<td>0.178</td>
+<td>[0.154, 0.204]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-STAB-02-CSI-W_DLQ_CNT6-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_REV_CNT6</td>
+<td>oot · W_REV_CNT6</td>
+<td>0.012</td>
+<td>[0.007, 0.020]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-02-CSI-W_REV_CNT6-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_NOUSE_CNT6</td>
+<td>oot · W_NOUSE_CNT6</td>
+<td>0.057</td>
+<td>[0.044, 0.071]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-02-CSI-W_NOUSE_CNT6-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_PIF_CNT6</td>
+<td>oot · W_PIF_CNT6</td>
+<td>0.062</td>
+<td>[0.048, 0.076]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-02-CSI-W_PIF_CNT6-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_UTIL_M1</td>
+<td>oot · W_UTIL_M1</td>
+<td>0.165</td>
+<td>[0.144, 0.188]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-STAB-02-CSI-W_UTIL_M1-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_PAYR_M1</td>
+<td>oot · W_PAYR_M1</td>
+<td>0.142</td>
+<td>[0.124, 0.165]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-STAB-02-CSI-W_PAYR_M1-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_LIMIT_BAL</td>
+<td>oot · W_LIMIT_BAL</td>
+<td>0.086</td>
+<td>[0.069, 0.104]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-02-CSI-W_LIMIT_BAL-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_PAYAMT_AVG3</td>
+<td>oot · W_PAYAMT_AVG3</td>
+<td>0.030</td>
+<td>[0.021, 0.041]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-02-CSI-W_PAYAMT_AVG3-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_AGE</td>
+<td>oot · W_AGE</td>
+<td>0.100</td>
+<td>[0.083, 0.121]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-02-CSI-W_AGE-OOT</code></td>
+</tr>
+<tr>
+<td>STAB-02</td>
+<td>Characteristic stability index: W_BAL_GRW3</td>
+<td>oot · W_BAL_GRW3</td>
+<td>0.010</td>
+<td>[0.005, 0.017]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-STAB-02-CSI-W_BAL_GRW3-OOT</code></td>
+</tr>
+</tbody>
+</table>
+<h2>9. Sensitivity and explainability</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SENS-02</td>
+<td>Monotonicity under worsened delinquency</td>
+<td>holdout</td>
+<td>54.000</td>
+<td>—</td>
+<td><span class="rag rag-red">Red</span></td>
+<td><code>MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT</code></td>
+</tr>
+</tbody>
+</table>
+<h2>10. Benchmarking</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BENCH-01</td>
+<td>Gradient-boosting challenger: AUC difference (challenger minus champion)</td>
+<td>holdout</td>
+<td>0.014</td>
+<td>[0.005, 0.022]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-BENCH-01-DELTA_AUC-HOLDOUT</code></td>
+</tr>
+</tbody>
+</table>
+<h2>11. Fairness and customer outcomes</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Metric</th>
+<th>Split / group</th>
+<th>Value</th>
+<th>95% CI</th>
+<th>RAG</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=&lt;25</td>
+<td>AGE_BAND=&lt;25</td>
+<td>0.752</td>
+<td>[0.721, 0.781]</td>
+<td><span class="rag rag-red">Red</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-LT25</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=25-34</td>
+<td>AGE_BAND=25-34</td>
+<td>0.992</td>
+<td>[0.974, 1.010]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-25-34</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=35-44 (reference)</td>
+<td>AGE_BAND=35-44</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-35-44</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=45-54</td>
+<td>AGE_BAND=45-54</td>
+<td>0.921</td>
+<td>[0.896, 0.945]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-45-54</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=55+</td>
+<td>AGE_BAND=55+</td>
+<td>0.812</td>
+<td>[0.767, 0.858]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-55PLUS</code></td>
+</tr>
+<tr>
+<td>FAIR-02</td>
+<td>Equal opportunity difference by AGE_BAND</td>
+<td>AGE_BAND</td>
+<td>0.161</td>
+<td>[0.138, 0.185]</td>
+<td><span class="rag rag-red">Red</span></td>
+<td><code>MET-FAIR-02-EOD-AGE_BAND</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>Observed/expected defaults: AGE_BAND=&lt;25</td>
+<td>AGE_BAND=&lt;25</td>
+<td>0.926</td>
+<td>[0.881, 0.974]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-LT25</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>AUC gap: AGE_BAND=&lt;25</td>
+<td>AGE_BAND=&lt;25</td>
+<td>0.009</td>
+<td>[-0.012, 0.029]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-LT25</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>Observed/expected defaults: AGE_BAND=25-34</td>
+<td>AGE_BAND=25-34</td>
+<td>0.989</td>
+<td>[0.959, 1.021]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-25-34</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>AUC gap: AGE_BAND=25-34</td>
+<td>AGE_BAND=25-34</td>
+<td>4.40e-05</td>
+<td>[-0.007, 0.007]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-25-34</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>Observed/expected defaults: AGE_BAND=35-44</td>
+<td>AGE_BAND=35-44</td>
+<td>1.043</td>
+<td>[1.008, 1.078]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-35-44</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>AUC gap: AGE_BAND=35-44</td>
+<td>AGE_BAND=35-44</td>
+<td>2.80e-04</td>
+<td>[-0.010, 0.010]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-35-44</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>Observed/expected defaults: AGE_BAND=45-54</td>
+<td>AGE_BAND=45-54</td>
+<td>1.027</td>
+<td>[0.980, 1.077]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-45-54</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>AUC gap: AGE_BAND=45-54</td>
+<td>AGE_BAND=45-54</td>
+<td>0.005</td>
+<td>[-0.010, 0.022]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-45-54</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>Observed/expected defaults: AGE_BAND=55+</td>
+<td>AGE_BAND=55+</td>
+<td>0.981</td>
+<td>[0.897, 1.065]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-55PLUS</code></td>
+</tr>
+<tr>
+<td>FAIR-05</td>
+<td>AUC gap: AGE_BAND=55+</td>
+<td>AGE_BAND=55+</td>
+<td>-0.004</td>
+<td>[-0.036, 0.028]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-55PLUS</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=&lt;25</td>
+<td>holdout · AGE_BAND=&lt;25</td>
+<td>0.760</td>
+<td>[0.696, 0.826]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-LT25-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=25-34</td>
+<td>holdout · AGE_BAND=25-34</td>
+<td>1.006</td>
+<td>[0.971, 1.045]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-25-34-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=35-44 (reference)</td>
+<td>holdout · AGE_BAND=35-44</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-35-44-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=45-54</td>
+<td>holdout · AGE_BAND=45-54</td>
+<td>0.940</td>
+<td>[0.892, 0.992]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-45-54-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: AGE_BAND=55+</td>
+<td>holdout · AGE_BAND=55+</td>
+<td>0.855</td>
+<td>[0.767, 0.947]</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-55PLUS-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: SEX=female</td>
+<td>SEX=female</td>
+<td>1.070</td>
+<td>[1.051, 1.089]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-04-AIR-SEX-FEMALE</code></td>
+</tr>
+<tr>
+<td>FAIR-04</td>
+<td>Adverse impact ratio: SEX=male (reference)</td>
+<td>SEX=male</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-FAIR-04-AIR-SEX-MALE</code></td>
+</tr>
+<tr>
+<td>FAIR-03</td>
+<td>Disparate impact ratio by SEX</td>
+<td>SEX</td>
+<td>0.935</td>
+<td>[0.918, 0.951]</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-03-DIR-SEX</code></td>
+</tr>
+<tr>
+<td>FAIR-07</td>
+<td>Direct use as an input: SEX</td>
+<td>SEX</td>
+<td>0.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-07-DIRECT_USE-SEX</code></td>
+</tr>
+<tr>
+<td>FAIR-07</td>
+<td>Direct use as an input: W_AGE</td>
+<td>W_AGE</td>
+<td>1.000</td>
+<td>—</td>
+<td><span class="rag rag-amber">Amber</span></td>
+<td><code>MET-FAIR-07-DIRECT_USE-W_AGE</code></td>
+</tr>
+<tr>
+<td>FAIR-07</td>
+<td>Direct use as an input: MARRIAGE</td>
+<td>MARRIAGE</td>
+<td>0.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-07-DIRECT_USE-MARRIAGE</code></td>
+</tr>
+<tr>
+<td>FAIR-07</td>
+<td>Direct use as an input: EDUCATION</td>
+<td>EDUCATION</td>
+<td>0.000</td>
+<td>—</td>
+<td><span class="rag rag-green">Green</span></td>
+<td><code>MET-FAIR-07-DIRECT_USE-EDUCATION</code></td>
+</tr>
+<tr>
+<td>FAIR-LDA</td>
+<td>Refit without W_AGE: change in Gini</td>
+<td>holdout · W_AGE</td>
+<td>-4.66e-04</td>
+<td>[-0.003, 0.002]</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-FAIR-LDA-DELTA_GINI-W_AGE-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>FAIR-LDA</td>
+<td>Refit without W_AGE: change in approval-rate ratio by AGE_BAND</td>
+<td>holdout · W_AGE</td>
+<td>0.035</td>
+<td>[0.012, 0.054]</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-FAIR-LDA-DELTA_APPROVAL_RATIO-W_AGE-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>PMA-IMPACT</td>
+<td>Decisions flipped by PMA</td>
+<td>PMA</td>
+<td>897.000</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-PMA-IMPACT-DECISIONS_FLIPPED-PMA</code></td>
+</tr>
+<tr>
+<td>PMA-IMPACT</td>
+<td>Approval-rate change from PMA</td>
+<td>PMA</td>
+<td>-0.030</td>
+<td>—</td>
+<td><span class="rag rag-na">N/A</span></td>
+<td><code>MET-PMA-IMPACT-APPROVAL_RATE_CHANGE-PMA</code></td>
+</tr>
+</tbody>
+</table>
+<p>Fairness testing indicates that the protected attribute variable W_AGE is directly used as a model input with a coefficient of 0.4490<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup>, which is recorded as Medium finding F-09 <sup id="fnref2:13"><a class="footnote-ref" href="#fn:13">13</a></sup> <sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup>. Equal opportunity difference by age band reached 0.161<sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup>, leading to High finding F-02 <sup id="fnref2:15"><a class="footnote-ref" href="#fn:15">15</a></sup>. Adverse impact ratio testing triggered High finding F-01 due to flagged results across age band categories <sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup> <sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup>. Refitting the model without W_AGE shows a change in approval-rate ratio by age band of 0.035<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup> and a Gini change of -0.000<sup id="fnref:19"><a class="footnote-ref" href="#fn:19">19</a></sup> <sup id="fnref2:18"><a class="footnote-ref" href="#fn:18">18</a></sup> <sup id="fnref2:19"><a class="footnote-ref" href="#fn:19">19</a></sup>. Remediation of these findings is necessary to ensure fairness supports SS1/23 evidence <sup id="fnref5:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<p><strong>Owner input required.</strong></p>
+<ul>
+<li>FAIR-07 Direct use as an input: W_AGE: Supply the Equality Act 2010 Sch. 3 para 20A evidence for using age: the risk assessment it supports and the reliable data source behind it.</li>
+</ul>
+<h2>12. Limitations, adjustments, findings and monitoring</h2>
+<p>High severity documentation drift findings F-12, F-13, F-14, and F-17 identify significant gaps regarding decision cutoff policy, post-model adjustments, override governance, and tier classification for this Tier 1<sup id="fnref:20"><a class="footnote-ref" href="#fn:20">20</a></sup> scorecard <sup id="fnref2:20"><a class="footnote-ref" href="#fn:20">20</a></sup> <sup id="fnref4:2"><a class="footnote-ref" href="#fn:2">2</a></sup>. Medium severity documentation drift findings F-11, F-15, and F-16 address incomplete specifications of model variables, approved business uses, and documented limitations <sup id="fnref5:3"><a class="footnote-ref" href="#fn:3">3</a></sup>. Additionally, evaluating the synthetic shift M1 out-of-time sample yields a population stability index of 0.153<sup id="fnref3:11"><a class="footnote-ref" href="#fn:11">11</a></sup>, demonstrating performance limitations under distribution shifts <sup id="fnref4:11"><a class="footnote-ref" href="#fn:11">11</a></sup>. Addressing these governance and documentation limitations will ensure model management supports SS1/23 evidence <sup id="fnref6:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<p><strong>Not tested in this run.</strong> These checks could not reach a result or are outside the prototype's scope; the
+opinion does not cover them.</p>
+<ul>
+<li>FAIR-06 proxy detection (a feature that stands in for a protected characteristic) is not built</li>
+<li>Intersectional fairness (combinations of characteristics) is not built</li>
+<li>Sensitivity tests other than SENS-02 (SENS-01, SENS-03, SENS-04) and stress tests are not built</li>
+<li>CAL-02 compared with the challenger model (Brier skill gap) is in the toolkit but not wired in this build</li>
+<li>EXPL-02 WoE monotonicity (bins ordered by risk) is in the toolkit but not wired in this build</li>
+</ul>
+<h3>Findings</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Finding</th>
+<th>SS1/23</th>
+<th>Status</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-01</td>
+<td>High</td>
+<td><strong>FAIR-04 · 4 results flagged</strong>: Flagged: Adverse impact ratio: AGE_BAND=&lt;25 (High); Adverse impact ratio: AGE_BAND=55+ (Medium); Adverse impact ratio: AGE_BAND=&lt;25 · holdout (Medium); Adverse impact ratio: AGE_BAND=55+ · holdout (Medium)</td>
+<td>SS-3.2b</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: a plan within 90 days, with an interim control.</td>
+</tr>
+<tr>
+<td>F-02</td>
+<td>High</td>
+<td><strong>FAIR-02 · Equal opportunity difference by AGE_BAND</strong>: FAIR-02 · Equal opportunity difference by AGE_BAND</td>
+<td>SS-3.2b</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: a plan within 90 days, with an interim control.</td>
+</tr>
+<tr>
+<td>F-03</td>
+<td>High</td>
+<td><strong>SENS-02 · Monotonicity under worsened delinquency</strong>: SENS-02 · Monotonicity under worsened delinquency</td>
+<td>SS-3.3b2</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: a plan within 90 days, with an interim control.</td>
+</tr>
+<tr>
+<td>F-04</td>
+<td>Medium</td>
+<td><strong>DISC-01 · Gini</strong>: DISC-01 · Gini</td>
+<td>SS-3.3b1</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.</td>
+</tr>
+<tr>
+<td>F-05</td>
+<td>Medium</td>
+<td><strong>BT-01 · Out-of-sample back-test: relative Gini drop (dev to holdout)</strong>: BT-01 · Out-of-sample back-test: relative Gini drop (dev to holdout)</td>
+<td>SS-3.3b1</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.</td>
+</tr>
+<tr>
+<td>F-06</td>
+<td>Medium</td>
+<td><strong>STAB-01 · Population stability index (score)</strong>: STAB-01 · Population stability index (score)</td>
+<td>SS-4.4</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.</td>
+</tr>
+<tr>
+<td>F-07</td>
+<td>Medium</td>
+<td><strong>STAB-02 · 5 results flagged</strong>: Flagged: Characteristic stability index: W_DLQ_CUR · oot (Medium); Characteristic stability index: W_DLQ_MAX5 · oot (Medium); Characteristic stability index: W_DLQ_CNT6 · oot (Medium); Characteristic stability index: W_UTIL_M1 · oot (Medium); Characteristic stability index: W_PAYR_M1 · oot (Medium)</td>
+<td>SS-4.4</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.</td>
+</tr>
+<tr>
+<td>F-08</td>
+<td>Medium</td>
+<td><strong>EXPL-01 · 6 results flagged</strong>: Flagged: Information value: W_DLQ_CUR · dev (Medium); Information value: W_DLQ_MAX5 · dev (Medium); Information value: W_DLQ_CNT6 · dev (Medium); Information value: W_NOUSE_CNT6 · dev (Medium); Information value: W_AGE · dev (Medium); Information value: W_BAL_GRW3 · dev (Medium)</td>
+<td>SS-4.2a</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.</td>
+</tr>
+<tr>
+<td>F-09</td>
+<td>Medium</td>
+<td><strong>FAIR-07 · Direct use as an input: W_AGE</strong>: FAIR-07 · Direct use as an input: W_AGE</td>
+<td>SS-3.2b</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.</td>
+</tr>
+<tr>
+<td>F-10</td>
+<td>Medium</td>
+<td><strong>BT-02 synthetic</strong>: No genuine out-of-time data: the OOT sample is a synthetic covariate shift.</td>
+<td>SS-3.3b1</td>
+<td>confirmed</td>
+<td>Investigate the result and record the remediation, or the rationale for accepting it: within 180 days.</td>
+</tr>
+<tr>
+<td>F-11</td>
+<td>Medium</td>
+<td><strong>Documentation drift: variables</strong>: Documentation drift (variables): compare the document evidence <sup id="fnref:25"><a class="footnote-ref" href="#fn:25">25</a></sup> with the code evidence <sup id="fnref:26"><a class="footnote-ref" href="#fn:26">26</a></sup></td>
+<td>SS-3.5a, SS-3.1, SS-3.5b</td>
+<td>confirmed</td>
+<td>The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): within 180 days.</td>
+</tr>
+<tr>
+<td>F-12</td>
+<td>High</td>
+<td><strong>Documentation drift: cutoff</strong>: Documentation drift (cutoff): compare the document evidence <sup id="fnref:27"><a class="footnote-ref" href="#fn:27">27</a></sup> with the code evidence 520<sup id="fnref:28"><a class="footnote-ref" href="#fn:28">28</a></sup></td>
+<td>SS-3.5a, SS-3.4</td>
+<td>confirmed</td>
+<td>The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): a plan within 90 days, with an interim control.</td>
+</tr>
+<tr>
+<td>F-13</td>
+<td>High</td>
+<td><strong>Documentation drift: adjustment</strong>: Documentation drift (adjustment): compare the document evidence <sup id="fnref2:27"><a class="footnote-ref" href="#fn:27">27</a></sup> with the code evidence <sup id="fnref:29"><a class="footnote-ref" href="#fn:29">29</a></sup></td>
+<td>SS-3.5a, SS-5.1, SS-3.4, SS-3.5b</td>
+<td>confirmed</td>
+<td>Record the post-model adjustment as unapproved. The model owner then either removes it through change control, with its impact on decisions assessed and approved, or justifies it with results with and without it, its approval and a review or expiry date; the independent validator reviews either outcome: a plan within 90 days, with an interim control.</td>
+</tr>
+<tr>
+<td>F-14</td>
+<td>High</td>
+<td><strong>Documentation drift: override</strong>: Documentation drift (override): compare the document evidence <sup id="fnref3:27"><a class="footnote-ref" href="#fn:27">27</a></sup> with the code evidence <sup id="fnref:30"><a class="footnote-ref" href="#fn:30">30</a></sup></td>
+<td>SS-3.5a, SS-3.4</td>
+<td>confirmed</td>
+<td>Record the override rules as unapproved. The model owner then either removes them through change control, with their impact on decisions assessed and approved, or documents and justifies them: who may override, on what grounds, how each override is approved and how overrides are monitored; the independent validator reviews either outcome: a plan within 90 days, with an interim control.</td>
+</tr>
+<tr>
+<td>F-15</td>
+<td>Medium</td>
+<td><strong>Documentation drift: use</strong>: Documentation drift (use): compare the document evidence <sup id="fnref:31"><a class="footnote-ref" href="#fn:31">31</a></sup> with the code evidence <sup id="fnref:32"><a class="footnote-ref" href="#fn:32">32</a></sup></td>
+<td>SS-3.5a, SS-1.2c1, SS-5.3</td>
+<td>confirmed</td>
+<td>Escalate this use to model risk management: the model owner either has the model approved and validated for it and recorded in the inventory, or stops it; until then it is recorded as an exception: within 180 days.</td>
+</tr>
+<tr>
+<td>F-16</td>
+<td>Medium</td>
+<td><strong>Documentation drift: limitation</strong>: Documentation drift (limitation): compare the document evidence <sup id="fnref:33"><a class="footnote-ref" href="#fn:33">33</a></sup> with the code evidence <sup id="fnref2:26"><a class="footnote-ref" href="#fn:26">26</a></sup></td>
+<td>SS-3.5a, SS-1.2c2, SS-3.1c</td>
+<td>confirmed</td>
+<td>The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): within 180 days.</td>
+</tr>
+<tr>
+<td>F-17</td>
+<td>High</td>
+<td><strong>Documentation drift: tier</strong>: Documentation drift (tier): compare the document evidence <sup id="fnref:34"><a class="footnote-ref" href="#fn:34">34</a></sup> with the code evidence Tier 1<sup id="fnref4:20"><a class="footnote-ref" href="#fn:20">20</a></sup></td>
+<td>SS-3.5a, SS-1.3a, SS-1.3e</td>
+<td>confirmed</td>
+<td>The model owner decides whether the code or the document reflects the approved model, corrects the other and records the approval (a material change also needs validation): a plan within 90 days, with an interim control.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Appendix A · SS1/23 coverage</h2>
+<p>Coverage 62% = Evidenced ÷ (all items − N/A − out of factory scope) = 16 ÷ 26. Out of factory scope: 19 items (firm-level governance). Coverage and test RAG are separate: a Red test can be fully evidenced.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Clause</th>
+<th>Requirement</th>
+<th>Coverage</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SS-1.1</td>
+<td>1.1(a)</td>
+<td>Use the PRA model definition to set MRM scope; qualitative outputs count</td>
+<td>Out of factory scope</td>
+<td>Firm-level MRM scoping. The factory ingests artefacts the firm has already declared as models (model.yaml); model-or-not triage is not built.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-1.1b</td>
+<td>1.1(b)–(c)</td>
+<td>Complex deterministic rules that are not models still need documented controls</td>
+<td>Out of factory scope</td>
+<td>A DQM register is a firm-level control. Decision rules found in code are reported as drift findings and documented in D5 and D8.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-1.2a</td>
+<td>1.2(a)–(b)</td>
+<td>Complete firm-wide inventory covering models in use, in development and decommissioned, with interdependencies</td>
+<td>Out of factory scope</td>
+<td>The firm-wide inventory is a firm process. The factory writes one inventory record per model it processes, confirmed at G1.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-1.2c1</td>
+<td>1.2(c)(i)</td>
+<td>Purpose, product, intended vs actual use, operating boundaries</td>
+<td>Partial</td>
+<td>open OWNER INPUT</td>
+<td><code>DOC-GEN-D2-PURPOSE-USE</code></td>
+</tr>
+<tr>
+<td>SS-1.2c2</td>
+<td>1.2(c)(ii)</td>
+<td>Assumptions and limitations</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>DOC-GEN-D8-LIMITATIONS-ASSUMPTIONS</code></td>
+</tr>
+<tr>
+<td>SS-1.2c3</td>
+<td>1.2(c)(iii)</td>
+<td>Validation findings, dates indicators were last updated, open remediation</td>
+<td>Out of factory scope</td>
+<td>Inventory write-back happens after G5 release, and monitoring indicators need the Monitor stage, which is cut (D-014). Supporting artefact: findings.json and the G4/G5 approvals in audit.jsonl.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-1.2c4</td>
+<td>1.2(c)(iv)</td>
+<td>Named validators, last validation date, future frequency</td>
+<td>Partial</td>
+<td>sign-offs scripted (test fixture): the names are placeholders</td>
+<td><code>APPROVAL-G1-IV-1</code>, <code>APPROVAL-G1-MD-1</code>, <code>APPROVAL-G2-MD-1</code>, <code>APPROVAL-G3-MD-1</code>, <code>APPROVAL-G4-FINDINGS-CONFIRMED</code>, <code>APPROVAL-G4-FINDINGS-CRITICAL</code> …</td>
+</tr>
+<tr>
+<td>SS-1.3a</td>
+<td>1.3(a)–(c)</td>
+<td>Tier from materiality (size and qualitative) and complexity (data, method, implementation, use, interpretability, bias)</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>APPROVAL-G1-IV-1</code>, <code>APPROVAL-G1-MD-1</code>, <code>DATA-TIER</code></td>
+</tr>
+<tr>
+<td>SS-1.3d</td>
+<td>1.3(d)</td>
+<td>The tiering approach itself is reviewed periodically</td>
+<td>Out of factory scope</td>
+<td>Firm-level review of the tiering approach. Supporting artefact: the tiering rule version recorded with each inventory record.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-1.3e</td>
+<td>1.3(e)</td>
+<td>Tier independently reassessed at each validation</td>
+<td>Partial</td>
+<td>The independent validator approves the proposed tier at G1, but the blind re-score is not built.</td>
+<td><code>APPROVAL-G1-IV-1</code>, <code>APPROVAL-G1-MD-1</code></td>
+</tr>
+<tr>
+<td>SS-2.1</td>
+<td>2.1(c)(iv)</td>
+<td>Risk appetite includes performance thresholds and error tolerance</td>
+<td>Out of factory scope</td>
+<td>Risk appetite is set by the firm. Supporting artefact: thresholds.yaml and parity.yaml, hashed and approved by the IV at G1 before any result exists (C17).</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-2.2</td>
+<td>2.2(b)(iii)–(iv); Intro 2.14</td>
+<td>Ensure effective challenge and independent validation</td>
+<td>Partial</td>
+<td>sign-offs scripted (test fixture): the names are placeholders</td>
+<td><code>APPROVAL-G4-FINDINGS-CONFIRMED</code>, <code>APPROVAL-G4-FINDINGS-CRITICAL</code>, <code>APPROVAL-G4-FINDINGS-HIGH</code>, <code>APPROVAL-G4-FINDINGS-LOW</code>, <code>APPROVAL-G4-FINDINGS-MEDIUM</code>, <code>APPROVAL-G4-FINDINGS-OBSERVATION</code> …</td>
+</tr>
+<tr>
+<td>SS-2.3</td>
+<td>2.3(c)(iii),(v),(vi)</td>
+<td>Written standards for development, validation and monitoring, including thresholds, recalibration criteria and back-testing</td>
+<td>Out of factory scope</td>
+<td>Firm-level written standards. Supporting artefact: docs/specs/01-validation-and-ss123.md and thresholds.yaml.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-2.4</td>
+<td>2.4(a),(c)–(f)</td>
+<td>Owner, users and developers documented; validators have expertise and standing</td>
+<td>Partial</td>
+<td>sign-offs scripted (test fixture): the names are placeholders</td>
+<td><code>APPROVAL-G1-IV-1</code>, <code>APPROVAL-G1-MD-1</code>, <code>APPROVAL-G2-MD-1</code>, <code>APPROVAL-G3-MD-1</code>, <code>APPROVAL-G4-FINDINGS-CONFIRMED</code>, <code>APPROVAL-G4-FINDINGS-CRITICAL</code> …</td>
+</tr>
+<tr>
+<td>SS-2.5</td>
+<td>2.5(b)</td>
+<td>Internal audit can verify controls</td>
+<td>Out of factory scope</td>
+<td>Internal audit is a firm function. Supporting artefact: the hash-chained audit log exported to runs/&lt;run_id&gt;/audit.jsonl, checked by verify_chain().</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-2.6</td>
+<td>2.6(b)(i)–(iii)</td>
+<td>Vendor models: validated to the firm's standard, own use validated, monitored with own outcomes</td>
+<td>Out of factory scope</td>
+<td>Applies to the factory's own LLM agents, which are inventoried with agent cards (P5), not to the model under validation.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-3.1</td>
+<td>3.1(a)–(b)</td>
+<td>Clear purpose and design objectives; technique backed by research or practice; compared with alternatives</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>CODE-MODEL-STATEMENT</code>, <code>DOC-GEN-D2-PURPOSE-USE</code>, <code>MET-BENCH-01-DELTA_AUC-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>SS-3.1c</td>
+<td>3.1(c)</td>
+<td>Communicate merits, limitations and sensitivities</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>DOC-GEN-D8-LIMITATIONS-ASSUMPTIONS</code>, <code>MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>SS-3.2a</td>
+<td>3.2(a),(c)</td>
+<td>Data suitable and representative; if not, assess the impact and reflect it in the tier</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>DATA-PROFILE-EVENT-RATE</code>, <code>DATA-PROFILE-EVENT-RATE-DEV</code>, <code>DATA-PROFILE-EVENT-RATE-HOLDOUT</code>, <code>DATA-PROFILE-EVENT-RATE-OOT</code>, <code>DATA-PROFILE-GROUPS-PRESENT</code>, <code>DATA-PROFILE-ROWS</code> …</td>
+</tr>
+<tr>
+<td>SS-3.2b</td>
+<td>3.2(b)</td>
+<td>No inappropriate bias in the data; data use meets privacy requirements</td>
+<td>Partial</td>
+<td>open OWNER INPUT</td>
+<td><code>DATA-PROFILE-GROUPS-PRESENT</code>, <code>MET-FAIR-02-EOD-AGE_BAND</code>, <code>MET-FAIR-03-DIR-SEX</code>, <code>MET-FAIR-04-AIR-AGE_BAND-25-34</code>, <code>MET-FAIR-04-AIR-AGE_BAND-25-34-HOLDOUT</code>, <code>MET-FAIR-04-AIR-AGE_BAND-35-44</code> …</td>
+</tr>
+<tr>
+<td>SS-3.2d</td>
+<td>3.2(d)–(e)</td>
+<td>Data adjustments and proxies documented, validated and recorded in the inventory; alternative data recorded</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>DATA-DICT</code></td>
+</tr>
+<tr>
+<td>SS-3.3a</td>
+<td>3.3(a), 3.5(b)(iii)</td>
+<td>Clear quality tests; outline of the monitoring pack</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>MET-CAL-01-HL_PVALUE-DEV</code>, <code>MET-CAL-02-BRIER-DEV</code>, <code>MET-CAL-02-BSS-DEV</code>, <code>MET-CAL-04-JEFFREYS_PVALUE-G1-DEV</code>, <code>MET-CAL-04-JEFFREYS_PVALUE-G10-DEV</code>, <code>MET-CAL-04-JEFFREYS_PVALUE-G2-DEV</code> …</td>
+</tr>
+<tr>
+<td>SS-3.3b1</td>
+<td>3.3(b)(i)</td>
+<td>Backward-looking tests across a range of conditions</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>MET-BENCH-01-DELTA_AUC-HOLDOUT</code>, <code>MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT</code>, <code>MET-BT-02-RELATIVE_GINI_DROP-OOT</code>, <code>MET-CAL-01-HL_PVALUE-HOLDOUT</code>, <code>MET-CAL-01-HL_PVALUE-OOT</code>, <code>MET-CAL-02-BRIER-HOLDOUT</code> …</td>
+</tr>
+<tr>
+<td>SS-3.3b2</td>
+<td>3.3(b)(ii)</td>
+<td>Forward-looking scenarios; sensitivity analysis to set operating boundaries</td>
+<td>Partial</td>
+<td>Only SENS-02 (monotonicity) is in the MVP; SENS-01, SENS-03, SENS-04 and STRESS-01 are cut (D-014).</td>
+<td><code>MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>SS-3.3b3</td>
+<td>3.3(b)(iii)</td>
+<td>Comparison with challenger models</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>MET-BENCH-01-DELTA_AUC-HOLDOUT</code></td>
+</tr>
+<tr>
+<td>SS-3.3c</td>
+<td>3.3(c)</td>
+<td>Material change: parallel outcomes analysis of before vs after against actual outcomes</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>PAR-A-L0</code>, <code>PAR-A-L2</code>, <code>PAR-A-L3</code>, <code>PAR-A-L4</code>, <code>PAR-A-STATUS</code>, <code>PAR-B-IT1-DIAGNOSIS</code> …</td>
+</tr>
+<tr>
+<td>SS-3.4</td>
+<td>3.4(a)–(g)</td>
+<td>Expert-judgement adjustments justified, recorded in the inventory and governed</td>
+<td>Partial</td>
+<td>open documentation drift, DRIFT-03 (adjustment), DRIFT-04 (override): the document and the code disagree until the owner resolves it</td>
+<td><code>CODE-ADJ-1</code>, <code>CODE-CONST-CUTOFF</code></td>
+</tr>
+<tr>
+<td>SS-3.5a</td>
+<td>3.5(a)</td>
+<td>A third party could understand the model and replicate its estimates</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>DOC-GEN-D9-DRIFT</code>, <code>PAR-B-L1</code>, <code>PAR-HELDOUT-L1</code></td>
+</tr>
+<tr>
+<td>SS-3.5b</td>
+<td>3.5(b)(i)–(iv)</td>
+<td>Documentation covers data, methodology, performance tests, limitations and expert judgement</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>CODE-MODEL-STATEMENT</code>, <code>DOC-GEN-D4-METHOD-MODEL</code></td>
+</tr>
+<tr>
+<td>SS-3.6</td>
+<td>3.6(a)–(b)</td>
+<td>Tested systems with quality and change control; implementation test results documented</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>TEST-FACTORY-COMMIT</code>, <code>TEST-LOCKFILE-SHA256</code>, <code>TEST-PARITY-SUITE</code>, <code>TEST-PORT-SHA256-RUN-A</code>, <code>TEST-PORT-SHA256-RUN-B</code>, <code>TEST-SANDBOX-ISOLATION</code></td>
+</tr>
+<tr>
+<td>SS-4.1</td>
+<td>4.1(a)–(e)</td>
+<td>Objective validation, independent of developers and owners</td>
+<td>Partial</td>
+<td>sign-offs scripted (test fixture): the names are placeholders</td>
+<td><code>APPROVAL-G4-FINDINGS-CONFIRMED</code>, <code>APPROVAL-G4-FINDINGS-CRITICAL</code>, <code>APPROVAL-G4-FINDINGS-HIGH</code>, <code>APPROVAL-G4-FINDINGS-LOW</code>, <code>APPROVAL-G4-FINDINGS-MEDIUM</code>, <code>APPROVAL-G4-FINDINGS-OBSERVATION</code> …</td>
+</tr>
+<tr>
+<td>SS-4.2a</td>
+<td>4.2(a)(i)–(iii)</td>
+<td>Review all components and conceptual soundness; critically analyse development evidence and data</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>MET-EXPL-01-IV-W_AGE-DEV</code>, <code>MET-EXPL-01-IV-W_BAL_GRW3-DEV</code>, <code>MET-EXPL-01-IV-W_DLQ_CNT6-DEV</code>, <code>MET-EXPL-01-IV-W_DLQ_CUR-DEV</code>, <code>MET-EXPL-01-IV-W_DLQ_MAX5-DEV</code>, <code>MET-EXPL-01-IV-W_LIMIT_BAL-DEV</code> …</td>
+</tr>
+<tr>
+<td>SS-4.2a4</td>
+<td>4.2(a)(iv)</td>
+<td>Evaluate qualitative judgements</td>
+<td>Out of factory scope</td>
+<td>A judgement of the named human validator. The factory lists the adjustments and OWNER INPUT items and records the IV's disposition at G4.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-4.2a5</td>
+<td>4.2(a)(v)</td>
+<td>Additional testing; review the developer's sensitivity analysis</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>MET-BENCH-01-DELTA_AUC-HOLDOUT</code>, <code>MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT</code>, <code>MET-BT-02-RELATIVE_GINI_DROP-OOT</code>, <code>MET-CAL-01-HL_PVALUE-DEV</code>, <code>MET-CAL-01-HL_PVALUE-HOLDOUT</code>, <code>MET-CAL-01-HL_PVALUE-OOT</code> …</td>
+</tr>
+<tr>
+<td>SS-4.2b</td>
+<td>4.2(b)</td>
+<td>Depth of review set by tier</td>
+<td>Out of factory scope</td>
+<td>Tier-based test profiles are not built (D-014): every model receives the same core suite, which is the Tier 1 depth for the metrics in scope.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-4.3</td>
+<td>4.3(a)(i)–(iii)</td>
+<td>Verify inputs; code that is accurate, controlled and auditable; reporting outputs</td>
+<td>Evidenced</td>
+<td></td>
+<td><code>MET-DQ-01-COLUMNS_WITH_ISSUES</code>, <code>PAR-A-L0</code>, <code>PAR-A-L2</code>, <code>PAR-A-L3</code>, <code>PAR-A-L4</code>, <code>PAR-A-STATUS</code> …</td>
+</tr>
+<tr>
+<td>SS-4.4</td>
+<td>4.4(a)–(e)</td>
+<td>Monitor against development thresholds using benchmarking, sensitivity, override analysis and parallel outcomes; frequency set by tier</td>
+<td>Out of factory scope</td>
+<td>The Monitor stage is cut (D-014). Supporting artefact: the monitoring pack in documentation section D6.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-4.5</td>
+<td>4.5(a)–(b)</td>
+<td>Periodic revalidation at a tier-based frequency</td>
+<td>Out of factory scope</td>
+<td>Revalidation scheduling is a firm process. Supporting artefact: the report states the next revalidation date from the tier.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-5.1</td>
+<td>5.1(a)–(g)</td>
+<td>PMAs governed; results reported with and without PMAs; independent review</td>
+<td>Partial</td>
+<td>open documentation drift, DRIFT-03 (adjustment): the document and the code disagree until the owner resolves it</td>
+<td><code>CODE-CONST-PMA_F</code>, <code>MET-PMA-IMPACT-APPROVAL_RATE_CHANGE-PMA</code>, <code>MET-PMA-IMPACT-DECISIONS_FLIPPED-PMA</code></td>
+</tr>
+<tr>
+<td>SS-5.2</td>
+<td>5.2(a)–(b)</td>
+<td>Restrict use when deficiencies are significant; track remediation in the inventory</td>
+<td>Out of factory scope</td>
+<td>Use restrictions are decided by the Approver at G5 and remediation is tracked by the firm. Supporting artefact: the G5 approval in audit.jsonl.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-5.3</td>
+<td>5.3(a)–(b), fn 23</td>
+<td>Exceptions escalated: unvalidated use, use outside purpose, persistent breaches, back-tests inconsistent with outcomes</td>
+<td>Out of factory scope</td>
+<td>Escalation is a firm process. Supporting artefact: drift findings flag use beyond the stated purpose and overdue validation.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-AI.1</td>
+<td>1.1(a), fn 4</td>
+<td>LLM agents whose outputs inform decisions meet the model definition</td>
+<td>Out of factory scope</td>
+<td>Applies to the factory's own LLM agents (agent cards, P5), not to the model under validation.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-AI.2</td>
+<td>1.3(c)(i)–(ii)</td>
+<td>Complexity uplift for advanced techniques</td>
+<td>Out of factory scope</td>
+<td>Applies to the factory's own LLM agents (C12: any LLM or agentic method sets complexity to 3), not to the model under validation.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-AI.3</td>
+<td>3.3(c), fn 19</td>
+<td>Models that change autonomously must be re-tested</td>
+<td>Out of factory scope</td>
+<td>Applies to the factory's own LLM agents (pinned model IDs and served versions on agent cards), not to the model under validation.</td>
+<td></td>
+</tr>
+<tr>
+<td>SS-AI.4</td>
+<td>2.3(a)</td>
+<td>Policies reviewed for new technologies</td>
+<td>Out of factory scope</td>
+<td>Firm-level policy review. Supporting artefact: the factory's Responsible AI note.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix B · Evidence register</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence ID</th>
+<th>Type</th>
+<th>Title</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APPROVAL-G1-IV-1</code></td>
+<td>APPROVAL</td>
+<td>G1 approve by Demo Validator (independent validator)</td>
+<td>Demo Validator · approve</td>
+<td>audit log</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G1-MD-1</code></td>
+<td>APPROVAL</td>
+<td>G1 approve by Demo Developer (model developer)</td>
+<td>Demo Developer · approve</td>
+<td>audit log</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G2-MD-1</code></td>
+<td>APPROVAL</td>
+<td>G2 approve by Demo Developer (model developer)</td>
+<td>Demo Developer · approve</td>
+<td>audit log</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G3-MD-1</code></td>
+<td>APPROVAL</td>
+<td>G3 approve by Demo Developer (model developer)</td>
+<td>Demo Developer · approve</td>
+<td>audit log</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G4-FINDINGS-CONFIRMED</code></td>
+<td>APPROVAL</td>
+<td>Findings confirmed or edited by the independent validator at G4</td>
+<td>17</td>
+<td>findings.json</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G4-FINDINGS-CRITICAL</code></td>
+<td>APPROVAL</td>
+<td>Critical findings confirmed at G4</td>
+<td>0</td>
+<td>findings.json</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G4-FINDINGS-HIGH</code></td>
+<td>APPROVAL</td>
+<td>High findings confirmed at G4</td>
+<td>7</td>
+<td>findings.json</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G4-FINDINGS-LOW</code></td>
+<td>APPROVAL</td>
+<td>Low findings confirmed at G4</td>
+<td>0</td>
+<td>findings.json</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G4-FINDINGS-MEDIUM</code></td>
+<td>APPROVAL</td>
+<td>Medium findings confirmed at G4</td>
+<td>10</td>
+<td>findings.json</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G4-FINDINGS-OBSERVATION</code></td>
+<td>APPROVAL</td>
+<td>Observation findings confirmed at G4</td>
+<td>0</td>
+<td>findings.json</td>
+</tr>
+<tr>
+<td><code>APPROVAL-G4-IV-1</code></td>
+<td>APPROVAL</td>
+<td>G4 approve by Demo Validator (independent validator)</td>
+<td>Demo Validator · approve</td>
+<td>audit log</td>
+</tr>
+<tr>
+<td><code>CODE-ADJ-1</code></td>
+<td>CODE</td>
+<td>Adjustment to PD or score</td>
+<td>PD_ADJ = min(PD * &amp;PMA_F, 0.9999);</td>
+<td>code/m1_pd_scorecard.sas#L52</td>
+</tr>
+<tr>
+<td><code>CODE-CMP-1</code></td>
+<td>CODE</td>
+<td>Threshold or cut-off comparison</td>
+<td>if      SCORE &gt;= 560 then BAND = 'A';</td>
+<td>code/m1_pd_scorecard.sas#L54</td>
+</tr>
+<tr>
+<td><code>CODE-CMP-2</code></td>
+<td>CODE</td>
+<td>Threshold or cut-off comparison</td>
+<td>else if SCORE &gt;= 540 then BAND = 'B';</td>
+<td>code/m1_pd_scorecard.sas#L55</td>
+</tr>
+<tr>
+<td><code>CODE-CMP-3</code></td>
+<td>CODE</td>
+<td>Threshold or cut-off comparison</td>
+<td>else if SCORE &gt;= 520 then BAND = 'C';</td>
+<td>code/m1_pd_scorecard.sas#L56</td>
+</tr>
+<tr>
+<td><code>CODE-CMP-4</code></td>
+<td>CODE</td>
+<td>Threshold or cut-off comparison</td>
+<td>else if SCORE &gt;= 500 then BAND = 'D';</td>
+<td>code/m1_pd_scorecard.sas#L57</td>
+</tr>
+<tr>
+<td><code>CODE-CMP-5</code></td>
+<td>CODE</td>
+<td>Threshold or cut-off comparison</td>
+<td>else if SCORE &gt;= 480 then BAND = 'E';</td>
+<td>code/m1_pd_scorecard.sas#L58</td>
+</tr>
+<tr>
+<td><code>CODE-CMP-6</code></td>
+<td>CODE</td>
+<td>Threshold or cut-off comparison</td>
+<td>if SCORE &gt;= &amp;CUTOFF then DECISION = 'APPROVE'; else DECISION = 'DECLINE';</td>
+<td>code/m1_pd_scorecard.sas#L60</td>
+</tr>
+<tr>
+<td><code>CODE-CMP-7</code></td>
+<td>CODE</td>
+<td>Threshold or cut-off comparison</td>
+<td>if LIMIT_BAL &gt;= 500000 and DECISION = 'DECLINE' and DLQ_CUR &lt; 2 and SCORE &gt;= &amp;CUTOFF - 15</td>
+<td>code/m1_pd_scorecard.sas#L62</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-CUTOFF</code></td>
+<td>CODE</td>
+<td>Constant CUTOFF in the code: %let CUTOFF = 520;</td>
+<td>520</td>
+<td>code/m1_pd_scorecard.sas#L10</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-FACTOR</code></td>
+<td>CODE</td>
+<td>Constant FACTOR in the code: %let FACTOR = 28.8539;</td>
+<td>28.8539</td>
+<td>code/m1_pd_scorecard.sas#L8</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-MODVARS</code></td>
+<td>CODE</td>
+<td>Constant MODVARS in the code: %let MODVARS = W_DLQ_CUR W_DLQ_MAX5 W_DLQ_CNT6 W_REV_CNT6 W_NOUSE_CNT6 W_PIF_CNT6 W_UTIL_M1 W_PAYR_M1 W_LIMIT_BAL W_PAYA</td>
+<td>%let MODVARS = W_DLQ_CUR W_DLQ_MAX5 W_DLQ_CNT6 W_REV_CNT6 W_NOUSE_CNT6 W_PIF_CNT6 W_UTIL_M1 W_PAYR_M1 W_LIMIT_BAL W_PAYAMT_AVG3 W_AGE W_BAL_GRW3;</td>
+<td>code/m1_pd_scorecard.sas#L12-L13</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-N</code></td>
+<td>CODE</td>
+<td>Constant N in the code: %let N = %sysfunc(countw(&amp;EDGES, %str( )));</td>
+<td>%let N = %sysfunc(countw(&amp;EDGES, %str( )));</td>
+<td>code/m1_woe_bins.sas#L4</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-OFFSET</code></td>
+<td>CODE</td>
+<td>Constant OFFSET in the code: %let OFFSET = 487.1229;</td>
+<td>487.1229</td>
+<td>code/m1_pd_scorecard.sas#L9</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-OUT</code></td>
+<td>CODE</td>
+<td>Constant OUT in the code: %let OUT = &amp;ROOT/out;</td>
+<td>%let OUT = &amp;ROOT/out;</td>
+<td>code/m1_pd_scorecard.sas#L7</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-PMA_F</code></td>
+<td>CODE</td>
+<td>Constant PMA_F in the code: %let PMA_F = 1.15;</td>
+<td>1.15</td>
+<td>code/m1_pd_scorecard.sas#L11</td>
+</tr>
+<tr>
+<td><code>CODE-CONST-ROOT</code></td>
+<td>CODE</td>
+<td>Constant ROOT in the code: %let ROOT = %sysget(HOME)/m1;</td>
+<td>%let ROOT = %sysget(HOME)/m1;</td>
+<td>code/m1_pd_scorecard.sas#L6</td>
+</tr>
+<tr>
+<td><code>CODE-EVENT-OPTION</code></td>
+<td>CODE</td>
+<td>Event option in the modelling call (None = SAS default ordering)</td>
+<td>none (default ordering)</td>
+<td>code/m1_pd_scorecard.sas#L43</td>
+</tr>
+<tr>
+<td><code>CODE-FORMULA-1</code></td>
+<td>CODE</td>
+<td>Scoring formula</td>
+<td>PD     = 1 / (1 + exp(XB));</td>
+<td>code/m1_pd_scorecard.sas#L51</td>
+</tr>
+<tr>
+<td><code>CODE-FORMULA-2</code></td>
+<td>CODE</td>
+<td>Scoring formula</td>
+<td>PD_ADJ = min(PD * &amp;PMA_F, 0.9999);</td>
+<td>code/m1_pd_scorecard.sas#L52</td>
+</tr>
+<tr>
+<td><code>CODE-FORMULA-3</code></td>
+<td>CODE</td>
+<td>Scoring formula</td>
+<td>SCORE  = round(&amp;OFFSET + &amp;FACTOR * log((1 - PD_ADJ) / PD_ADJ), 1);</td>
+<td>code/m1_pd_scorecard.sas#L53</td>
+</tr>
+<tr>
+<td><code>CODE-MODEL-STATEMENT</code></td>
+<td>CODE</td>
+<td>Model statement</td>
+<td>model BAD_DEV = &amp;MODVARS;</td>
+<td>code/m1_pd_scorecard.sas#L43</td>
+</tr>
+<tr>
+<td><code>CODE-N-PREDICTORS</code></td>
+<td>CODE</td>
+<td>Number of model inputs in the code</td>
+<td>12</td>
+<td>code/m1_pd_scorecard.sas#L43</td>
+</tr>
+<tr>
+<td><code>CODE-NOTE-1</code></td>
+<td>CODE</td>
+<td>Maintenance note in a comment</td>
+<td>%let PMA_F   = 1.15;                 /* TEMP COVID OVERLAY - REMOVE 31DEC2021 */</td>
+<td>code/m1_pd_scorecard.sas#L11</td>
+</tr>
+<tr>
+<td><code>CODE-NOTE-2</code></td>
+<td>CODE</td>
+<td>Maintenance note in a comment</td>
+<td>/* M1_WOE_BINS.SAS - FROZEN COARSE CLASSING 2018. WOE=LN(%GOOD/%BAD). AGE,BAL_GRW3 ADDED 2021 */</td>
+<td>code/m1_woe_bins.sas#L1</td>
+</tr>
+<tr>
+<td><code>CODE-OVR-1</code></td>
+<td>CODE</td>
+<td>Override rule</td>
+<td>if UTIL_M1 &gt;= 1 and DECISION = 'APPROVE' then do; DECISION = 'DECLINE'; OVR_CODE = 'P01'; end;</td>
+<td>code/m1_pd_scorecard.sas#L61</td>
+</tr>
+<tr>
+<td><code>CODE-OVR-2</code></td>
+<td>CODE</td>
+<td>Override rule</td>
+<td>then do; DECISION = 'APPROVE'; OVR_CODE = 'V01'; end;          /* VIP - RISK DIR 2019 */</td>
+<td>code/m1_pd_scorecard.sas#L63</td>
+</tr>
+<tr>
+<td><code>CODE-PREDICTORS</code></td>
+<td>CODE</td>
+<td>Model inputs used in the code</td>
+<td>W_DLQ_CUR, W_DLQ_MAX5, W_DLQ_CNT6, W_REV_CNT6, W_NOUSE_CNT6, W_PIF_CNT6, W_UTIL_M1, W_PAYR_M1, W_LIMIT_BAL, W_PAYAMT_AVG3, W_AGE, W_BAL_GRW3</td>
+<td>code/m1_pd_scorecard.sas#L43</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-INTERCEPT</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for Intercept</td>
+<td>1.3454</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_AGE</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_AGE</td>
+<td>0.4490</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_BAL_GRW3</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_BAL_GRW3</td>
+<td>0.7202</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_DLQ_CNT6</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_DLQ_CNT6</td>
+<td>0.1916</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_DLQ_CUR</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_DLQ_CUR</td>
+<td>0.6040</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_DLQ_MAX5</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_DLQ_MAX5</td>
+<td>0.2082</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_LIMIT_BAL</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_LIMIT_BAL</td>
+<td>0.1528</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_NOUSE_CNT6</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_NOUSE_CNT6</td>
+<td>0.6949</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_PAYAMT_AVG3</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_PAYAMT_AVG3</td>
+<td>0.6125</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_PAYR_M1</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_PAYR_M1</td>
+<td>0.1651</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_PIF_CNT6</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_PIF_CNT6</td>
+<td>0.1970</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_REV_CNT6</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_REV_CNT6</td>
+<td>0.4114</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-COEF-W_UTIL_M1</code></td>
+<td>DATA</td>
+<td>Legacy coefficient for W_UTIL_M1</td>
+<td>0.6741</td>
+<td>baseline/coefficients.csv</td>
+</tr>
+<tr>
+<td><code>DATA-DICT</code></td>
+<td>DATA</td>
+<td>Data dictionary supplied with the model</td>
+<td>data_dictionary.csv</td>
+<td>data_dictionary.csv</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-EVENT-RATE</code></td>
+<td>DATA</td>
+<td>Event rate of BAD_FLAG (all rows)</td>
+<td>22.1%</td>
+<td>model data</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-EVENT-RATE-DEV</code></td>
+<td>DATA</td>
+<td>Event rate in the DEV sample</td>
+<td>20.5%</td>
+<td>model data</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-EVENT-RATE-HOLDOUT</code></td>
+<td>DATA</td>
+<td>Event rate in the HOLDOUT sample</td>
+<td>20.5%</td>
+<td>model data</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-EVENT-RATE-OOT</code></td>
+<td>DATA</td>
+<td>Event rate in the OOT sample</td>
+<td>28.6%</td>
+<td>model data</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-GROUPS-PRESENT</code></td>
+<td>DATA</td>
+<td>Protected or proxy attributes present in the data</td>
+<td>SEX, AGE, MARRIAGE, EDUCATION</td>
+<td>model data + manifest</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-ROWS</code></td>
+<td>DATA</td>
+<td>Rows in the model data</td>
+<td>30,000</td>
+<td>data/prepared/m1_taiwan_prepared.csv</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-ROWS-DEV</code></td>
+<td>DATA</td>
+<td>Rows in the DEV sample</td>
+<td>18,000</td>
+<td>model data</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-ROWS-HOLDOUT</code></td>
+<td>DATA</td>
+<td>Rows in the HOLDOUT sample</td>
+<td>6,000</td>
+<td>model data</td>
+</tr>
+<tr>
+<td><code>DATA-PROFILE-ROWS-OOT</code></td>
+<td>DATA</td>
+<td>Rows in the OOT sample</td>
+<td>6,000</td>
+<td>model data</td>
+</tr>
+<tr>
+<td><code>DATA-TIER</code></td>
+<td>DATA</td>
+<td>Computed tier (materiality x complexity)</td>
+<td>Tier 1</td>
+<td>mrf.schemas.compute_tier</td>
+</tr>
+<tr>
+<td><code>DOC-GEN-D10-OPEN-ITEMS-OWNER</code></td>
+<td>DOC</td>
+<td>Regenerated documentation D10: Open items</td>
+<td>Open items</td>
+<td>model_doc.md#d10</td>
+</tr>
+<tr>
+<td><code>DOC-GEN-D2-PURPOSE-USE</code></td>
+<td>DOC</td>
+<td>Regenerated documentation D2: Purpose, scope and use</td>
+<td>Purpose, scope and use</td>
+<td>model_doc.md#d2</td>
+</tr>
+<tr>
+<td><code>DOC-GEN-D3-DATA</code></td>
+<td>DOC</td>
+<td>Regenerated documentation D3: Data</td>
+<td>Data</td>
+<td>model_doc.md#d3</td>
+</tr>
+<tr>
+<td><code>DOC-GEN-D4-METHOD-MODEL</code></td>
+<td>DOC</td>
+<td>Regenerated documentation D4: Methodology</td>
+<td>Methodology</td>
+<td>model_doc.md#d4</td>
+</tr>
+<tr>
+<td><code>DOC-GEN-D8-LIMITATIONS-ASSUMPTIONS</code></td>
+<td>DOC</td>
+<td>Regenerated documentation D8: Limitations and expert judgement</td>
+<td>Limitations and expert judgement</td>
+<td>model_doc.md#d8</td>
+</tr>
+<tr>
+<td><code>DOC-GEN-D9-DRIFT</code></td>
+<td>DOC</td>
+<td>Regenerated documentation D9: Documentation drift</td>
+<td>Documentation drift</td>
+<td>model_doc.md#d9</td>
+</tr>
+<tr>
+<td><code>DOC-GENERATED-MODEL-DOC-A1</code></td>
+<td>DOC</td>
+<td>Generated model documentation (draft)</td>
+<td>—</td>
+<td>runs/R-M1-PACK/evidence/DOC-GENERATED-MODEL-DOC-A1.md</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-1</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …t definition.** An account is <em>bad</em> if it reaches 90 or more days past due at any…</td>
+<td>90</td>
+<td>docs/legacy_model_doc.md#L44</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-10</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …n the development sample (3,692 bad accounts) and 20.5% in the holdout.…</td>
+<td>20.5%</td>
+<td>docs/legacy_model_doc.md#L57</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-11</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …o missing values. Repayment status uses the codes -2 (no balance), -1 (paid in ful…</td>
+<td>-2</td>
+<td>docs/legacy_model_doc.md#L59</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-12</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …Repayment status uses the codes -2 (no balance), -1 (paid in full), 0 (revolving,…</td>
+<td>-1</td>
+<td>docs/legacy_model_doc.md#L59</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-13</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …ses the codes -2 (no balance), -1 (paid in full), 0 (revolving, minimum paid) and…</td>
+<td>0</td>
+<td>docs/legacy_model_doc.md#L59</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-14</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …1 (paid in full), 0 (revolving, minimum paid) and 1 to 9 (months in arrears). Cod…</td>
+<td>1</td>
+<td>docs/legacy_model_doc.md#L59</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-15</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …id in full), 0 (revolving, minimum paid) and 1 to 9 (months in arrears). Codes -2…</td>
+<td>9</td>
+<td>docs/legacy_model_doc.md#L59</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-16</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …nimum paid) and 1 to 9 (months in arrears). Codes -2 and 0 are not defined in the…</td>
+<td>-2</td>
+<td>docs/legacy_model_doc.md#L59</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-17</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …aid) and 1 to 9 (months in arrears). Codes -2 and 0 are not defined in the source…</td>
+<td>0</td>
+<td>docs/legacy_model_doc.md#L59</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-2</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …ches 90 or more days past due at any point in the 12 months after the observation…</td>
+<td>12</td>
+<td>docs/legacy_model_doc.md#L44</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-3</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …| Development | 18,000 | In-time accounts used to fi…</td>
+<td>18,000</td>
+<td>docs/legacy_model_doc.md#L52</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-4</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …| Holdout | 6,000 | 25% stratified random sampl…</td>
+<td>6,000</td>
+<td>docs/legacy_model_doc.md#L53</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-5</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …| Holdout | 6,000 | 25% stratified random sample of t…</td>
+<td>25%</td>
+<td>docs/legacy_model_doc.md#L53</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-6</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …| Out-of-time | 6,000 | Accounts observed from Janu…</td>
+<td>6,000</td>
+<td>docs/legacy_model_doc.md#L54</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-7</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …| <strong>Total</strong> | <strong>30,000</strong> | |…</td>
+<td>30,000</td>
+<td>docs/legacy_model_doc.md#L55</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-8</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): …2.5 <strong>Bad rate.</strong> 20.5% in the development sample (3,…</td>
+<td>20.5%</td>
+<td>docs/legacy_model_doc.md#L57</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-4-9</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (2. Data and target): ….5 <strong>Bad rate.</strong> 20.5% in the development sample (3,692 bad accounts) and 20.5% in th…</td>
+<td>3,692</td>
+<td>docs/legacy_model_doc.md#L57</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-1</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …3.3 <strong>Final characteristics.</strong> The scorecard uses 10 characteristics. Bins are rig…</td>
+<td>10</td>
+<td>docs/legacy_model_doc.md#L67</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-10</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| A | 560 and above |…</td>
+<td>560</td>
+<td>docs/legacy_model_doc.md#L90</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-11</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| B | 540 to 559 |…</td>
+<td>540</td>
+<td>docs/legacy_model_doc.md#L91</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-12</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| B | 540 to 559 |…</td>
+<td>559</td>
+<td>docs/legacy_model_doc.md#L91</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-13</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| C | 520 to 539 |…</td>
+<td>520</td>
+<td>docs/legacy_model_doc.md#L92</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-14</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| C | 520 to 539 |…</td>
+<td>539</td>
+<td>docs/legacy_model_doc.md#L92</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-15</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| D | 500 to 519 |…</td>
+<td>500</td>
+<td>docs/legacy_model_doc.md#L93</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-16</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| D | 500 to 519 |…</td>
+<td>519</td>
+<td>docs/legacy_model_doc.md#L93</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-17</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| E | 480 to 499 |…</td>
+<td>480</td>
+<td>docs/legacy_model_doc.md#L94</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-18</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| E | 480 to 499 |…</td>
+<td>499</td>
+<td>docs/legacy_model_doc.md#L94</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-19</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …| F | below 480 |…</td>
+<td>480</td>
+<td>docs/legacy_model_doc.md#L95</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-2</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …3.4 <strong>Score scaling.</strong> A score of 600 corresponds to good:bad odds…</td>
+<td>600</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-3</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …** A score of 600 corresponds to good:bad odds of 50:1, and every 20 points double…</td>
+<td>50</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-4</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …A score of 600 corresponds to good:bad odds of 50:1, and every 20 points double t…</td>
+<td>1</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-5</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …0 corresponds to good:bad odds of 50:1, and every 20 points double the odds (PDO =…</td>
+<td>20</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-6</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …50:1, and every 20 points double the odds (PDO = 20). Score = 487.1229 + 28.8539…</td>
+<td>20</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-7</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …ery 20 points double the odds (PDO = 20). Score = 487.1229 + 28.8539 × ln(odds), rounded…</td>
+<td>487.1229</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-8</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …ts double the odds (PDO = 20). Score = 487.1229 + 28.8539 × ln(odds), rounded to the ne…</td>
+<td>28.8539</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-5-9</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (3. Methodology): …rounded to the nearest whole point, where odds = (1 - PD) / PD and PD is the scor…</td>
+<td>1</td>
+<td>docs/legacy_model_doc.md#L84</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-6-1</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (4. Performance): …| Development | 0.62 | 0.47 |…</td>
+<td>0.62</td>
+<td>docs/legacy_model_doc.md#L103</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-6-2</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (4. Performance): …| Development | 0.62 | 0.47 |…</td>
+<td>0.47</td>
+<td>docs/legacy_model_doc.md#L103</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-6-3</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (4. Performance): …| Holdout | 0.60 | 0.45 |…</td>
+<td>0.60</td>
+<td>docs/legacy_model_doc.md#L104</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-6-4</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (4. Performance): …| Holdout | 0.60 | 0.45 |…</td>
+<td>0.45</td>
+<td>docs/legacy_model_doc.md#L104</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-7-1</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (5. Implementation and decision rule): …mit increase (decision APPROVE) when its score is 540 or above, that is, bands A an…</td>
+<td>540</td>
+<td>docs/legacy_model_doc.md#L114</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-7-2</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (5. Implementation and decision rule): …NE. At this cut-off the expected approval rate is 49% of scored accounts.…</td>
+<td>49%</td>
+<td>docs/legacy_model_doc.md#L114</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-8-1</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (6. Limitations): …6.3 Repayment status codes -2 and 0 rely on the 2018 interp…</td>
+<td>-2</td>
+<td>docs/legacy_model_doc.md#L126</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-8-2</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (6. Limitations): …6.3 Repayment status codes -2 and 0 rely on the 2018 interpretati…</td>
+<td>0</td>
+<td>docs/legacy_model_doc.md#L126</td>
+</tr>
+<tr>
+<td><code>DOC-NUM-9-1</code></td>
+<td>DOC</td>
+<td>Number stated in the legacy document (7. Governance): …comes, and the approval rate against the expected 49%.…</td>
+<td>49%</td>
+<td>docs/legacy_model_doc.md#L140</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-1</code></td>
+<td>DOC</td>
+<td>Legacy document: Cards Behavioural PD Scorecard</td>
+<td># Cards Behavioural PD Scorecard  <strong>Model Documentation, Version 2.3, March 2019</strong> Retail Credit Risk Analytics · Classification: Internal  | Item | Detail | |---|---| | Model name | Cards Behavioural PD Scorecard | | Inventory reference | CR-PD-0001 | | Model type | Logistic regression scorecard on weight-of-evidence (WoE) characteristics | | Portfolio | Credit cards, existing accounts | | Model owner | J. Murphy, Retail Credit Risk Analytics | | Model developer | J. Murphy | | Model tier | Tier 3 | | Status | Approved for production use | | Last independent validation | 14 March 2019 (Model Validation, Retail), no open findings | | Next scheduled review | March 2020 | | Approving committee | Retail Credit Model Committee (RCMC) |</td>
+<td>docs/legacy_model_doc.md#L1-L19</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-10</code></td>
+<td>DOC</td>
+<td>Legacy document: Sign-off</td>
+<td>### Sign-off  | Role | Name | Date | |---|---|---| | Model owner | J. Murphy | 20 March 2019 | | Head of Retail Credit Risk Analytics | S. Kelly | 22 March 2019 | | Model Validation | P. Byrne | 14 March 2019 |  ---</td>
+<td>docs/legacy_model_doc.md#L144-L153</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-11</code></td>
+<td>DOC</td>
+<td>Legacy document: Appendix A. Glossary</td>
+<td>## Appendix A. Glossary  | Term | Meaning | |---|---| | WoE | Weight of evidence of a bin: ln(%good / %bad) | | IV | Information value: the sum over bins of (%good - %bad) × WoE | | Gini | 2 × AUC - 1, a measure of rank-ordering power | | KS | Kolmogorov-Smirnov statistic: the maximum gap between the cumulative score distributions of goods and bads | | PDO | Points to double the odds | | PD | Probability of default (here: of going bad, section 2.2) |</td>
+<td>docs/legacy_model_doc.md#L154-L163</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-2</code></td>
+<td>DOC</td>
+<td>Legacy document: Version history</td>
+<td>### Version history  | Version | Date | Author | Summary of changes | |---|---|---|---| | 1.0 | May 2018 | J. Murphy | Development documentation for RCMC approval | | 2.0 | November 2018 | J. Murphy | Validation comments addressed: characteristic definitions, holdout results | | 2.3 | March 2019 | J. Murphy | Annual review following the validation of 14 March 2019. No change to the model, the scaling or the decision rule |  ---</td>
+<td>docs/legacy_model_doc.md#L20-L29</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-3</code></td>
+<td>DOC</td>
+<td>Legacy document: 1. Purpose and use</td>
+<td>## 1. Purpose and use  1.1 The scorecard ranks existing credit card accounts by their risk of going bad (as defined in section 2.2) and converts that risk into a score.  1.2 <strong>Use.</strong> The score is used for credit-line management only. Each month it determines whether an account is eligible for a credit-limit increase. Eligible accounts are passed to the limit-increase programme run by Cards Credit Strategy.  1.3 <strong>Out of scope.</strong> The model is not used for impairment provisioning (IFRS 9), regulatory capital, pricing, collections or account closure. Any new use requires a model change request and a validation before go-live.  1.4 <strong>Users.</strong> Cards Credit Strategy (decision owner) and Retail Credit Risk Analytics (model owner).</td>
+<td>docs/legacy_model_doc.md#L30-L39</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-4</code></td>
+<td>DOC</td>
+<td>Legacy document: 2. Data and target</td>
+<td>## 2. Data and target  2.1 <strong>Source.</strong> Monthly account-level snapshots from the card management system. Each record holds the credit limit, six months of repayment status, statement balances and payment amounts. Sex, education, marital status and age are held on the development file for portfolio monitoring only.  2.2 <strong>Target definition.</strong> An account is <em>bad</em> if it reaches 90 or more days past due at any point in the 12 months after the observation month. All other accounts are <em>good</em>. There is no indeterminate category.  2.3 <strong>Sample window.</strong> Observation months January 2016 to December 2017. The development file was extracted and frozen in March 2018.  2.4 <strong>Samples.</strong>  | Sample | Accounts | Definition | |---|---|---| | Development | 18,000 | In-time accounts used to fit the model | | Holdout | 6,000 | 25% stratified random sample of the in-time accounts, held back for testing | | Out-of-time | 6,000 | Accounts observed from January to March 2018, reserved for ongoing monitoring | | <strong>Total</strong> | <strong>30,000</strong> | |  2.5 <strong>Bad rate.</strong> 20.5% in the development sample (3,692 bad accounts) and 20.5% in the holdout.  2.6 <strong>Data quality.</strong> There are no missing values. Repayment status uses the codes -2 (no balance), -1 (paid in full), 0 (revolving, minimum paid) and 1 to 9 (months in arrears). Codes -2 and 0 are not defined in the source system dictionary; their meaning was agreed with Cards Operations in 2018.</td>
+<td>docs/legacy_model_doc.md#L40-L60</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-5</code></td>
+<td>DOC</td>
+<td>Legacy document: 3. Methodology</td>
+<td>## 3. Methodology  3.1 <strong>Approach.</strong> Each candidate characteristic was coarse-classed on the development sample and replaced by its weight of evidence, WoE = ln(%good / %bad), so that a higher WoE means lower risk. A logistic regression was then fitted by maximum likelihood on the WoE-transformed characteristics (SAS PROC LOGISTIC), using the development sample only.  3.2 <strong>Characteristic selection.</strong> Forty-one candidate characteristics were reviewed. Selection combined information value (IV), correlation checks and business review. The final list was frozen in April 2018.  3.3 <strong>Final characteristics.</strong> The scorecard uses 10 characteristics. Bins are right-open (lower &lt;= x &lt; upper), and the WoE values are listed from the lowest bin to the highest. IV is measured on the development sample.  | # | Characteristic | Definition | Bin edges | WoE by bin | IV | |---|---|---|---|---|---| | 1 | DLQ_CUR | Current arrears: max(PAY_0, 0) | 1, 2, 3 | 0.4855, -0.5889, -2.0936, -2.3241 | 0.749 | | 2 | DLQ_MAX5 | Worst arrears in months t-2 to t-6: max(0, PAY_2 ... PAY_6) | 1, 3 | 0.4678, -0.9901, -1.7896 | 0.508 | | 3 | DLQ_CNT6 | Months in arrears (status 1 or more) in the last six | 1, 2, 4 | 0.6834, -0.4844, -1.0857, -1.9165 | 0.768 | | 4 | REV_CNT6 | Revolving months (status 0) in the last six | 1, 4, 6 | -0.2037, -0.4021, -0.2960, 0.8384 | 0.241 | | 5 | NOUSE_CNT6 | No-balance months (status -2) in the last six | 1, 4 | -0.0432, 0.0917, 0.1937 | 0.007 | | 6 | PIF_CNT6 | Paid-in-full months (status -1) in the last six | 1, 4 | -0.1271, 0.1900, 0.3164 | 0.033 | | 7 | UTIL_M1 | Utilisation: BILL_AMT1 / LIMIT_BAL | 0.05, 0.30, 0.60, 0.90 | 0.0784, 0.4421, -0.0353, -0.2725, -0.2664 | 0.060 | | 8 | PAYR_M1 | Payment ratio: PAY_AMT1 / BILL_AMT2, or -1 when BILL_AMT2 &lt;= 0 | 0, 0.04, 0.10, 0.50, 1 | -0.0949, -0.5857, 0.0441, 0.0535, 0.2702, 0.4655 | 0.119 | | 9 | LIMIT_BAL | Credit limit | 50,000; 100,000; 200,000; 360,000 | -0.6945, -0.2207, 0.0985, 0.3269, 0.5370 | 0.145 | | 10 | PAYAMT_AVG3 | Average payment over the last three months: mean(PAY_AMT1 ... PAY_AMT3) | 1,000; 3,000; 10,000 | -0.4702, -0.1844, 0.3657, 0.7789 | 0.163 |  Coefficients and the points allocation are held in the model build pack (RCMC paper 2018-05) and are not reproduced here.  3.4 <strong>Score scaling.</strong> A score of 600 corresponds to good:bad odds of 50:1, and every 20 points double the odds (PDO = 20). Score = 487.1229 + 28.8539 × ln(odds), rounded to the nearest whole point, where odds = (1 - PD) / PD and PD is the scorecard PD.  3.5 <strong>Score bands.</strong>  | Band | Score | |---|---| | A | 560 and above | | B | 540 to 559 | | C | 520 to 539 | | D | 500 to 519 | | E | 480 to 499 | | F | below 480 |</td>
+<td>docs/legacy_model_doc.md#L61-L96</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-6</code></td>
+<td>DOC</td>
+<td>Legacy document: 4. Performance</td>
+<td>## 4. Performance  4.1 <strong>Discrimination at development.</strong>  | Sample | Gini | KS | |---|---|---| | Development | 0.62 | 0.47 | | Holdout | 0.60 | 0.45 |  4.2 The validation of 14 March 2019 reproduced these results. Out-of-time results are reported through quarterly monitoring and are not repeated here.</td>
+<td>docs/legacy_model_doc.md#L97-L107</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-7</code></td>
+<td>DOC</td>
+<td>Legacy document: 5. Implementation and decision rule</td>
+<td>## 5. Implementation and decision rule  5.1 <strong>Platform.</strong> SAS 9.4, monthly batch. Program <code>m1_pd_scorecard.sas</code> derives the characteristics, applies the frozen bins held in <code>m1_woe_bins.sas</code>, estimates the model on the frozen development sample and scores all accounts.  5.2 <strong>Post-model adjustments.</strong> None. No adjustments are applied: the PD produced by the scorecard is used as it stands, with no overlays, scaling factors or management adjustments.  5.3 <strong>Decision rule.</strong> An account is eligible for a credit-limit increase (decision APPROVE) when its score is 540 or above, that is, bands A and B. All other accounts are DECLINE. At this cut-off the expected approval rate is 49% of scored accounts.  5.4 <strong>Overrides.</strong> None. The decision follows the cut-off for every account, and Cards Credit Strategy does not override individual decisions.  5.5 <strong>Outputs.</strong> The batch produces one business output: the account-level file of score, band and decision used by the limit-increase programme. The model has no other downstream consumers.</td>
+<td>docs/legacy_model_doc.md#L108-L119</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-8</code></td>
+<td>DOC</td>
+<td>Legacy document: 6. Limitations</td>
+<td>## 6. Limitations  6.1 The target uses a 12-month outcome window, so the score ranks accounts on 12-month risk. It is not a point-in-time or lifetime PD.  6.2 Behavioural history is limited to the last six months.  6.3 Repayment status codes -2 and 0 rely on the 2018 interpretation agreed with Cards Operations (section 2.6).  6.4 <strong>Protected characteristics.</strong> No protected characteristics are used as model inputs. Age, sex and marital status are excluded from the scorecard and are used only to monitor outcomes by group.  6.5 The model has not been validated for any use other than credit-line management (section 1.3).</td>
+<td>docs/legacy_model_doc.md#L120-L131</td>
+</tr>
+<tr>
+<td><code>DOC-SEC-9</code></td>
+<td>DOC</td>
+<td>Legacy document: 7. Governance</td>
+<td>## 7. Governance  7.1 <strong>Ownership.</strong> Model owner and developer: J. Murphy, Retail Credit Risk Analytics.  7.2 <strong>Tier.</strong> Tier 3: limited materiality, because the decisions concern limit increases on existing accounts and can be reversed.  7.3 <strong>Validation.</strong> Independent validation was completed on 14 March 2019 with no open findings. Next scheduled review: March 2020.  7.4 <strong>Monitoring.</strong> A quarterly monitoring pack goes to RCMC: population stability of the score and of each characteristic, Gini on recent outcomes, and the approval rate against the expected 49%.  7.5 <strong>Change control.</strong> Any change to the characteristics, bins, coefficients, scaling, cut-off, decision rule or post-model adjustments requires RCMC approval and an update to this document before implementation.</td>
+<td>docs/legacy_model_doc.md#L132-L143</td>
+</tr>
+<tr>
+<td><code>MET-BENCH-01-DELTA_AUC-HOLDOUT</code></td>
+<td>MET</td>
+<td>BENCH-01 Gradient-boosting challenger: AUC difference (challenger minus champion) (holdout)</td>
+<td>0.014</td>
+<td>mrf.metrics (BENCH-01.delta_auc)</td>
+</tr>
+<tr>
+<td><code>MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT</code></td>
+<td>MET</td>
+<td>BT-01 Out-of-sample back-test: relative Gini drop (dev to holdout) (holdout)</td>
+<td>0.072</td>
+<td>mrf.metrics (BT-01.relative_gini_drop)</td>
+</tr>
+<tr>
+<td><code>MET-BT-02-RELATIVE_GINI_DROP-OOT</code></td>
+<td>MET</td>
+<td>BT-02 Out-of-time back-test (synthetic covariate shift) (oot)</td>
+<td>-0.141</td>
+<td>mrf.metrics (BT-02.relative_gini_drop)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-01-HL_PVALUE-DEV</code></td>
+<td>MET</td>
+<td>CAL-01 Hosmer-Lemeshow test (information only) (dev)</td>
+<td>0.000</td>
+<td>mrf.metrics (CAL-01.hl_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-01-HL_PVALUE-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-01 Hosmer-Lemeshow test (information only) (holdout)</td>
+<td>0.608</td>
+<td>mrf.metrics (CAL-01.hl_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-01-HL_PVALUE-OOT</code></td>
+<td>MET</td>
+<td>CAL-01 Hosmer-Lemeshow test (information only) (oot)</td>
+<td>0.229</td>
+<td>mrf.metrics (CAL-01.hl_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-02-BRIER-DEV</code></td>
+<td>MET</td>
+<td>CAL-02 Brier score (dev)</td>
+<td>0.133</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-02-BRIER-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-02 Brier score (holdout)</td>
+<td>0.136</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-02-BRIER-OOT</code></td>
+<td>MET</td>
+<td>CAL-02 Brier score (oot)</td>
+<td>0.152</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-02-BSS-DEV</code></td>
+<td>MET</td>
+<td>CAL-02 Brier skill score (dev)</td>
+<td>0.185</td>
+<td>mrf.metrics (CAL-02.bss)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-02-BSS-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-02 Brier skill score (holdout)</td>
+<td>0.165</td>
+<td>mrf.metrics (CAL-02.bss)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-02-BSS-OOT</code></td>
+<td>MET</td>
+<td>CAL-02 Brier skill score (oot)</td>
+<td>0.258</td>
+<td>mrf.metrics (CAL-02.bss)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G1-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G1 (dev) · G1</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G1-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G1 (holdout) · G1</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G1-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G1 (oot) · G1</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G10-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G10 (dev) · G10</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G10-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G10 (holdout) · G10</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G10-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G10 (oot) · G10</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G2-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G2 (dev) · G2</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G2-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G2 (holdout) · G2</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G2-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G2 (oot) · G2</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G3-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G3 (dev) · G3</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G3-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G3 (holdout) · G3</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G3-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G3 (oot) · G3</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G4-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G4 (dev) · G4</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G4-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G4 (holdout) · G4</td>
+<td>0.682</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G4-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G4 (oot) · G4</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G5-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G5 (dev) · G5</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G5-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G5 (holdout) · G5</td>
+<td>0.571</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G5-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G5 (oot) · G5</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G6-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G6 (dev) · G6</td>
+<td>0.001</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G6-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G6 (holdout) · G6</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G6-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G6 (oot) · G6</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G7-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G7 (dev) · G7</td>
+<td>0.029</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G7-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G7 (holdout) · G7</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G7-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G7 (oot) · G7</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G8-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G8 (dev) · G8</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G8-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G8 (holdout) · G8</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G8-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G8 (oot) · G8</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G9-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G9 (dev) · G9</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G9-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G9 (holdout) · G9</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-G9-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: grade G9 (oot) · G9</td>
+<td>0.074</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: portfolio (dev) · portfolio</td>
+<td>0.499</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: portfolio (holdout) · portfolio</td>
+<td>0.297</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-JEFFREYS_PVALUE-PORTFOLIO-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: portfolio (oot) · portfolio</td>
+<td>0.497</td>
+<td>mrf.metrics (CAL-04.jeffreys_pvalue)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-RED_GRADES-DEV</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: section summary (dev)</td>
+<td>1</td>
+<td>mrf.metrics (CAL-04.section)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-RED_GRADES-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: section summary (holdout)</td>
+<td>0.000</td>
+<td>mrf.metrics (CAL-04.section)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-04-RED_GRADES-OOT</code></td>
+<td>MET</td>
+<td>CAL-04 Jeffreys test: section summary (oot)</td>
+<td>0.000</td>
+<td>mrf.metrics (CAL-04.section)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-05-AE_RATIO-DEV</code></td>
+<td>MET</td>
+<td>CAL-05 Calibration-in-the-large (A/E) (dev)</td>
+<td>1.000</td>
+<td>mrf.metrics (CAL-05.ae_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-05-AE_RATIO-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-05 Calibration-in-the-large (A/E) (holdout)</td>
+<td>1.014</td>
+<td>mrf.metrics (CAL-05.ae_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-05-AE_RATIO-OOT</code></td>
+<td>MET</td>
+<td>CAL-05 Calibration-in-the-large (A/E) (oot)</td>
+<td>1.000</td>
+<td>mrf.metrics (CAL-05.ae_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-05-SLOPE-DEV</code></td>
+<td>MET</td>
+<td>CAL-05 Calibration slope (dev)</td>
+<td>1.000</td>
+<td>mrf.metrics (CAL-05.slope)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-05-SLOPE-HOLDOUT</code></td>
+<td>MET</td>
+<td>CAL-05 Calibration slope (holdout)</td>
+<td>0.953</td>
+<td>mrf.metrics (CAL-05.slope)</td>
+</tr>
+<tr>
+<td><code>MET-CAL-05-SLOPE-OOT</code></td>
+<td>MET</td>
+<td>CAL-05 Calibration slope (oot)</td>
+<td>0.990</td>
+<td>mrf.metrics (CAL-05.slope)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-01-AUC-DEV</code></td>
+<td>MET</td>
+<td>DISC-01 AUC (dev)</td>
+<td>0.763</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-01-AUC-HOLDOUT</code></td>
+<td>MET</td>
+<td>DISC-01 AUC (holdout)</td>
+<td>0.744</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-01-AUC-OOT</code></td>
+<td>MET</td>
+<td>DISC-01 AUC (oot)</td>
+<td>0.800</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-01-GINI-DEV</code></td>
+<td>MET</td>
+<td>DISC-01 Gini (dev)</td>
+<td>0.526</td>
+<td>mrf.metrics (DISC-01.gini.behavioural)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-01-GINI-HOLDOUT</code></td>
+<td>MET</td>
+<td>DISC-01 Gini (holdout)</td>
+<td>0.488</td>
+<td>mrf.metrics (DISC-01.gini.behavioural)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-01-GINI-OOT</code></td>
+<td>MET</td>
+<td>DISC-01 Gini (oot)</td>
+<td>0.600</td>
+<td>mrf.metrics (DISC-01.gini.behavioural)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-03-KS-DEV</code></td>
+<td>MET</td>
+<td>DISC-03 KS statistic (dev)</td>
+<td>0.388</td>
+<td>mrf.metrics (DISC-03.ks)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-03-KS-HOLDOUT</code></td>
+<td>MET</td>
+<td>DISC-03 KS statistic (holdout)</td>
+<td>0.371</td>
+<td>mrf.metrics (DISC-03.ks)</td>
+</tr>
+<tr>
+<td><code>MET-DISC-03-KS-OOT</code></td>
+<td>MET</td>
+<td>DISC-03 KS statistic (oot)</td>
+<td>0.483</td>
+<td>mrf.metrics (DISC-03.ks)</td>
+</tr>
+<tr>
+<td><code>MET-DQ-01-COLUMNS_WITH_ISSUES</code></td>
+<td>MET</td>
+<td>DQ-01 Schema and codes</td>
+<td>0.000</td>
+<td>mrf.metrics (DQ-01.schema_codes)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_AGE-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_AGE (dev) · W_AGE</td>
+<td>0.019</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_BAL_GRW3-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_BAL_GRW3 (dev) · W_BAL_GRW3</td>
+<td>0.018</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_DLQ_CNT6-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_DLQ_CNT6 (dev) · W_DLQ_CNT6</td>
+<td>0.768</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_DLQ_CUR-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_DLQ_CUR (dev) · W_DLQ_CUR</td>
+<td>0.749</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_DLQ_MAX5-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_DLQ_MAX5 (dev) · W_DLQ_MAX5</td>
+<td>0.509</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_LIMIT_BAL-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_LIMIT_BAL (dev) · W_LIMIT_BAL</td>
+<td>0.145</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_NOUSE_CNT6-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_NOUSE_CNT6 (dev) · W_NOUSE_CNT6</td>
+<td>0.007</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_PAYAMT_AVG3-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_PAYAMT_AVG3 (dev) · W_PAYAMT_AVG3</td>
+<td>0.163</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_PAYR_M1-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_PAYR_M1 (dev) · W_PAYR_M1</td>
+<td>0.119</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_PIF_CNT6-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_PIF_CNT6 (dev) · W_PIF_CNT6</td>
+<td>0.033</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_REV_CNT6-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_REV_CNT6 (dev) · W_REV_CNT6</td>
+<td>0.241</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-01-IV-W_UTIL_M1-DEV</code></td>
+<td>MET</td>
+<td>EXPL-01 Information value: W_UTIL_M1 (dev) · W_UTIL_M1</td>
+<td>0.060</td>
+<td>mrf.metrics (EXPL-01.iv)</td>
+</tr>
+<tr>
+<td><code>MET-EXPL-02-WRONG_SIGNS-DEV</code></td>
+<td>MET</td>
+<td>EXPL-02 Coefficient signs (dev)</td>
+<td>0.000</td>
+<td>mrf.metrics (EXPL-02.coefficient_signs)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-02-EOD-AGE_BAND</code></td>
+<td>MET</td>
+<td>FAIR-02 Equal opportunity difference by AGE_BAND · AGE_BAND</td>
+<td>0.161</td>
+<td>mrf.metrics (FAIR-02.eod)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-03-DIR-SEX</code></td>
+<td>MET</td>
+<td>FAIR-03 Disparate impact ratio by SEX · SEX</td>
+<td>0.935</td>
+<td>mrf.metrics (FAIR-03.dir)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-25-34</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=25-34 · AGE_BAND=25-34</td>
+<td>0.992</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-25-34-HOLDOUT</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=25-34 (holdout) · AGE_BAND=25-34</td>
+<td>1.006</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-35-44</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=35-44 (reference) · AGE_BAND=35-44</td>
+<td>1</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-35-44-HOLDOUT</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=35-44 (reference) (holdout) · AGE_BAND=35-44</td>
+<td>1</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-45-54</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=45-54 · AGE_BAND=45-54</td>
+<td>0.921</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-45-54-HOLDOUT</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=45-54 (holdout) · AGE_BAND=45-54</td>
+<td>0.940</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-55PLUS</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=55+ · AGE_BAND=55+</td>
+<td>0.812</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-55PLUS-HOLDOUT</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=55+ (holdout) · AGE_BAND=55+</td>
+<td>0.855</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-LT25</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=&lt;25 · AGE_BAND=&lt;25</td>
+<td>0.752</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-AGE_BAND-LT25-HOLDOUT</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: AGE_BAND=&lt;25 (holdout) · AGE_BAND=&lt;25</td>
+<td>0.760</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-SEX-FEMALE</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: SEX=female · SEX=female</td>
+<td>1.070</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-04-AIR-SEX-MALE</code></td>
+<td>MET</td>
+<td>FAIR-04 Adverse impact ratio: SEX=male (reference) · SEX=male</td>
+<td>1</td>
+<td>mrf.metrics (FAIR-04.air)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-25-34</code></td>
+<td>MET</td>
+<td>FAIR-05 AUC gap: AGE_BAND=25-34 · AGE_BAND=25-34</td>
+<td>0.000</td>
+<td>mrf.metrics (FAIR-05.auc_gap)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-35-44</code></td>
+<td>MET</td>
+<td>FAIR-05 AUC gap: AGE_BAND=35-44 · AGE_BAND=35-44</td>
+<td>0.000</td>
+<td>mrf.metrics (FAIR-05.auc_gap)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-45-54</code></td>
+<td>MET</td>
+<td>FAIR-05 AUC gap: AGE_BAND=45-54 · AGE_BAND=45-54</td>
+<td>0.005</td>
+<td>mrf.metrics (FAIR-05.auc_gap)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-55PLUS</code></td>
+<td>MET</td>
+<td>FAIR-05 AUC gap: AGE_BAND=55+ · AGE_BAND=55+</td>
+<td>-0.004</td>
+<td>mrf.metrics (FAIR-05.auc_gap)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-AUC_GAP-AGE_BAND-LT25</code></td>
+<td>MET</td>
+<td>FAIR-05 AUC gap: AGE_BAND=&lt;25 · AGE_BAND=&lt;25</td>
+<td>0.009</td>
+<td>mrf.metrics (FAIR-05.auc_gap)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-25-34</code></td>
+<td>MET</td>
+<td>FAIR-05 Observed/expected defaults: AGE_BAND=25-34 · AGE_BAND=25-34</td>
+<td>0.989</td>
+<td>mrf.metrics (FAIR-05.oe_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-35-44</code></td>
+<td>MET</td>
+<td>FAIR-05 Observed/expected defaults: AGE_BAND=35-44 · AGE_BAND=35-44</td>
+<td>1.043</td>
+<td>mrf.metrics (FAIR-05.oe_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-45-54</code></td>
+<td>MET</td>
+<td>FAIR-05 Observed/expected defaults: AGE_BAND=45-54 · AGE_BAND=45-54</td>
+<td>1.027</td>
+<td>mrf.metrics (FAIR-05.oe_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-55PLUS</code></td>
+<td>MET</td>
+<td>FAIR-05 Observed/expected defaults: AGE_BAND=55+ · AGE_BAND=55+</td>
+<td>0.981</td>
+<td>mrf.metrics (FAIR-05.oe_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-05-OE_RATIO-AGE_BAND-LT25</code></td>
+<td>MET</td>
+<td>FAIR-05 Observed/expected defaults: AGE_BAND=&lt;25 · AGE_BAND=&lt;25</td>
+<td>0.926</td>
+<td>mrf.metrics (FAIR-05.oe_ratio)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-07-DIRECT_USE-EDUCATION</code></td>
+<td>MET</td>
+<td>FAIR-07 Direct use as an input: EDUCATION · EDUCATION</td>
+<td>0.000</td>
+<td>mrf.metrics (FAIR-07.direct_use)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-07-DIRECT_USE-MARRIAGE</code></td>
+<td>MET</td>
+<td>FAIR-07 Direct use as an input: MARRIAGE · MARRIAGE</td>
+<td>0.000</td>
+<td>mrf.metrics (FAIR-07.direct_use)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-07-DIRECT_USE-SEX</code></td>
+<td>MET</td>
+<td>FAIR-07 Direct use as an input: SEX · SEX</td>
+<td>0.000</td>
+<td>mrf.metrics (FAIR-07.direct_use)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-07-DIRECT_USE-W_AGE</code></td>
+<td>MET</td>
+<td>FAIR-07 Direct use as an input: W_AGE · W_AGE</td>
+<td>1</td>
+<td>mrf.metrics (FAIR-07.direct_use)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-LDA-DELTA_APPROVAL_RATIO-W_AGE-HOLDOUT</code></td>
+<td>MET</td>
+<td>FAIR-LDA Refit without W_AGE: change in approval-rate ratio by AGE_BAND (holdout) · W_AGE</td>
+<td>0.035</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-FAIR-LDA-DELTA_GINI-W_AGE-HOLDOUT</code></td>
+<td>MET</td>
+<td>FAIR-LDA Refit without W_AGE: change in Gini (holdout) · W_AGE</td>
+<td>-0.000</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-PMA-IMPACT-APPROVAL_RATE_CHANGE-PMA</code></td>
+<td>MET</td>
+<td>PMA-IMPACT Approval-rate change from PMA · PMA</td>
+<td>-0.030</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-PMA-IMPACT-DECISIONS_FLIPPED-PMA</code></td>
+<td>MET</td>
+<td>PMA-IMPACT Decisions flipped by PMA · PMA</td>
+<td>897</td>
+<td>mrf.metrics (unrated)</td>
+</tr>
+<tr>
+<td><code>MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT</code></td>
+<td>MET</td>
+<td>SENS-02 Monotonicity under worsened delinquency (holdout)</td>
+<td>54</td>
+<td>mrf.metrics (SENS-02.monotonicity)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-01-PSI-HOLDOUT</code></td>
+<td>MET</td>
+<td>STAB-01 Population stability index (score) (holdout)</td>
+<td>0.003</td>
+<td>mrf.metrics (STAB-01.psi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-01-PSI-OOT</code></td>
+<td>MET</td>
+<td>STAB-01 Population stability index (score) (oot)</td>
+<td>0.153</td>
+<td>mrf.metrics (STAB-01.psi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_AGE-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_AGE (oot) · W_AGE</td>
+<td>0.100</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_BAL_GRW3-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_BAL_GRW3 (oot) · W_BAL_GRW3</td>
+<td>0.010</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_DLQ_CNT6-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_DLQ_CNT6 (oot) · W_DLQ_CNT6</td>
+<td>0.178</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_DLQ_CUR-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_DLQ_CUR (oot) · W_DLQ_CUR</td>
+<td>0.105</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_DLQ_MAX5-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_DLQ_MAX5 (oot) · W_DLQ_MAX5</td>
+<td>0.137</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_LIMIT_BAL-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_LIMIT_BAL (oot) · W_LIMIT_BAL</td>
+<td>0.086</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_NOUSE_CNT6-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_NOUSE_CNT6 (oot) · W_NOUSE_CNT6</td>
+<td>0.057</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_PAYAMT_AVG3-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_PAYAMT_AVG3 (oot) · W_PAYAMT_AVG3</td>
+<td>0.030</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_PAYR_M1-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_PAYR_M1 (oot) · W_PAYR_M1</td>
+<td>0.142</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_PIF_CNT6-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_PIF_CNT6 (oot) · W_PIF_CNT6</td>
+<td>0.062</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_REV_CNT6-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_REV_CNT6 (oot) · W_REV_CNT6</td>
+<td>0.012</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>MET-STAB-02-CSI-W_UTIL_M1-OOT</code></td>
+<td>MET</td>
+<td>STAB-02 Characteristic stability index: W_UTIL_M1 (oot) · W_UTIL_M1</td>
+<td>0.165</td>
+<td>mrf.metrics (STAB-02.csi)</td>
+</tr>
+<tr>
+<td><code>PAR-A-L0</code></td>
+<td>PAR</td>
+<td>Run A L0 woe_per_row: pass</td>
+<td>0</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-A-L2</code></td>
+<td>PAR</td>
+<td>Run A L2 probabilities: pass</td>
+<td>2.22e-16</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-A-L3</code></td>
+<td>PAR</td>
+<td>Run A L3 points: pass</td>
+<td>0</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-A-L4</code></td>
+<td>PAR</td>
+<td>Run A L4 decisions: pass</td>
+<td>1</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-A-STATUS</code></td>
+<td>PAR</td>
+<td>Run A parity status (final iteration)</td>
+<td>PASS</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-IT1-DIAGNOSIS</code></td>
+<td>PAR</td>
+<td>Deterministic diagnosis of Run B iteration 1</td>
+<td>G1 (confidence 1.00)</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-IT1-REVERSED</code></td>
+<td>PAR</td>
+<td>Decisions Run B iteration 1 (literal) would reverse against the legacy model</td>
+<td>19,831</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-IT1-STATUS</code></td>
+<td>PAR</td>
+<td>Run B iteration 1 (literal) parity status</td>
+<td>FAIL</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-IT2-REVERSED</code></td>
+<td>PAR</td>
+<td>Decisions Run B iteration 2 (corrected) would reverse against the legacy model</td>
+<td>0</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-IT2-STATUS</code></td>
+<td>PAR</td>
+<td>Run B iteration 2 (corrected) parity status</td>
+<td>PASS</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-L0</code></td>
+<td>PAR</td>
+<td>Run B L0 woe_per_row: pass</td>
+<td>0</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-L1</code></td>
+<td>PAR</td>
+<td>Run B L1 coefficients: pass</td>
+<td>1.45e-14</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-L2</code></td>
+<td>PAR</td>
+<td>Run B L2 probabilities: pass</td>
+<td>3.55e-15</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-L3</code></td>
+<td>PAR</td>
+<td>Run B L3 points: pass</td>
+<td>0</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-L4</code></td>
+<td>PAR</td>
+<td>Run B L4 decisions: pass</td>
+<td>1</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-B-STATUS</code></td>
+<td>PAR</td>
+<td>Run B parity status (final iteration)</td>
+<td>PASS</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-EDGE-MATCH</code></td>
+<td>PAR</td>
+<td>Edge cases where the port matches the R emulation of the SAS program (D-022)</td>
+<td>36 of 36 · 7 not verified against SAS</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-EDGE-STATUS</code></td>
+<td>PAR</td>
+<td>Edge cases against the R emulation of the SAS program (D-022)</td>
+<td>PASS</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-HELDOUT-L0</code></td>
+<td>PAR</td>
+<td>Held-out split L0 woe_per_row: pass</td>
+<td>0</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-HELDOUT-L1</code></td>
+<td>PAR</td>
+<td>Held-out split L1 coefficients: pass</td>
+<td>1.27e-14</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-HELDOUT-L2</code></td>
+<td>PAR</td>
+<td>Held-out split L2 probabilities: pass</td>
+<td>7.22e-15</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-HELDOUT-L3</code></td>
+<td>PAR</td>
+<td>Held-out split L3 points: pass</td>
+<td>0</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-HELDOUT-L4</code></td>
+<td>PAR</td>
+<td>Held-out split L4 decisions: pass</td>
+<td>1</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>PAR-HELDOUT-STATUS</code></td>
+<td>PAR</td>
+<td>Held-out split (seed 7) against the R emulation of the SAS program (D-022)</td>
+<td>PASS</td>
+<td>parity.json</td>
+</tr>
+<tr>
+<td><code>TEST-FACTORY-COMMIT</code></td>
+<td>TEST</td>
+<td>Git commit of the factory code</td>
+<td>8b43f2c360d1 (uncommitted changes)</td>
+<td>mrf.stages.redevelop</td>
+</tr>
+<tr>
+<td><code>TEST-LOCKFILE-SHA256</code></td>
+<td>TEST</td>
+<td>SHA-256 of uv.lock (pinned dependency versions)</td>
+<td>65fd1a55cec31cc9</td>
+<td>mrf.stages.redevelop</td>
+</tr>
+<tr>
+<td><code>TEST-PARITY-SUITE</code></td>
+<td>TEST</td>
+<td>Four-level parity checks run on the rebuild (L0-L4, Run A and Run B)</td>
+<td>mrf.parity</td>
+<td>mrf.stages.redevelop</td>
+</tr>
+<tr>
+<td><code>TEST-PORT-SHA256-RUN-A</code></td>
+<td>TEST</td>
+<td>SHA-256 of the generated Python scoring the frozen coefficients (Run A)</td>
+<td>0ba4069a04ce1d5ac509e30b865ed84a1d7e0efb88920dc8bc3cda1e70b83471</td>
+<td>mrf.stages.redevelop</td>
+</tr>
+<tr>
+<td><code>TEST-PORT-SHA256-RUN-B</code></td>
+<td>TEST</td>
+<td>SHA-256 of the corrected generated Python (Run B)</td>
+<td>be82ffc22ea2c1aea2bcc5427fea3fe3792526326d49301f742d2ccd0a44fa78</td>
+<td>mrf.stages.redevelop</td>
+</tr>
+<tr>
+<td><code>TEST-SANDBOX-ISOLATION</code></td>
+<td>TEST</td>
+<td>Sandbox the generated code ran in (isolation mode)</td>
+<td>seatbelt</td>
+<td>mrf.stages.redevelop</td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix C · Reviewer approvals</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Role</th>
+<th>Reviewer</th>
+<th>Decision</th>
+<th>Comment</th>
+<th>Seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>model_developer</td>
+<td>Demo Developer</td>
+<td>approve</td>
+<td>Code facts match the source; inventory record confirmed.</td>
+<td>scripted</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>independent_validator</td>
+<td>Demo Validator</td>
+<td>approve</td>
+<td>Tier 1 confirmed (the claimed Tier 3 is understated). Thresholds approved as listed.</td>
+<td>scripted</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>model_developer</td>
+<td>Demo Developer</td>
+<td>approve</td>
+<td>Regenerated document accepted; the drift items go to validation as findings.</td>
+<td>scripted</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>model_developer</td>
+<td>Demo Developer</td>
+<td>approve</td>
+<td>Detector diagnosis agreed. Approve the corrected event ordering; Run A stays the production candidate.</td>
+<td>scripted</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>independent_validator</td>
+<td>Demo Validator</td>
+<td>approve</td>
+<td>Findings reviewed; opinion recorded with conditions.</td>
+<td>scripted</td>
+</tr>
+</tbody>
+</table>
+<p>These sign-offs were scripted from a test fixture: the names are placeholders, and no review time was measured.</p>
+<p>Separation of duties is enforced in code (the G4 reviewer must differ from the G3 reviewer). In this prototype the roles are played by the team.</p>
+<h2>Appendix D · Factory provenance (P5)</h2>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Tier</th>
+<th>Model (served)</th>
+<th>Prompt</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discover agent</td>
+<td>2</td>
+<td>gemini-3.6-flash</td>
+<td>discover-v2</td>
+<td>G1 (model developer confirms facts; independent validator approves tier and thresholds)</td>
+</tr>
+<tr>
+<td>Document agent</td>
+<td>2</td>
+<td>gemini-3.6-flash</td>
+<td>document-v2</td>
+<td>G2 (model developer)</td>
+</tr>
+<tr>
+<td>Redevelop agent</td>
+<td>1</td>
+<td>gemini-3.6-flash</td>
+<td>redevelop-v2</td>
+<td>G3 (model developer, named)</td>
+</tr>
+<tr>
+<td>Independent validator agent</td>
+<td>1</td>
+<td>gemini-3.8-flash</td>
+<td>validator-v2</td>
+<td>G4 (independent validator, different person from G3)</td>
+</tr>
+<tr>
+<td>Report writer</td>
+<td>2</td>
+<td>gemini-3.6-flash</td>
+<td>report-v2</td>
+<td>G5 (approver)</td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Findings confirmed or edited by the independent validator at G4. Source: <code>findings.json</code>. Evidence: <code>E-R-M1-PACK-APPROVAL-G4-FINDINGS-CONFIRMED</code>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:1" title="Jump back to footnote 1 in the text">&#8617;</a><a class="footnote-backref" href="#fnref6:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>High findings confirmed at G4. Source: <code>findings.json</code>. Evidence: <code>E-R-M1-PACK-APPROVAL-G4-FINDINGS-HIGH</code>.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>Medium findings confirmed at G4. Source: <code>findings.json</code>. Evidence: <code>E-R-M1-PACK-APPROVAL-G4-FINDINGS-MEDIUM</code>.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:3" title="Jump back to footnote 3 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Critical findings confirmed at G4. Source: <code>findings.json</code>. Evidence: <code>E-R-M1-PACK-APPROVAL-G4-FINDINGS-CRITICAL</code>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>DISC-01 Gini (dev). Source: <code>mrf.metrics (DISC-01.gini.behavioural)</code>. Evidence: <code>E-R-M1-PACK-MET-DISC-01-GINI-DEV</code>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>DISC-01 Gini (holdout). Source: <code>mrf.metrics (DISC-01.gini.behavioural)</code>. Evidence: <code>E-R-M1-PACK-MET-DISC-01-GINI-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>DISC-01 Gini (oot). Source: <code>mrf.metrics (DISC-01.gini.behavioural)</code>. Evidence: <code>E-R-M1-PACK-MET-DISC-01-GINI-OOT</code>.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>BT-01 Out-of-sample back-test: relative Gini drop (dev to holdout) (holdout). Source: <code>mrf.metrics (BT-01.relative_gini_drop)</code>. Evidence: <code>E-R-M1-PACK-MET-BT-01-RELATIVE_GINI_DROP-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>BT-02 Out-of-time back-test (synthetic covariate shift) (oot). Source: <code>mrf.metrics (BT-02.relative_gini_drop)</code>. Evidence: <code>E-R-M1-PACK-MET-BT-02-RELATIVE_GINI_DROP-OOT</code>.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>STAB-01 Population stability index (score) (holdout). Source: <code>mrf.metrics (STAB-01.psi)</code>. Evidence: <code>E-R-M1-PACK-MET-STAB-01-PSI-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>STAB-01 Population stability index (score) (oot). Source: <code>mrf.metrics (STAB-01.psi)</code>. Evidence: <code>E-R-M1-PACK-MET-STAB-01-PSI-OOT</code>.&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:11" title="Jump back to footnote 11 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:11" title="Jump back to footnote 11 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:12">
+<p>SENS-02 Monotonicity under worsened delinquency (holdout). Source: <code>mrf.metrics (SENS-02.monotonicity)</code>. Evidence: <code>E-R-M1-PACK-MET-SENS-02-ACCOUNTS_PD_FELL-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:12" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:13">
+<p>Legacy coefficient for W_AGE. Source: <code>baseline/coefficients.csv</code>. Evidence: <code>E-R-M1-PACK-DATA-COEF-W_AGE</code>.&#160;<a class="footnote-backref" href="#fnref:13" title="Jump back to footnote 13 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:13" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:14">
+<p>FAIR-07 Direct use as an input: W_AGE. Source: <code>mrf.metrics (FAIR-07.direct_use)</code>. Evidence: <code>E-R-M1-PACK-MET-FAIR-07-DIRECT_USE-W_AGE</code>.&#160;<a class="footnote-backref" href="#fnref:14" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:15">
+<p>FAIR-02 Equal opportunity difference by AGE_BAND. Source: <code>mrf.metrics (FAIR-02.eod)</code>. Evidence: <code>E-R-M1-PACK-MET-FAIR-02-EOD-AGE_BAND</code>.&#160;<a class="footnote-backref" href="#fnref:15" title="Jump back to footnote 15 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:15" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:16">
+<p>FAIR-04 Adverse impact ratio: AGE_BAND=55+. Source: <code>mrf.metrics (FAIR-04.air)</code>. Evidence: <code>E-R-M1-PACK-MET-FAIR-04-AIR-AGE_BAND-55PLUS</code>.&#160;<a class="footnote-backref" href="#fnref:16" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:17">
+<p>FAIR-04 Adverse impact ratio: AGE_BAND=&lt;25. Source: <code>mrf.metrics (FAIR-04.air)</code>. Evidence: <code>E-R-M1-PACK-MET-FAIR-04-AIR-AGE_BAND-LT25</code>.&#160;<a class="footnote-backref" href="#fnref:17" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:18">
+<p>FAIR-LDA Refit without W_AGE: change in approval-rate ratio by AGE_BAND (holdout) · W_AGE. Source: <code>mrf.metrics (unrated)</code>. Evidence: <code>E-R-M1-PACK-MET-FAIR-LDA-DELTA_APPROVAL_RATIO-W_AGE-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:18" title="Jump back to footnote 18 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:18" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:19">
+<p>FAIR-LDA Refit without W_AGE: change in Gini (holdout) · W_AGE. Source: <code>mrf.metrics (unrated)</code>. Evidence: <code>E-R-M1-PACK-MET-FAIR-LDA-DELTA_GINI-W_AGE-HOLDOUT</code>.&#160;<a class="footnote-backref" href="#fnref:19" title="Jump back to footnote 19 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:19" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:20">
+<p>Computed tier (materiality x complexity). Source: <code>mrf.schemas.compute_tier</code>. Evidence: <code>E-R-M1-PACK-DATA-TIER</code>.&#160;<a class="footnote-backref" href="#fnref:20" title="Jump back to footnote 20 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:20" title="Jump back to footnote 20 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:20" title="Jump back to footnote 20 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:20" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:21">
+<p>Deterministic diagnosis of Run B iteration 1. Source: <code>parity.json</code>. Evidence: <code>E-R-M1-PACK-PAR-B-IT1-DIAGNOSIS</code>.&#160;<a class="footnote-backref" href="#fnref:21" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+<li id="fn:22">
+<p>Run B iteration 1 (literal) parity status. Source: <code>parity.json</code>. Evidence: <code>E-R-M1-PACK-PAR-B-IT1-STATUS</code>.&#160;<a class="footnote-backref" href="#fnref:22" title="Jump back to footnote 22 in the text">&#8617;</a></p>
+</li>
+<li id="fn:23">
+<p>Event option in the modelling call (None = SAS default ordering). Locator: <code>code/m1_pd_scorecard.sas#L43</code>. Evidence: <code>E-R-M1-PACK-CODE-EVENT-OPTION</code>.&#160;<a class="footnote-backref" href="#fnref:23" title="Jump back to footnote 23 in the text">&#8617;</a></p>
+</li>
+<li id="fn:24">
+<p>Decisions Run B iteration 1 (literal) would reverse against the legacy model. Source: <code>parity.json</code>. Evidence: <code>E-R-M1-PACK-PAR-B-IT1-REVERSED</code>.&#160;<a class="footnote-backref" href="#fnref:24" title="Jump back to footnote 24 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:24" title="Jump back to footnote 24 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:24" title="Jump back to footnote 24 in the text">&#8617;</a></p>
+</li>
+<li id="fn:25">
+<p>Legacy document: 3. Methodology. Locator: <code>docs/legacy_model_doc.md#L61-L96</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-5</code>.&#160;<a class="footnote-backref" href="#fnref:25" title="Jump back to footnote 25 in the text">&#8617;</a></p>
+</li>
+<li id="fn:26">
+<p>Model inputs used in the code. Locator: <code>code/m1_pd_scorecard.sas#L43</code>. Evidence: <code>E-R-M1-PACK-CODE-PREDICTORS</code>.&#160;<a class="footnote-backref" href="#fnref:26" title="Jump back to footnote 26 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:26" title="Jump back to footnote 26 in the text">&#8617;</a></p>
+</li>
+<li id="fn:27">
+<p>Legacy document: 5. Implementation and decision rule. Locator: <code>docs/legacy_model_doc.md#L108-L119</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-7</code>.&#160;<a class="footnote-backref" href="#fnref:27" title="Jump back to footnote 27 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:27" title="Jump back to footnote 27 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:27" title="Jump back to footnote 27 in the text">&#8617;</a></p>
+</li>
+<li id="fn:28">
+<p>Constant CUTOFF in the code: %let CUTOFF = 520;. Locator: <code>code/m1_pd_scorecard.sas#L10</code>. Evidence: <code>E-R-M1-PACK-CODE-CONST-CUTOFF</code>.&#160;<a class="footnote-backref" href="#fnref:28" title="Jump back to footnote 28 in the text">&#8617;</a></p>
+</li>
+<li id="fn:29">
+<p>Adjustment to PD or score. Locator: <code>code/m1_pd_scorecard.sas#L52</code>. Evidence: <code>E-R-M1-PACK-CODE-ADJ-1</code>.&#160;<a class="footnote-backref" href="#fnref:29" title="Jump back to footnote 29 in the text">&#8617;</a></p>
+</li>
+<li id="fn:30">
+<p>Override rule. Locator: <code>code/m1_pd_scorecard.sas#L61</code>. Evidence: <code>E-R-M1-PACK-CODE-OVR-1</code>.&#160;<a class="footnote-backref" href="#fnref:30" title="Jump back to footnote 30 in the text">&#8617;</a></p>
+</li>
+<li id="fn:31">
+<p>Legacy document: 1. Purpose and use. Locator: <code>docs/legacy_model_doc.md#L30-L39</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-3</code>.&#160;<a class="footnote-backref" href="#fnref:31" title="Jump back to footnote 31 in the text">&#8617;</a></p>
+</li>
+<li id="fn:32">
+<p>Maintenance note in a comment. Locator: <code>code/m1_woe_bins.sas#L1</code>. Evidence: <code>E-R-M1-PACK-CODE-NOTE-2</code>.&#160;<a class="footnote-backref" href="#fnref:32" title="Jump back to footnote 32 in the text">&#8617;</a></p>
+</li>
+<li id="fn:33">
+<p>Legacy document: 6. Limitations. Locator: <code>docs/legacy_model_doc.md#L120-L131</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-8</code>.&#160;<a class="footnote-backref" href="#fnref:33" title="Jump back to footnote 33 in the text">&#8617;</a></p>
+</li>
+<li id="fn:34">
+<p>Legacy document: Cards Behavioural PD Scorecard. Locator: <code>docs/legacy_model_doc.md#L1-L19</code>. Evidence: <code>E-R-M1-PACK-DOC-SEC-1</code>.&#160;<a class="footnote-backref" href="#fnref:34" title="Jump back to footnote 34 in the text">&#8617;</a></p>
+</li>
+<li id="fn:35">
+<p>PMA-IMPACT Decisions flipped by PMA. Source: <code>mrf.metrics (unrated)</code>. Evidence: <code>E-R-M1-PACK-MET-PMA-IMPACT-DECISIONS_FLIPPED-PMA</code>.&#160;<a class="footnote-backref" href="#fnref:35" title="Jump back to footnote 35 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div></body></html>

@@ -1,0 +1,9 @@
+{
+ "floor": "not_fit",
+ "floor_label": "Not fit",
+ "chosen": "not_fit",
+ "label": "Not fit",
+ "rationale": "A protected characteristic (foreign worker) is a model input, which is a Critical finding; the model cannot be used until it is rebuilt without it and revalidated.",
+ "reviewer": "Demo Validator",
+ "role_label": "independent validator"
+}

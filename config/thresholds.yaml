@@ -1,0 +1,260 @@
+# Validation and fairness thresholds (BLUEPRINT contract C17; spec 01 §5; spec 03 §3.2).
+#
+# Labels: R = rule of thumb (source given) · S = statistical convention · J = our judgement.
+# No public UK source sets numeric validation thresholds. SS1/23 makes firms set their own
+# (2.1(c)(iv), 2.3(c)(vi)), so none of these values is regulatory.
+#
+# This file is hashed and approved by the independent validator at Gate 1 BEFORE any results exist.
+# Changing a value needs a docs/DECISIONS.md entry (docs/RULES.md rule 5). The keys under `metrics:` are what
+# MetricResult.threshold_ref points to. Code in src/mrf/metrics/rag.py reads this file; it never edits it.
+#
+# Band grammar (src/mrf/metrics/rag.py):
+#   green / amber: "<op> x" with op one of <, <=, >, >=; an interval "[a, b]", "(a, b)", "[a, b)", "(a, b]";
+#                  or "otherwise". A value inside `green` is Green; otherwise inside `amber` is Amber;
+#                  otherwise Red. `amber` is the whole not-Red region, so it must contain `green`.
+#   red_needs_ci:  whole_ci_beyond_amber -> Red only if the entire 95% CI lies outside `amber`; otherwise
+#                                           Amber "inconclusive" (spec 03 §3.2, every fairness RED).
+#                  ci_excludes_zero      -> Red only if the 95% CI excludes 0 (BENCH-01).
+#   informational: true -> reported without a RAG rating (N/A).
+#   Rule-based entries (DQ-01, EXPL-02, SENS-02, FAIR-07) are applied by code exactly as written here.
+
+version: 1
+
+conventions:
+  seed:
+    value: 42
+    label: S
+    source: "docs/RULES.md engineering conventions; must equal mrf.config.SEED"
+  bootstrap:
+    n_resamples: 1000
+    ci_level: 0.95
+    method: percentile
+    label: S
+    source: >-
+      spec 01 §5 conventions and spec 03 §3.2 (B = 1,000, seed 42, percentile 95%). Strata: outcome for
+      AUC/Gini/KS; none for A/E (fixing the default count would remove its main source of noise);
+      group for approval rates and O/E; group x outcome for equal opportunity and group AUC.
+  multiple_testing:
+    method: holm
+    label: S
+    source: "spec 01 §5: per-grade and per-group p-values Holm-adjusted (statsmodels multipletests)"
+  grades:
+    initial_bins: 10
+    min_expected_defaults: 10
+    min_expected_nondefaults: 10
+    label: J
+    source: "spec 01 §5: adjacent score deciles merged until each grade has >= 10 expected defaults and non-defaults"
+  psi:
+    n_bins: 10
+    floor: 1.0e-4
+    label: J
+    source: "spec 01 STAB-01: development-decile bins; bin shares floored at 1e-4 so empty bins stay finite"
+  iv:
+    floor: 1.0e-4
+    label: J
+    source: "same floor as PSI, so a bin with no goods or no bads stays finite (spec 01 is silent on zero cells)"
+  categorical_max_levels:
+    value: 20
+    label: J
+    source: "a numeric characteristic with <= 20 distinct development values is binned by value, not by deciles"
+  hosmer_lemeshow:
+    n_groups: 10
+    label: S
+    source: "Hosmer and Lemeshow deciles of risk; df = g - 2 in sample (dev), g out of sample (spec 01 CAL-01)"
+  fairness:
+    min_group_n: 100
+    min_group_events: 20
+    favourable_outcome: approve
+    qualified: "y = 0 (did not default)"
+    default_approval_rate: 0.80
+    label: J
+    source: >-
+      spec 03 §3.2 and spec 01 §5: a group is assessed only with n >= 100 and >= 20 defaults. If a model has
+      no cut-off, the riskiest 20% are declined (spec 01 Assumption).
+  calibration_slope:
+    pd_clip: 1.0e-12
+    label: J
+    source: "PDs clipped to [1e-12, 1 - 1e-12] before taking logits for the calibration slope"
+  sensitivity:
+    pd_tolerance: 1.0e-12
+    label: J
+    source: "SENS-02: a PD fall smaller than this is floating-point noise, not a monotonicity breach"
+
+metrics:
+  DQ-01.schema_codes:
+    rule: "Red: unexplained schema break (missing required column, or values of the wrong type). Amber: any undocumented code, any value outside the documented range, or an explained schema break. Green otherwise."
+    label: J
+    source: "spec 01 DQ-01"
+
+  DISC-01.gini.behavioural:
+    green: ">= 0.50"
+    amber: ">= 0.40"
+    label: J
+    source: "spec 01 DISC-01, behavioural PD; no public UK numeric standard"
+  DISC-01.gini.application:
+    green: ">= 0.40"
+    amber: ">= 0.30"
+    label: J
+    source: "spec 01 DISC-01, application PD"
+  DISC-01.gini.fraud:
+    informational: true
+    label: J
+    source: "spec 01 DISC-01: supplementary for fraud models; no band is set"
+  DISC-03.ks:
+    green: ">= 0.30"
+    amber: ">= 0.20"
+    label: J
+    source: "spec 01 DISC-03"
+
+  CAL-01.hl_pvalue:
+    informational: true
+    green: ">= 0.05"
+    amber: ">= 0.01"
+    label: S
+    source: "spec 01 CAL-01; BLUEPRINT §5 reports it for information only, because it rejects trivially at large n"
+  CAL-02.bss:
+    green: "> 0"
+    amber: "> 0"
+    label: J
+    source: "spec 01 CAL-02: Red if BSS <= 0 (no better than predicting the base rate)"
+  CAL-02.bss_gap_vs_challenger:
+    green: "<= 0.02"
+    amber: "otherwise"
+    label: J
+    source: "spec 01 CAL-02 'otherwise compare with challenger': Amber if the challenger's BSS beats the champion's by more than 0.02 (mirrors the BENCH-01 green band); never Red"
+  CAL-04.jeffreys_pvalue:
+    green: ">= 0.05"
+    amber: ">= 0.01"
+    label: S
+    source: "spec 01 CAL-03/CAL-04; ECB 2019 validation instructions §2.5.3.1; per-grade p-values Holm-adjusted"
+  CAL-04.section:
+    red_min_red_grades: 2
+    label: J
+    source: "spec 01 CAL-03: section Red if the portfolio test or >= 2 grades are Red; Amber if any test is Amber or Red"
+  CAL-05.ae_ratio:
+    green: "[0.90, 1.10]"
+    amber: "[0.80, 1.20]"
+    label: J
+    source: "spec 01 CAL-05: abs(A/E - 1) <= 10% / 10-20% / > 20%"
+  CAL-05.slope:
+    green: "[0.90, 1.10]"
+    amber: "otherwise"
+    label: J
+    source: "spec 01 CAL-05 sets only the green band (0.9-1.1); outside it is Amber, never Red (our reading)"
+
+  STAB-01.psi:
+    green: "< 0.10"
+    amber: "< 0.25"
+    label: R
+    source: "Yurdakul 2018 (WMU dissertation 3208); CI reported because the cut-offs depend on n (du Pisanie et al. 2023, arXiv 2303.01227)"
+  STAB-02.csi:
+    green: "< 0.10"
+    amber: "< 0.25"
+    label: R
+    source: "as STAB-01, applied to each characteristic on the model's own bins (spec 01 STAB-02)"
+
+  BT-01.relative_gini_drop:
+    green: "< 0.05"
+    amber: "<= 0.10"
+    label: J
+    source: "spec 01 BT-01 and DISC-01: relative Gini drop from development to holdout"
+  BT-02.relative_gini_drop:
+    green: "< 0.05"
+    amber: "<= 0.10"
+    label: J
+    source: "spec 01 BT-02 'as DISC/CAL': relative Gini drop from development to the out-of-time sample"
+
+  BENCH-01.delta_auc:
+    green: "< 0.02"
+    amber: "<= 0.05"
+    red_needs_ci: ci_excludes_zero
+    label: J
+    source: "spec 01 BENCH-01: challenger AUC minus champion AUC; Red only with the paired-bootstrap CI excluding 0"
+
+  EXPL-01.iv:
+    green: "[0.02, 0.50]"
+    amber: "otherwise"
+    label: R
+    source: "Siddiqi (2006) rule of thumb, per spec 01 EXPL-01: < 0.02 unpredictive (candidate to drop); > 0.5 suspicious (check for leakage); never Red on its own"
+  EXPL-02.coefficient_signs:
+    rule: "Red if any coefficient has the wrong sign for the WoE convention and the modelled event; Green otherwise"
+    label: J
+    source: "spec 01 EXPL-02"
+  EXPL-02.woe_monotonicity:
+    rule: "Amber if a characteristic declared monotone has non-monotone WoE across its ordered bins; Green otherwise"
+    label: J
+    source: "spec 01 EXPL-02 'signs and monotonicity'; only declared characteristics are rated, the rest are reported"
+  SENS-02.monotonicity:
+    rule: "Red if any account's PD falls when its delinquency is worsened; Green otherwise"
+    label: J
+    source: "spec 01 SENS-02"
+
+  FAIR-02.eod:
+    green: "<= 0.05"
+    amber: "<= 0.10"
+    red_needs_ci: whole_ci_beyond_amber
+    label: J
+    source: "spec 03 §3.2 and spec 01 FAIR-02: max minus min over groups of P(approve | y = 0)"
+  FAIR-03.dir:
+    green: ">= 0.90"
+    amber: ">= 0.80"
+    red_needs_ci: whole_ci_beyond_amber
+    label: R
+    amber_label: J
+    source: "Red line: four-fifths rule, 29 CFR 1607.4(D), a US employment screening heuristic, not UK law. The 0.90 Amber band is our judgement (spec 03 §3.2)"
+  FAIR-04.air:
+    green: ">= 0.90"
+    amber: ">= 0.80"
+    red_needs_ci: whole_ci_beyond_amber
+    label: R
+    amber_label: J
+    source: "as FAIR-03, for each group against the reference group (spec 01 FAIR-04)"
+  FAIR-05.oe_ratio:
+    green: "[0.90, 1.10]"
+    amber: "[0.80, 1.25]"
+    red_needs_ci: whole_ci_beyond_amber
+    label: J
+    source: "spec 03 §3.2: observed / expected defaults within each group"
+  FAIR-05.auc_gap:
+    green: "<= 0.03"
+    amber: "<= 0.05"
+    red_needs_ci: whole_ci_beyond_amber
+    label: J
+    source: "spec 03 §3.2: AUC shortfall of the group against the overall AUC (overall minus group)"
+  FAIR-07.direct_use:
+    rule: class_map
+    classes:
+      sex:
+        rag: Red
+        severity: Critical
+        aliases: [sex, gender]
+      nationality:
+        rag: Red
+        severity: Critical
+        aliases: [nationality, race, ethnicity, national_origin, foreign_worker]
+      other_protected:
+        rag: Red
+        severity: Critical
+        aliases: [disability, religion, religion_or_belief, sexual_orientation, gender_reassignment, pregnancy_maternity]
+      age:
+        rag: Amber
+        severity_tier1: Medium
+        severity_other_tiers: Low
+        owner_input: "Supply the Equality Act 2010 Sch. 3 para 20A evidence for using age: the risk assessment it supports and the reliable data source behind it."
+        aliases: [age]
+      marital_status:
+        rag: N/A
+        severity: Observation
+        treat_as: proxy
+        aliases: [marital_status, marriage_civil_partnership, marriage, marital]
+      proxy:
+        rag: N/A
+        severity: Observation
+        treat_as: proxy
+        aliases: [proxy, socioeconomic_proxy, education]
+    label: J
+    source: >-
+      BLUEPRINT C11: SEX or nationality as an input is Critical; AGE on a Tier 1 model is Medium plus OWNER
+      INPUT (Sch. 3 para 20A); marital status is a proxy, not a protected attribute, for services
+      (s.28(1)(b)), so it goes to proxy review (FAIR-06), not a direct-use finding. Treating the other
+      Equality Act characteristics like sex is our judgement.
